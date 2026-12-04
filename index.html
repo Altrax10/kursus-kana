@@ -443,6 +443,11 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 @media(max-width:700px){.ctb{flex-direction:column;align-items:stretch}.seg{display:grid;grid-template-columns:1fr 1fr}.ctl{justify-content:space-between}.ctl .ib{flex:1}.vs{display:none}}
 @media(max-width:700px){.gm-g{gap:8px}.gm-c{padding:8px}.gm-c button{font-size:.78rem;padding:7px 8px}}@media(max-width:340px){.gm-g{grid-template-columns:1fr}}
 .qn{justify-content:space-between;flex-wrap:nowrap;margin-top:12px}.qn .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}
+.fbk{text-align:left;margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);line-height:1.45}
+.fbk small{display:block;margin-top:3px;color:var(--mu);font-size:.85rem}
+.fbk.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.fbk.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+#fb .btn{margin-top:10px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head><body><!-- Kursus Kana · dibuat oleh Altrax · github.com/Altrax10 --><main>
 <header class="hero"><div class="hd0"><div><h1><b class="g">ひらがな</b><span>Kursus Hiragana</span></h1><p class="sub">Belajar hiragana dari nol: pelajaran, chart, latihan, dan kata. Klik huruf untuk mendengar suaranya.</p><a class="by" href="https://github.com/Altrax10" target="_blank" rel="noopener" title="Dibuat oleh Altrax"><i>A</i><span>Dibuat dengan <em class="hh">♥</em> oleh <em class="nm">Altrax</em></span></a></div><div class="tb"><button class="tbb" id="stk" title="Streak belajar">🔥 0</button><button class="tbb" id="sc" title="Ganti antara Hiragana dan Katakana">カタカナ</button><button class="tbb" id="th"></button><button class="tbb" id="pe"></button><button class="tbb" id="fs"></button></div></div><svg class="hs" viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sun1)"/><stop offset="1" style="stop-color:var(--sun2)"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.25"/></linearGradient></defs>
@@ -682,6 +687,9 @@ function distract(t,scope,n){
   const ph=l=>{l.filter(x=>x.r!==bad&&x.k!==t.k).map(x=>({x,s:(vis(x.k,t.k)?3:0)+(vw(x.r)===vw(t.r)?1.5:0)+(cs(x.r)===cs(t.r)?1.5:0)+Math.random()*2.5})).sort((a,b)=>b.s-a.s).forEach(({x})=>{if(out.length<n&&!seen.has(x.r)){seen.add(x.r);out.push(x)}})};
   ph(scope);if(out.length<n)ph(ALL);return out}
 function startQuiz(i){quiz(L[i][1],`Kuis: ${L[i][0]}`,()=>lesson(i),s=>{if(s>=8){P.done=P.done||{};P.done[i]=Math.max(s,P.done[i]||0);save()}},flat(L.slice(0,i+1)),{prev:i>0?()=>lesson(i-1):null,next:i<L.length-1?()=>lesson(i+1):null})}
+function fbBox(c,k){const w=k===c.k?null:byK(k),r=!w;
+  const box=(cls,t,x)=>`<div class="fbk ${cls}"><b>${t}</b>${hint(x)?'<small>'+esc(hint(x))+'</small>':''}</div>`;
+  return box('ok',(r?'Benar! ✅ ':'✅ Yang benar: ')+c.k+' = '+c.r,c)+(w?box('no','❌ Pilihanmu: '+w.k+' = '+w.r,w):'')}
 function quiz(pool,title,back,fin,scope,nav){
   scope=scope||ALL;const A=app;
   const ts=pool.length<=5?pool.flatMap(c=>[[c,0],[c,1]]):sh(pool).slice(0,10).map((c,i)=>[c,i%2]);
@@ -698,9 +706,9 @@ function quiz(pool,title,back,fin,scope,nav){
     A.querySelector('#nx').onclick=()=>{i++;go()};
     const show=k=>{
       A.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===c.k)x.classList.add('ok');else if(x.dataset.k===k)x.classList.add('no')});
-      const r=k===c.k;
-      A.querySelector('#fb').innerHTML=`<p><b>${r?'Benar! ✅ ':''}${c.k} = ${c.r}</b>${hint(c)?'<br><small>'+esc(hint(c))+'</small>':''}</p><button class="btn alt" id="rf">🔄 Petunjuk lain</button>`;
-      A.querySelector('#rf').onclick=()=>{nxt(c.k);const m=A.querySelector('#fb small');if(m)m.textContent=hint(c)};
+      const fbr=()=>{A.querySelector('#fb').innerHTML=fbBox(c,k)+'<button class="btn alt" id="rf">🔄 Petunjuk lain</button>';
+        A.querySelector('#rf').onclick=()=>{nxt(c.k);if(k!==c.k&&byK(k))nxt(k);fbr()}};
+      fbr();
       A.querySelector('#nx').disabled=false;
     };
     A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
@@ -1487,7 +1495,7 @@ function drill(o){
     A.innerHTML=`<div class="drill"><div class="bar"><i style="width:${timed?(1-left/o.secs)*100:i*100/N}%"></i></div><div class="tst"><div><small>${timed?'Waktu':'Soal'}</small><b id="dt1">${timed?left+'s':(i+1)+'/'+N}</b></div><div><small>Benar</small><b>${s}</b></div><div><small>Salah</small><b>${w}</b></div></div><div class="q"><small>${o.title}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana hurufnya?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(x=>`<button data-k="${x.k}">${d?x.k:x.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row"><button class="btn alt" id="bk">Keluar</button></div></div>`;
     A.querySelector('#bk').onclick=()=>{fin=true;clearInterval(tm);hari()};
     A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(fin)return;A.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===c.k)x.classList.add('ok')});const r=b.dataset.k===c.k;say(c.k);ans(c.k,r,timed?1:2);
-      if(r){s++;setTimeout(()=>{i++;go()},timed?350:800)}else{w++;miss.push(c);b.classList.add('no');if(timed)setTimeout(()=>{i++;go()},900);else{A.querySelector('#fb').innerHTML=`<p><b>${c.k} = ${c.r}</b>${hint(c)?'<br><small>'+esc(hint(c))+'</small>':''}</p><button class="btn" id="nx">Lanjut</button>`;A.querySelector('#nx').onclick=()=>{i++;go()}}}})};
+      if(r){s++;setTimeout(()=>{i++;go()},timed?350:800)}else{w++;miss.push(c);b.classList.add('no');if(timed)setTimeout(()=>{i++;go()},900);else{A.querySelector('#fb').innerHTML=fbBox(c,b.dataset.k)+`<button class="btn" id="nx">Lanjut</button>`;A.querySelector('#nx').onclick=()=>{i++;go()}}}})};
   if(timed){tm=setInterval(()=>{left--;const e=A.querySelector('#dt1');if(e)e.textContent=left+'s';const b=A.querySelector('.bar i');if(b)b.style.width=(1-left/o.secs)*100+'%';if(left<=0)end()},1000)}
   go();
 }
