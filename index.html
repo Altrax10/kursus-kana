@@ -445,7 +445,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 .qn{justify-content:space-between;flex-wrap:nowrap;margin-top:12px}.qn .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}
 .fbk{text-align:left;margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);line-height:1.45}
 .fbk small{display:block;margin-top:3px;color:var(--mu);font-size:.85rem}
-.bsl{display:block;margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(127,127,127,.14);color:var(--tx);font-size:.82rem;line-height:1.4;text-align:left}.card .bsl{text-align:center}
+.bsl{display:block;margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(127,127,127,.14);color:var(--tx);font-size:.82rem;line-height:1.4;text-align:left}.card .bsl{text-align:center}.fbk .bsl{margin-top:3px;padding:0;background:none;color:var(--mu);font-size:.85rem}.fbk .bsl b{color:var(--tx)}
 .fbk.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .fbk.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
 #fb .btn{margin-top:10px}
@@ -666,11 +666,9 @@ YOON.forEach(c=>{const b=c.k[0];c.a=[`Ucapkan ${(byK(b)||{}).r} dan ${SM[c.k[1]]
 DAK.forEach(c=>{if(c.k==='ぢ'||c.k==='づ')return;const n=c.k.normalize('NFD'),b=n[0],p=n[1]==='\u309A';c.a.push(p?`Lingkaran (゜) = “p”: hanya baris H yang berubah. ${b} (${RM[b]}) jadi ${c.r}, bibir meletup`:`Dua titik (゛) = suara “berat”: k→g, s→z, t→d, h→b. ${b} (${RM[b]}) jadi ${c.r}`)});
 YOON.forEach(c=>{c.a.push(`ゃ ゅ ょ kecil seperti anak yang menempel pada ibunya (huruf besar): satu napas, satu ketukan. ${c.r}`)});
 const bi=c=>{if(!c)return'';const dk=DAK.includes(c);if(!dk&&!YOON.includes(c))return'';
-  const k=String(c.k).normalize('NFC'),kt=P.kata?toKata:x=>x,rd=x=>(byK(x)||{}).r||'';let t;
-  if(dk){const n=k.normalize('NFD'),b=n[0],p=n[1]==='\u309A';t=`${b} (${rd(b)}) + ${p?'゜ (lingkaran)':'゛ (dua titik)'} → ${k} (${c.r})`;
-    if(toHira(k)==='ぢ'||toHira(k)==='づ')t+=` · dibaca sama dengan ${kt(toHira(k)==='ぢ'?'じ':'ず')}`}
-  else{const f=k[0],z=k[1];t=`${f} (${rd(f)}) + ${z} kecil (${SM[toHira(z)]||''}) → ${k} (${c.r})`}
-  return `<span class="bsl">🔤 Huruf dasar: ${esc(t)}</span>`};
+  const k=String(c.k).normalize('NFC'),row=(ch,add)=>{const x=byK(ch);if(!x)return'';const h=hint(x);return `<span class="bsl">🔤 <b>${ch}</b> (${x.r}) ${esc(add)}${h?' — '+esc(h):''}</span>`};
+  if(dk){const n=k.normalize('NFD');return row(n[0],'+ '+(n[1]==='\u309A'?'゜':'゛'))}
+  return row(k[0].normalize('NFD')[0],'+ '+k[1]+' kecil ('+(SM[toHira(k[1])]||'')+')')};
 const cellH=c=>c?`<button class="cell" onclick="say('${c.k}')"><div class="k">${c.k}</div><div class="r">${c.r}</div></button>`:'<div class="cell e"></div>';
 const act=t=>{document.body.classList.toggle('wide',t==='chart');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;act(t);['hari','kursus','chart','latihan','kata'].forEach(x=>$('#v-'+x).hidden=x!==t);app=$('#v-'+t);if(t==='hari')window.hari();else if(!app.innerHTML.trim())({kursus,chart,latihan,kata})[t]();else if(t==='chart'){if(!MAN)fit();drawChart()}});
@@ -695,7 +693,7 @@ function distract(t,scope,n){
   ph(scope);if(out.length<n)ph(ALL);return out}
 function startQuiz(i){quiz(L[i][1],`Kuis: ${L[i][0]}`,()=>lesson(i),s=>{if(s>=8){P.done=P.done||{};P.done[i]=Math.max(s,P.done[i]||0);save()}},flat(L.slice(0,i+1)),{prev:i>0?()=>lesson(i-1):null,next:i<L.length-1?()=>lesson(i+1):null})}
 function fbBox(c,k){const w=k===c.k?null:byK(k),r=!w;
-  const box=(cls,t,x)=>`<div class="fbk ${cls}"><b>${t}</b>${hint(x)?'<small>'+esc(hint(x))+'</small>':''}${bi(x)}</div>`;
+  const box=(cls,t,x)=>`<div class="fbk ${cls}"><b>${t}</b>${bi(x)||(hint(x)?'<small>'+esc(hint(x))+'</small>':'')}</div>`;
   return box('ok',(r?'Benar! ✅ ':'✅ Yang benar: ')+c.k+' = '+c.r,c)+(w?box('no','❌ Pilihanmu: '+w.k+' = '+w.r,w):'')}
 function quiz(pool,title,back,fin,scope,nav){
   scope=scope||ALL;const A=app;
