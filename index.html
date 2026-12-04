@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Hiragana</title>
-<meta name="app-version" content="2026-12-05.1">
+<meta name="app-version" content="2026-12-05.3">
 <script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1917;--card:#292524;--tx:#f3ece4;--mu:#a8a098;--ac:#ef6b5f;--ac2:#3b2522;--bd:#3d3834;--ok:#5cc48a;--no:#ff8a80;color-scheme:dark}}
@@ -347,7 +347,68 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
 let P={};try{P=JSON.parse(localStorage.getItem('hira')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('hira',JSON.stringify(P))}catch(e){}};
+const save=()=>{if(window.CS&&CS.frozen)return;try{if(window.CS&&CS.live)P._t=Date.now();localStorage.setItem('hira',JSON.stringify(P))}catch(e){}try{window.CS&&CS.dirty()}catch(e){}};
+
+/* ===== Sinkron cloud (Google Apps Script + Google Sheet) ===== */
+const CS=window.CS=(()=>{
+const DEF='https://script.google.com/macros/s/AKfycbyDk93xZAEyHjQdvn8nbsKHVV22ThdRCpm66530KEooyIlxI21oyxh1H033bPPGovNJ/exec';
+const K='hira_sync';let cfg={};try{cfg=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+const o={live:!(cfg.url&&cfg.code),frozen:0,st:cfg.url?'':'off',last:+cfg.last||0,busy:0,again:0,pend:0,timer:0};
+const note=t=>{const e=document.createElement('div');e.className='pgt';e.innerHTML=t;document.body.appendChild(e);setTimeout(()=>e.classList.add('out'),2800);setTimeout(()=>e.remove(),3300)};
+const keep=()=>{try{cfg.last=o.last;localStorage.setItem(K,JSON.stringify(cfg))}catch(e){}};
+o.on=()=>!!(cfg.url&&cfg.code);
+const post=async(b,ms)=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||20000);try{const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code:cfg.code},b)),signal:c.signal});const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.err)||'Respons tidak valid');return j}finally{clearTimeout(tm)}};
+const adopt=j=>{let d;try{d=JSON.parse(j.data)}catch(e){note('Data cloud rusak');return false}o.frozen=1;clearTimeout(o.timer);d._t=j.t;localStorage.setItem('hira',JSON.stringify(d));o.last=Date.now();keep();location.reload();return true};
+const ban=()=>{if(document.getElementById('cs-b'))return;const b=document.createElement('div');b.id='cs-b';b.className='pgt big upd';b.innerHTML='☁️ Ada progres lebih baru dari perangkat lain <button class="btn" id="cs-u">Pakai</button>';document.body.appendChild(b);b.querySelector('#cs-u').onclick=async()=>{try{const j=await post({a:'get'});if(j.data)adopt(j)}catch(e){note('Gagal mengambil dari cloud')}}};
+o.push=async()=>{if(!o.on())return;if(o.busy){o.again=1;return}o.busy=1;o.pend=0;
+ try{const j=await post({a:'put',t:P._t||0,data:JSON.stringify(P)});if(j.stale){o.st='stale';ban()}else{o.st='ok';o.last=Date.now();keep()}}
+ catch(e){o.st='err';o.pend=1}
+ finally{o.busy=0;if(o.again){o.again=0;o.dirty()}}};
+o.dirty=()=>{if(!o.on()||!o.live||o.frozen)return;o.pend=1;clearTimeout(o.timer);o.timer=setTimeout(o.push,2500)};
+o.check=async()=>{if(!o.on()||!o.live||o.busy||o.frozen)return;try{if(o.pend){await o.push();return}const j=await post({a:'get'});o.st='ok';if(j.data&&j.t>(P._t||0))ban()}catch(e){o.st='err'}};
+o.start=async()=>{if(!o.on())return;try{const j=await post({a:'get'});const loc=P._t||0;if(j.data&&j.t>loc){if(adopt(j))return}o.live=true;o.st='ok';if(!j.data||loc>(j.t||0))o.push()}catch(e){o.st='err'}o.live=true};
+o.connect=async(url,code)=>{
+ url=(url||'').trim();code=(code||'').trim();
+ if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url))return 'URL Web App tidak valid (harus berawalan https://script.google.com/…/exec)';
+ if(code.length<8)return 'Kode sinkron minimal 8 karakter';
+ const old=cfg;cfg={url:url,code:code};
+ try{
+  const j=await post({a:'get'});
+  const has=!!(P.pr&&(P.pr.xp>0||Object.keys(P.pr.days||{}).length));
+  let use='local';
+  if(j.data){
+   if(!has)use='cloud';
+   else if(confirm('Sudah ada progres di cloud (diperbarui '+new Date(j.t).toLocaleString('id-ID')+').\n\nOK = pakai progres cloud (progres di perangkat ini diganti)\nBatal = timpa cloud dengan progres perangkat ini'))use='cloud';
+   else if(!confirm('Yakin menimpa progres di cloud dengan data perangkat ini?')){cfg=old;return 'Dibatalkan'}
+  }
+  localStorage.setItem(K,JSON.stringify(cfg));localStorage.setItem('hira_sync_url',url);
+  if(use==='cloud'){adopt(j);return ''}
+  o.live=true;P._t=Date.now();localStorage.setItem('hira',JSON.stringify(P));await o.push();
+  return o.st==='ok'?'':'Gagal mengunggah progres, coba lagi';
+ }catch(e){cfg=old;return 'Gagal tersambung: '+(e&&e.name==='AbortError'?'waktu habis':(e&&e.message)||e)}
+};
+o.now=async()=>{if(!o.on())return 'Belum tersambung';try{const j=await post({a:'get'});if(j.data&&j.t>(P._t||0)){if(confirm('Progres di cloud lebih baru. Pakai progres cloud? (OK = progres di perangkat ini diganti)')){adopt(j);return ''}return 'Dibatalkan'}await o.push();return o.st==='ok'?'Tersinkron ✅':'Gagal sinkron'}catch(e){o.st='err';return 'Gagal sinkron: '+((e&&e.message)||e)}};
+o.off=()=>{cfg={};try{localStorage.removeItem(K)}catch(e){}o.live=true;o.st='off';clearTimeout(o.timer)};
+o.ui=()=>{
+ const inp='style="flex:1;min-width:150px;padding:8px 10px;border-radius:10px;border:1px solid var(--mu);background:transparent;color:inherit;font:inherit"';
+ if(o.on()){
+  const mk=cfg.code.slice(0,3)+'•'.repeat(Math.max(0,cfg.code.length-3));
+  const stt={ok:'✅ tersinkron',err:'⚠️ gagal sinkron, akan dicoba lagi',stale:'⚠️ cloud lebih baru'}[o.st]||'';
+  return `<small>Tersambung · kode: <b id="c-cd" data-m="${mk}">${mk}</b> <button class="btn alt" id="c-sh" title="Lihat/sembunyikan kode">👁</button> ${stt}${o.last?' · terakhir '+new Date(o.last).toLocaleString('id-ID'):''}</small><div class="row"><button class="btn alt" id="c-now">🔄 Sinkron sekarang</button><button class="btn alt" id="c-off">Putuskan</button></div><small id="c-msg">Di perangkat lain, masukkan kode yang sama untuk memakai progres ini.</small>`}
+ const u=(localStorage.getItem('hira_sync_url')||'').replace(/"/g,'&quot;');
+ return `<small>Simpan progres online supaya sama di HP, tablet, dan komputer. Isi kode sinkron yang sama di semua perangkat (rahasia, minimal 8 karakter).</small>${DEF?'':`<div class="row"><input id="c-url" ${inp} value="${u}" placeholder="URL Web App (https://script.google.com/…/exec)"></div>`}<div class="row"><input id="c-code" ${inp} placeholder="Kode sinkron" autocomplete="off"><button class="btn alt" id="c-rnd">🎲 Acak</button></div><div class="row"><button class="btn" id="c-on">☁️ Hubungkan</button></div><small id="c-msg"></small>`};
+o.bind=(A,re)=>{const g=s=>A.querySelector(s),m=t=>{const e=g('#c-msg');if(e)e.textContent=t};
+ if(g('#c-rnd'))g('#c-rnd').onclick=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let r='';crypto.getRandomValues(new Uint8Array(14)).forEach(x=>r+=a[x%a.length]);g('#c-code').value=r};
+ if(g('#c-on'))g('#c-on').onclick=async()=>{const b=g('#c-on');b.disabled=true;m('Menghubungkan…');const r=await o.connect(DEF||g('#c-url').value,g('#c-code').value);b.disabled=false;if(r)m(r);else{note('☁️ Tersambung ke cloud');re()}};
+ if(g('#c-now'))g('#c-now').onclick=async()=>{const b=g('#c-now');b.disabled=true;m('Menyinkronkan…');const r=await o.now();b.disabled=false;re();setTimeout(()=>{const e=A.querySelector('#c-msg');if(e&&r)e.textContent=r},0)};
+ if(g('#c-off'))g('#c-off').onclick=()=>{if(confirm('Putuskan sinkron cloud di perangkat ini? Progres di cloud tidak dihapus.')){o.off();re()}};
+ if(g('#c-sh'))g('#c-sh').onclick=()=>{const cd=g('#c-cd');cd.textContent=cd.textContent===cfg.code?cd.dataset.m:cfg.code};
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(o.pend&&o.live&&!o.frozen){clearTimeout(o.timer);o.push()}}else o.check()});
+window.addEventListener('online',()=>o.check());
+setTimeout(o.start,300);
+return o;
+})();
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const byK=k=>ALL.find(c=>c.k===k);let PK=null;
 const lst=c=>[c.h,...(c.a||[]),...(P.hints&&P.hints[c.k]?[P.hints[c.k]]:[])].filter(Boolean);
@@ -1269,7 +1330,9 @@ function hari(){
    <label><input type="checkbox" id="s-rem" ${p.rem.on?'checked':''}> Pengingat belajar jam <input type="time" id="s-rt" value="${p.rem.t}"></label>
    <small>Pengingat hanya muncul selama halaman ini terbuka di browser.</small>
    <div class="row"><button class="btn alt" id="s-ex">⬇️ Simpan cadangan progres</button><button class="btn alt" id="s-im">⬆️ Pulihkan dari cadangan</button><input type="file" id="s-f" accept=".json,application/json" hidden></div>
-   <small>Progres tersimpan di browser ini saja. Simpan cadangan sebelum ganti perangkat atau menghapus data browser. ${VER?'Versi aplikasi: '+VER+'.':''}</small></div>`;
+   <small>Cadangan manual berupa file. ${VER?'Versi aplikasi: '+VER+'.':''}</small>
+   <h3 class="pg-t" style="margin:14px 0 6px">☁️ Sinkron cloud</h3>
+   ${CS.ui()}</div>`;
   const q=id=>A.querySelector(id);
   q('#a-ch').onclick=()=>drill({title:'Tantangan 5 menit',pool:weak(10),n:Math.min(10,weak(10).length),again:()=>({title:'Tantangan 5 menit',pool:weak(10),n:Math.min(10,weak(10).length)})});
   q('#a-sr').onclick=()=>{const l=dueList();if(!l.length){toast('Belum ada huruf yang jatuh tempo. Coba tantangan 5 menit.');return}const mk=()=>{const l2=sh(dueList()).slice(0,15);return{title:'Ulangan hari ini',pool:l2,n:l2.length,again:mk}};drill(mk())};
@@ -1281,6 +1344,7 @@ function hari(){
   q('#s-rem').onchange=rem;q('#s-rt').onchange=rem;
   q('#s-ex').onclick=()=>{const bl=new Blob([JSON.stringify(P)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='progres-kursus-kana-'+key()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   q('#s-im').onclick=()=>q('#s-f').click();
+  CS.bind(A,hari);
   q('#s-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;if(!confirm('Ganti semua progres di browser ini dengan isi cadangan?'))return;P=o;save();location.reload()}catch(x){toast('File cadangan tidak valid')}};r.readAsText(f)};
   if(p.best<s){p.best=s;save()}
 }
