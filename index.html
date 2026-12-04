@@ -1031,10 +1031,58 @@ function fgame(pool,title,back,mode){
 const toKata=s=>String(s).replace(/[\u3041-\u3096]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60));
 const toHira=s=>String(s).replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
 const SCRIPT_NAME=()=>P.kata?'Katakana':'Hiragana';
+
+const KH={};`ア Seperti kapak (a-xe): gagang miring dan mata kapak di kanan|Antena (a-ntena) miring dengan palang di atasnya
+イ Dua goresan: satu miring seperti pisau, satu tegak; i = iris|Seperti huruf “i” yang dibuat dari dua garis: topi miring dan tiang tegak
+ウ Topi kecil bertanduk di atas, badan lengkung seperti huruf “u”: u = udang bertanduk|Atap kecil di atas ruangan terbuka seperti “u”; u = ubin beratap
+エ Seperti huruf “I” besar atau balok baja (I-beam): e = e-ngineer pembangun gedung|Tiga garis: atas, tiang tengah, bawah; seperti rel kereta bersambung, e = eskalator
+オ Orang membawa obor: palang di atas, tiang tegak, percikan api miring di kiri; o = obor|Seperti か yang lebih sederhana: salib dengan satu kait; “oh!”
+カ Mirip kanji 力 (kuat): lengan berotot; ka = kuat|Seperti か hiragana tanpa titik, dengan kait pendek; ka = kait
+キ Kunci (key) dengan dua gigi datar dan batang miring menembus; ki = key|Pohon antena dengan dua dahan datar; ki = kayu
+ク Paruh burung kukuk (ku-ku) terbuka, dengan satu goresan miring di atas|Kuku (ku-ku) jari yang bengkok di bawah topi miring
+ケ Seperti huruf “K” miring dengan palang datar; ke = kerangka|Ketel (ke-tel) dengan tutup miring di atasnya
+コ Kotak terbuka ke kanan seperti huruf “C” kotak; ko = kotak|Siku-siku tukang kayu; ko = koper tanpa tutup
+サ Salib (sa-lib) dengan dua ujung kecil di atas: seperti mahkota bertiang|Pagar pendek: dua tiang kecil dan palang panjang, sa = sangkar
+シ Dua titik di kiri dan sapuan ke atas kanan: senyum miring ke samping; shi = si-mata senyum (goresan lebih datar, bedakan dari ツ)|Ombak pantai dari samping, tiga goresan berbaring; shi = sea (laut)
+ス Seperti huruf “Z” miring dengan ekor ke kanan bawah; su = sudut zig-zag|Seperti angka 2 yang melengkung gaya: su = susu tumpah
+セ Seperti huruf “t” besar: palang panjang, tiang melengkung ke kanan, satu goresan di kiri; se = sendok|Sepatu bot (se-patu): palang panjang = alas, kait di kanan = tumit
+ソ Titik kecil di atas dan benang jatuh miring: jarum jahit (so = sewing); goresan hampir tegak|Bedakan dari ン: ソ turun lebih tegak dari atas, ン lebih datar; so = sorot lampu dari atas
+タ Seperti ク yang diberi satu garis silang: ta = tameng bersilang|Mirip kanji 夕 (malam): ta = tadi malam
+チ Mirip kanji 千 (seribu): atas miring, palang tengah, tiang tegak; chi = cicak merayap|Pohon kecil dengan satu cabang miring dan batang tegak; chi = cicak di batang
+ツ Tiga tetes jatuh dari atas (dua titik dan satu sapuan tegak); tsu = tsunami; bedakan dari シ|Orang menangis: dua mata menetes dan satu air mata panjang; tsu-tsu = hujan
+テ Tenda (te-nda): atap datar pendek, palang lebih panjang, tiang miring|Meja kecil dengan atap dan kaki melengkung; te = teras
+ト Tombak (to-mbak) menancap tegak dengan mata tombak kecil di kanan|Tongkat dengan satu cabang: to = tongkat
+ナ Tanda tambah (+) dengan kaki kiri melengkung; na = naik|Salib miring dengan sapuan di bawah: nabi memegang salib; na = nabi
+ニ Dua garis datar: atas pendek, bawah panjang; ni = dua (二)|Dua rel kereta pendek: ni = nih, dua!
+ヌ Seperti ス yang ditambah satu goresan silang: nu = Nusantara, dua pulau bersilang|Seperti angka 2 yang disilang: nu = nunjuk tempat harta
+ネ Nenek (ne-nek) memakai syal bersilang dan memegang tongkat|Seperti pohon dengan tanda plus di atas: ne = neon bersinar
+ノ Satu goresan miring dari kanan atas ke kiri bawah: no = coretan “no!”|Seperti sabit tipis: no = noda
+ハ Dua kaki terbuka seperti huruf “Λ”: orang tertawa ha-ha dengan mulut lebar|Kaki kursi terbuka atau atap tenda: ha = halte
+ヒ Seperti hidung (hi-dung) dari samping: palang datar dan lengkung|Orang tertawa “hi-hi” dengan lidah terjulur di bawah palang
+フ Seperti kait pancing sederhana: satu goresan, satu sudut; fu = “fuu” meniup|Seperti tangan melambai: sudut menggantung; fu = fuji dari sisi
+ヘ Hampir sama persis dengan へ: gunung kecil atau helm; he = helm (hiragana dan katakana kembar)|Atap segitiga kecil “^”: paling mudah!
+ホ Pohon natal dengan dua tangan kecil di kiri dan kanan: ho-ho-ho Sinterklas|Salib dengan dua tetes air di bawah: ho = hoki
+マ Seperti panah melengkung dengan titik di dalam: ma = mata panah|Mahkota miring dengan satu titik batu permata
+ミ Tiga garis miring sejajar: mi = tiga (三) dan tiga helai mi|Tiga cakaran kucing: mi = miau
+ム Kepala sapi (mu!) dari samping: tanduk di kiri, titik hidung di kanan bawah|Seperti segitiga miring dengan kait: mu = mulut mengerucut “mmu”
+メ Tanda silang (×) pada peta harta: me = mata peta|Dua garis bersilang seperti mata “X_X”: me = mata
+モ Dua palang datar dan tiang melengkung di bawah: mo = moyang menancap tongkat|Pohon gundul dengan dua dahan datar dan akar melengkung: mo = mobil bertumpuk
+ヤ Kepala yak bertanduk: palang datar, silang miring, ya = yak|Anak panah bersilang dan satu garis datar: ya = ya, tembak!
+ユ Seperti huruf “U” bersudut kotak dengan dasar memanjang ke kanan; yu = U|Seperti bak kotak dengan garis dasar: yu = yudha membawa tameng
+ヨ Seperti huruf “E” terbalik: tiga garis datar; yo = yoghurt tiga lapis|Tiga rak sejajar disangga satu tiang kanan: yo = yo-yo bertingkat
+ラ Seperti フ yang diberi satu atap datar: ra = rata di atas|Seperti angka 5 kotak: ra = raket bersudut
+リ Dua batang tegak: kiri pendek, kanan panjang melengkung; ri = rel|Dua tiang pancang: yang kanan menjulur ke bawah; ri = riak
+ル Orang berlari (ru = run): satu kaki tegak, satu kaki melengkung ke luar|Dua goresan ke bawah seperti kaki berjalan: ru = rute
+レ Seperti huruf “L” miring: satu tiang tegak lalu sapuan ke kanan; re = rel|Seperti kait pancing yang menyapu: re = rem ditarik
+ロ Kotak persegi: mirip kanji 口 (mulut) atau jendela; ro = roti tawar|Mulut terbuka kotak: ro = roda kotak
+ワ Seperti フ dengan topi kecil tegak: wa = “wah!” kaget bertopi|Mangkuk dengan tutup miring: wa = wadah
+ヲ Seperti ラ yang diberi satu palang lagi (tiga palang): wo = “wow!”, jarang dipakai, dibaca “o”|Seperti ヨ yang disambung ekor ke kiri: wo = wortel, dibaca “o”
+ン Dua titik di kiri dan sapuan ke atas kanan, lebih datar dari ソ; n = “nn~” senyum miring|Ombak kecil dari samping: n = nyanyi “nnn”`.split('\n').forEach(l=>{KH[l[0]]=l.slice(2).split('|')});
 function applyScriptMode(){
   if(P.kata){
     // Data kursus, chart, kartu, latihan, dan daftar kosakata menggunakan satu set data aktif.
     ALL.forEach(c=>{c.k=toKata(c.k);c.h=toKata(c.h||'');if(c.a)c.a=c.a.map(toKata)});
+    ALL.forEach(c=>{const x=KH[c.k];if(x){c.h=x[0];c.a=x.slice(1)}});
     WALL.forEach(w=>{w.k=toKata(w.k)});
     WC.forEach(group=>group[1].forEach(w=>{w.k=toKata(w.k)}));
     document.title='Kursus Katakana';
