@@ -2,7 +2,8 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Hiragana</title>
-<meta name="app-version" content="2026-12-05.3">
+<meta name="author" content="Altrax">
+<meta name="app-version" content="2026-12-05.7">
 <script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1917;--card:#292524;--tx:#f3ece4;--mu:#a8a098;--ac:#ef6b5f;--ac2:#3b2522;--bd:#3d3834;--ok:#5cc48a;--no:#ff8a80;color-scheme:dark}}
@@ -328,9 +329,84 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (max-width:700px){.pg-top{grid-template-columns:1fr}.pg-n{font-size:2.2rem}.pg-act{grid-template-columns:1fr}.bg-g{grid-template-columns:repeat(2,1fr)}#nav button{font-size:.85rem;padding:8px 2px}.pgt{bottom:12px}.pgt.upd{bottom:60px}}
 
 .cal-g{flex:1;grid-template-rows:repeat(7,minmax(14px,22px));grid-auto-columns:minmax(14px,1fr)}.cal-g .cd{width:auto;height:auto;min-height:14px}.cal-d span{height:auto}.cal-d{grid-template-rows:repeat(7,minmax(14px,22px))}
+
+/* ===== Menu Latihan ===== */
+.lt-intro{color:var(--mu);line-height:1.6;margin:0 0 16px}
+.lt-feat{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;border-radius:var(--r,18px);padding:18px 20px;background:var(--grad);color:var(--onac);position:relative;overflow:hidden;box-shadow:var(--glow,var(--sh));cursor:pointer;transition:transform .15s}
+.lt-feat::before,.lt-feat::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none}
+.lt-feat::before{width:150px;height:150px;right:-40px;top:-50px}
+.lt-feat::after{width:90px;height:90px;right:60px;bottom:-45px}
+.lt-feat:hover{transform:translateY(-2px)}.lt-feat:active{transform:scale(.985)}
+.lt-feat>*{position:relative;z-index:1}
+.lt-fi{font-size:2.3rem;flex:none}
+.lt-feat b{display:block;font-size:1.12rem;color:inherit}
+.lt-feat small{display:block;color:inherit;opacity:.88;line-height:1.4;margin-top:2px}
+.lt-go{margin-left:auto;flex:none;background:rgba(255,255,255,.26);border-radius:999px;padding:8px 15px;font-weight:700;white-space:nowrap}
+.lt-h{display:flex;align-items:center;gap:12px;margin:28px 0 12px}
+.lt-h i{font-style:normal;flex:none;width:42px;height:42px;border-radius:13px;background:var(--grad);color:var(--onac);display:grid;place-items:center;font-size:1.25rem;box-shadow:var(--sh)}
+.lt-h b{display:block;font-size:1.1rem}
+.lt-h small{display:block;color:var(--mu);line-height:1.45;margin-top:2px}
+.lt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lt-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:var(--r,16px);box-shadow:var(--sh);color:var(--tx);cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+.lt-tile:hover,.lt-tile:focus-visible{transform:translateY(-3px);border-color:var(--ac);box-shadow:var(--glow,var(--sh))}
+.lt-tile:active{transform:scale(.97)}
+.lt-tile.all{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+.lt-g{font-size:2.1rem;line-height:1.15;font-weight:700;margin-bottom:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.lt-tile b{font-size:.98rem;line-height:1.25}
+.lt-tile small{color:var(--mu)}
+.lt-n{margin-top:6px;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+@media(max-width:760px){.lt-grid{grid-template-columns:repeat(2,1fr)}.lt-feat{padding:16px}.lt-go{padding:7px 12px}}
+@media(max-width:420px){.lt-go{display:none}.lt-g{font-size:1.8rem}}
+
+/* ===== Sistem tombol seragam ===== */
+:root{--btn-h:44px}
+button{letter-spacing:.01em}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+/* Utama */
+.btn,main .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);padding:10px 20px;border:0;border-radius:999px;background:var(--grad);color:var(--onac);font-weight:700;line-height:1.2;text-align:center;box-shadow:var(--glow,0 4px 14px rgba(0,0,0,.22)),inset 0 1px 0 rgba(255,255,255,.3);overflow:hidden;transition:transform .15s,filter .15s,box-shadow .2s}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.3) 50%,transparent 62%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover::after{transform:translateX(130%)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.97);filter:brightness(.97)}
+/* Sekunder */
+.btn.alt,main .btn.alt{background:color-mix(in srgb,var(--ac) 9%,var(--card));color:var(--ac);border:1px solid color-mix(in srgb,var(--ac) 36%,var(--bd));box-shadow:none}
+.btn.alt::after{display:none}
+.btn.alt:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 17%,var(--card));box-shadow:0 5px 16px color-mix(in srgb,var(--ac) 24%,transparent)}
+.btn:disabled,.btn[disabled]{opacity:.5;filter:grayscale(.45);cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled::after{display:none}
+/* Chip kecil di header dan filter */
+.tbb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--bd);color:var(--mu);font-weight:600;font-size:.82rem;transition:transform .15s,color .15s,border-color .15s,box-shadow .2s}
+.tbb:hover{color:var(--ac);border-color:var(--ac);transform:translateY(-1px);box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 20%,transparent)}
+.tbb:active{transform:scale(.96)}
+/* Pilihan jawaban */
+.opts button{min-height:56px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;box-shadow:var(--sh);transition:transform .15s,border-color .15s,background .15s,box-shadow .2s}
+.opts button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card));box-shadow:var(--glow,var(--sh))}
+.opts button:active:not(:disabled){transform:scale(.97)}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--ok) 42%,transparent)}
+.opts button.no{background:var(--no);border-color:var(--no);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--no) 38%,transparent)}
+/* Kartu yang bisa diklik */
+.les:active,.lt-tile:active{transform:scale(.98)}
+/* Tanda Altrax: lencana, footer, watermark halus */
+.by,.ft-m{font-style:normal}
+.by{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:3px 12px 3px 4px;border-radius:999px;font-size:.76rem;font-weight:500;color:var(--mu);text-decoration:none;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--bd);transition:color .15s,border-color .15s}
+.by i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--onac);font-size:.72rem;font-weight:800}
+.by:hover{color:var(--ac);border-color:var(--ac)}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:22px 0 4px;color:var(--mu);font-size:.8rem;text-align:center}
+.ft-m{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--grad);color:var(--onac);font-weight:800;font-size:.85rem;box-shadow:var(--sh)}
+.ft a{color:var(--ac);font-weight:700;text-decoration:none}
+.ft a:hover{text-decoration:underline}
+.ft i{font-style:normal;color:#ff5d8f;display:inline-block;animation:ftb 2.4s ease-in-out infinite}
+.ft small{width:100%;opacity:.7}
+@keyframes ftb{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* Baris tombol: lebar rata */
+#v-kata .row>.btn,.pg-set .row:not(:has(input))>.btn{flex:1 1 210px}
+
+.by .hh{font-style:normal;color:#ff5d8f;display:inline-block;animation:ftb 2.4s ease-in-out infinite}
+.by .nm{font-style:normal;color:var(--ac);font-weight:700}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-</head><body><main>
-<header class="hero"><div class="hd0"><div><h1><b class="g">ひらがな</b><span>Kursus Hiragana</span></h1><p class="sub">Belajar hiragana dari nol: pelajaran, chart, latihan, dan kata. Klik huruf untuk mendengar suaranya.</p></div><div class="tb"><button class="tbb" id="stk" title="Streak belajar">🔥 0</button><button class="tbb" id="sc" title="Ganti antara Hiragana dan Katakana">カタカナ</button><button class="tbb" id="th"></button><button class="tbb" id="pe"></button><button class="tbb" id="fs"></button></div></div><svg class="hs" viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sun1)"/><stop offset="1" style="stop-color:var(--sun2)"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.25"/></linearGradient></defs>
+</head><body><!-- Kursus Kana · dibuat oleh Altrax · github.com/Altrax10 --><main>
+<header class="hero"><div class="hd0"><div><h1><b class="g">ひらがな</b><span>Kursus Hiragana</span></h1><p class="sub">Belajar hiragana dari nol: pelajaran, chart, latihan, dan kata. Klik huruf untuk mendengar suaranya.</p><a class="by" href="https://github.com/Altrax10" target="_blank" rel="noopener" title="Dibuat oleh Altrax"><i>A</i><span>Dibuat dengan <em class="hh">♥</em> oleh <em class="nm">Altrax</em></span></a></div><div class="tb"><button class="tbb" id="stk" title="Streak belajar">🔥 0</button><button class="tbb" id="sc" title="Ganti antara Hiragana dan Katakana">カタカナ</button><button class="tbb" id="th"></button><button class="tbb" id="pe"></button><button class="tbb" id="fs"></button></div></div><svg class="hs" viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sun1)"/><stop offset="1" style="stop-color:var(--sun2)"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.25"/></linearGradient></defs>
 <g style="fill:var(--star)" opacity=".8"><circle cx="40" cy="22" r="1.5"/><circle cx="150" cy="40" r="1.2"/><circle cx="330" cy="18" r="1.5"/><circle cx="470" cy="34" r="1.2"/><circle cx="660" cy="20" r="1.5"/></g>
 <circle class="sun" cx="560" cy="62" r="40" fill="url(#sg)" opacity=".9"/>
 <path d="M360 150 L470 70 L580 150Z" style="fill:var(--ac)" opacity=".22"/>
@@ -342,7 +418,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <path d="M0 128 Q45 108 90 128 T180 128 T270 128 T360 128 T450 128 T540 128 T630 128 T720 128 V150 H0Z" style="fill:var(--ac)" opacity=".3"/>
 <path d="M0 138 Q45 120 90 138 T180 138 T270 138 T360 138 T450 138 T540 138 T630 138 T720 138 V150 H0Z" style="fill:var(--ac)" opacity=".5"/></svg></header>
 <nav id="nav"><button data-t="hari">Hari ini</button><button data-t="kursus" class="on">Kursus</button><button data-t="chart">Chart</button><button data-t="latihan">Latihan</button><button data-t="kata">Kata</button></nav>
-<div id="snd"></div><div id="v-hari" hidden></div><div id="v-kursus"></div><div id="v-chart" hidden></div><div id="v-latihan" hidden></div><div id="v-kata" hidden></div><svg class="sg" width="100%" height="64" aria-hidden="true"><defs><pattern id="sgp" width="40" height="20" patternUnits="userSpaceOnUse"><g fill="none" style="stroke:var(--ac)" stroke-width="1.5"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6"/><circle cx="0" cy="10" r="18"/><circle cx="0" cy="10" r="12"/><circle cx="0" cy="10" r="6"/><circle cx="40" cy="10" r="18"/><circle cx="40" cy="10" r="12"/><circle cx="40" cy="10" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sgp)"/></svg>
+<div id="snd"></div><div id="v-hari" hidden></div><div id="v-kursus"></div><div id="v-chart" hidden></div><div id="v-latihan" hidden></div><div id="v-kata" hidden></div><footer class="ft"><span class="ft-m">A</span><span>Dibuat dengan <i>♥</i> oleh <a href="https://github.com/Altrax10" target="_blank" rel="noopener">Altrax</a></span><small>Kursus Kana · versi <span id="ft-v"></span></small></footer>
+<svg class="sg" width="100%" height="64" aria-hidden="true"><defs><pattern id="sgp" width="40" height="20" patternUnits="userSpaceOnUse"><g fill="none" style="stroke:var(--ac)" stroke-width="1.5"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6"/><circle cx="0" cy="10" r="18"/><circle cx="0" cy="10" r="12"/><circle cx="0" cy="10" r="6"/><circle cx="40" cy="10" r="18"/><circle cx="40" cy="10" r="12"/><circle cx="40" cy="10" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sgp)"/></svg>
 </main>
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
@@ -676,11 +753,18 @@ function chartOld(){
   $('#tg').onclick=()=>{const h=$('#ch').classList.toggle('hide');$('#tg').textContent=h?'Tampilkan romaji':'Sembunyikan romaji (uji dirimu)'};
 }
 function latihan(){
-  app.innerHTML=`<p class="sub">Pilih cara belajar: pelajari bentuk dan urutan goresan, uji ingatan membaca, atau praktikkan menulis sendiri dengan mouse/touchscreen.</p><h2>📖 Belajar menulis hiragana</h2><p class="sub">Pelajari cara membentuk setiap huruf langkah demi langkah. Animasi memperlihatkan urutan goresan, arah tarikan, dan suara pengucapannya. Kamu bisa menjeda dengan memilih huruf, mengulang animasi, serta mengatur kecepatan.</p><div class="grid"><button class="les" id="learn-write"><b>✍️ Mulai belajar menulis</b><br><small>Lihat animasi urutan goresan setiap huruf</small></button></div><h2 style="margin-top:24px">🎯 Tebak huruf</h2><div class="grid">`+
-  [['Dasar (46)','b'],['Dakuten (25)','d'],['Yōon (33)','y'],['Semua huruf','a']].map(x=>`<button class="les" data-s="${x[1]}"><b>${x[0]}</b></button>`).join('')+`</div><h2 style="margin-top:24px">✍️ Latihan menggambar huruf</h2><p class="sub">Satu soal menampilkan romaji dan bunyinya. Tulis bentuk hiragananya di kanvas, lalu tampilkan contoh untuk membandingkan hasil tulisanmu.</p><div class="grid">${[['Hiragana dasar (46)','b'],['Dakuten & handakuten (25)','d'],['Yōon (33)','y'],['Semua huruf (104)','a']].map(x=>`<button class="les" data-draw="${x[1]}"><b>${x[0]}</b><br><small>✍️ Gambar manual</small></button>`).join('')}</div>`;
+  const T=[['Dasar',BASIC,'b','あ'],['Dakuten & handakuten',DAK,'d','が'],['Yōon',YOON,'y','きゃ'],['Semua huruf',ALL,'a','あ〜ん']];
+  const tiles=(attr,tag)=>T.map(x=>`<button class="lt-tile${x[2]==='a'?' all':''}" ${attr}="${x[2]}" data-n="${x[0]}"><span class="lt-g">${x[3]}</span><b>${x[0]}</b><small>${tag}</small><span class="lt-n">${x[1].length} huruf</span></button>`).join('');
+  app.innerHTML=`<p class="lt-intro">Pilih cara belajar: pelajari urutan goresan, uji ingatan membaca, atau latihan menulis sendiri di layar.</p>
+  <button class="lt-feat" id="learn-write"><span class="lt-fi">✍️</span><span><b>Belajar menulis hiragana</b><small>Animasi urutan goresan, arah tarikan, dan suara pengucapan tiap huruf</small></span><span class="lt-go">Mulai ▶</span></button>
+  <div class="lt-h"><i>🎯</i><div><b>Tebak huruf</b><small>Pilih jawaban yang benar. Jawaban benar menambah XP dan penguasaan huruf.</small></div></div>
+  <div class="lt-grid">${tiles('data-s','Kuis pilihan ganda')}</div>
+  <div class="lt-h"><i>🖌️</i><div><b>Latihan menggambar</b><small>Tulis bentuk hiragana di kanvas, lalu tampilkan contoh untuk membandingkan.</small></div></div>
+  <div class="lt-grid">${tiles('data-draw','Gambar manual')}</div>`;
   app.querySelector('#learn-write').onclick=()=>learnAll();
-  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const m={b:BASIC,d:DAK,y:YOON,a:ALL};quiz(m[b.dataset.s],'Latihan: '+b.textContent,latihan,null,ALL)});
-  app.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{const m={b:BASIC,d:DAK,y:YOON,a:ALL};charDrawGame(m[b.dataset.draw],'Gambar: '+b.textContent,latihan)});
+  const M={b:BASIC,d:DAK,y:YOON,a:ALL};
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>quiz(M[b.dataset.s],'Latihan: '+b.dataset.n,latihan,null,ALL));
+  app.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>charDrawGame(M[b.dataset.draw],'Gambar: '+b.dataset.n,latihan));
 }
 const EM={inu:'🐶',neko:'🐱',sakana:'🐟',tori:'🐦',uma:'🐴',usagi:'🐰',saru:'🐵',sora:'☁️',umi:'🌊',yama:'⛰️',kawa:'🏞️',hoshi:'⭐',tsuki:'🌙',hana:'🌸',ame:'🌧️',yuki:'❄️',kaze:'🍃',mizu:'💧',ocha:'🍵',gohan:'🍚',tamago:'🥚',ringo:'🍎',mikan:'🍊',sushi:'🍣',niku:'🥩',yasai:'🥬',pan:'🍞',okashi:'🍪',gyuunyuu:'🥛',ie:'🏠',kutsu:'👟',kasa:'☂️',hon:'📖',tsukue:'🖥️',isu:'🪑',tokei:'⏰',kuruma:'🚗',eki:'🚉',mise:'🏪',gakkou:'🏫',kaban:'🎒',hito:'🧑',tomodachi:'🤝',otoko:'👨',onna:'👩',kodomo:'🧒',haha:'👩‍👧',chichi:'👨‍👧',sensei:'👩‍🏫',ohayou:'🌅',konnichiwa:'☀️',konbanwa:'🌙',sayounara:'👋',arigatou:'🙏',sumimasen:'🙇',hai:'✅',iie:'❌',taberu:'🍽️',nomu:'🥤',miru:'👀',iku:'🚶',kuru:'🏃',ookii:'🐘',chiisai:'🐜',atsui:'🔥',samui:'🥶',oishii:'😋',ima:'⏱️',kyou:'📅',ashita:'➡️',kinou:'⬅️',asa:'🌄',hiru:'🌞',yoru:'🌃',ichi:'1️⃣',san:'3️⃣',yon:'4️⃣',go:'5️⃣',roku:'6️⃣',nana:'7️⃣',hachi:'8️⃣',kyuu:'9️⃣',juu:'🔟',onegaishimasu:'🙏',gomennasai:'🙇',itadakimasu:'🍽️',oyasumi:'😴',tadaima:'🏡',douzo:'🤲',watashi:'🙋',dare:'❓',nani:'❓',doko:'📍',suki:'💖',kirai:'💔'};
 const em=w=>EM[w.r]?`<span class="em">${EM[w.r]}</span>`:'';
@@ -1243,7 +1327,7 @@ function hgame(pool,title,back,mode){
 (()=>{
 const DAY=864e5,INT=[0,1,2,4,8,16],VER=(document.querySelector('meta[name=app-version]')||{}).content||'';
 const key=(o=0)=>new Date(Date.now()+o*DAY).toLocaleDateString('sv');
-const S=()=>{const p=P.pr=P.pr||{};p.xp=p.xp||0;p.days=p.days||{};p.srs=p.srs||{};p.badges=p.badges||{};p.goal=p.goal||20;p.fz=p.fz||0;p.tw=p.tw||{};p.cnt=p.cnt||0;p.ch=p.ch||0;p.best=p.best||0;if(p.snd==null)p.snd=1;p.rem=p.rem||{on:0,t:'19:00'};return p};
+const S=()=>{const p=P.pr=P.pr||{};p.xp=p.xp||0;p.days=p.days||{};p.srs=p.srs||{};p.badges=p.badges||{};p.goal=p.goal||30;if(!p.v2){p.v2=1;if(p.goal===20)p.goal=30}p.fz=p.fz||0;p.tw=p.tw||{};p.cnt=p.cnt||0;p.ch=p.ch||0;p.best=p.best||0;if(p.snd==null)p.snd=1;p.rem=p.rem||{on:0,t:'19:00'};return p};
 const day=(k=key())=>{const p=S();return p.days[k]=p.days[k]||{xp:0,n:0}};
 const okDay=k=>{const d=S().days[k];return !!(d&&(d.ok||d.fz))};
 const streak=()=>{let n=0,o=okDay(key())?0:1;while(okDay(key(-o))){n++;o++}return n};
@@ -1282,7 +1366,7 @@ const badges=()=>{const p=S();BG.forEach(b=>{if(!p.badges[b[0]]&&b[4](p)){p.badg
 /* XP, streak, target */
 const addXP=n=>{const p=S(),d=day();d.xp+=n;p.xp+=n;if(!d.ok&&d.xp>=p.goal){d.ok=1;const s=streak();p.best=Math.max(p.best||0,s);if(s>0&&s%7===0&&p.fz<2){p.fz++;toast('❄️ +1 pembeku streak')}party('🎯 Target harian tercapai! 🔥 '+s+' hari')}badges();save();pill()};
 const tick=()=>{const p=S();const dks=Object.keys(p.days).filter(k=>okDay(k)).sort();if(!dks.length)return;const last=dks[dks.length-1];let gap=[];for(let o=-1;key(o)>last;o--)gap.push(key(o));if(!gap.length||okDay(key())||gap.length>p.fz)return;gap.forEach(k=>{day(k).fz=1;p.fz--});save()};
-const ans=(k,ok,xp)=>{const p=S(),d=day();d.n++;if(k){const r=p.srs[k]=p.srs[k]||{b:0,ok:0,no:0,due:0};if(ok){r.b=Math.min(5,r.b+1);r.ok++;r.due=Date.now()+INT[r.b]*DAY}else{r.b=Math.max(0,r.b-2);r.no++;r.due=Date.now()}}if(ok){p.cnt++;addXP(xp==null?2:xp)}else save()};
+const ans=(k,ok,xp)=>{const p=S(),d=day();d.n++;if(k){const r=p.srs[k]=p.srs[k]||{b:0,ok:0,no:0,due:0};if(ok){r.b=Math.min(5,r.b+1);r.ok++;r.due=Date.now()+INT[r.b]*DAY}else{r.b=Math.max(0,r.b-2);r.no++;r.due=Date.now()}}if(ok){p.cnt++;addXP(xp==null?1:xp)}else save()};
 
 /* pilihan soal: huruf lemah dulu */
 const weak=n=>{const p=S(),now=Date.now(),it=ALL.map(c=>({c,r:p.srs[c.k]}));const due=it.filter(x=>x.r&&x.r.due<=now).sort((a,b)=>a.r.b-b.r.b||b.r.no-a.r.no).map(x=>x.c);const un=it.filter(x=>!x.r).slice(0,10).map(x=>x.c);const rest=it.filter(x=>x.r&&x.r.due>now).sort((a,b)=>a.r.due-b.r.due).map(x=>x.c);return [...due,...un,...rest].slice(0,n)};
@@ -1292,7 +1376,7 @@ const dueList=()=>{const now=Date.now();return ALL.filter(c=>{const r=S().srs[c.
 function drill(o){
   const A=document.getElementById('v-hari'),p=S(),timed=!!o.secs,N=o.n||0;let i=0,s=0,w=0,left=o.secs||0,tm=null,fin=false;const miss=[];
   const pick=()=>{const c=timed?o.pool[Math.random()*o.pool.length|0]:o.pool[i];let d=timed?(Math.random()<.5?0:1):i%2;if(d&&AMB.has(c.r))d=0;return{c,d}};
-  const end=()=>{if(fin)return;fin=true;clearInterval(tm);let xp=0,extra='';if(timed){if(s>(p.tw.best||0)){p.tw.best=s;if(s>0)extra='<p>🏆 Rekor baru!</p>'}badges();save()}else if(i>=N){p.ch++;xp=10;addXP(10)}
+  const end=()=>{if(fin)return;fin=true;clearInterval(tm);let xp=0,extra='';if(timed){if(s>(p.tw.best||0)){p.tw.best=s;if(s>0)extra='<p>🏆 Rekor baru!</p>'}badges();save()}else if(i>=N){p.ch++;xp=5;addXP(5)}
     const pct=s+w?Math.round(s*100/(s+w)):0;
     A.innerHTML=`<div class="q"><h2>${o.title}</h2><div class="big">${timed?s:s+'/'+N}</div><p>${timed?'jawaban benar dalam '+o.secs+' detik · akurasi '+pct+'%':'akurasi '+pct+'%'}${xp?' · +'+xp+' XP bonus':''}</p>${extra}${miss.length?'<div class="tans" style="text-align:left"><b>Perlu diulang</b><br>'+miss.map(c=>`<span style="color:var(--ac)">${c.k}</span> = ${c.r}`).join(' · ')+'</div>':'<div class="tans">Semua benar tanpa salah! 🎉</div>'}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="ag">Ulangi</button><button class="btn alt" id="bk">Kembali</button></div></div>`;
     A.querySelector('#ag').onclick=()=>drill(o.again?o.again():o);A.querySelector('#bk').onclick=hari;if(!timed&&s>=Math.ceil(N*.8)&&N)party('🎉 Tantangan selesai!');pill()};
@@ -1315,7 +1399,7 @@ function hari(){
   const cnt=[0,0,0,0];BASIC.forEach(c=>cnt[st(c.k)]++);const tot=BASIC.length;
   const dn=Math.min(100,Math.round(d.xp*100/p.goal)),lp=Math.round((p.xp-a)*100/(b-a));
   A.innerHTML=`<div class="pg-top"><div class="pg-card pg-streak ${okDay(key())?'hot':''}"><div class="pg-fire">🔥</div><div><b class="pg-n">${s}</b><small>hari beruntun</small></div><div class="pg-side"><span title="Pembeku streak: menyelamatkan 1 hari yang terlewat">❄️ ${p.fz}</span><small>terbaik ${Math.max(s,p.best||0)}</small></div></div>
-  <div class="pg-card"><div class="pg-h"><b>🎯 Target hari ini</b><span>${Math.min(d.xp,p.goal)}/${p.goal} XP</span></div><div class="pbar"><i style="width:${dn}%"></i></div><small>${d.xp>=p.goal?'Selesai! Streak hari ini aman ✅':'Tinggal '+(p.goal-d.xp)+' XP lagi (jawab benar = 2 XP)'}</small>
+  <div class="pg-card"><div class="pg-h"><b>🎯 Target hari ini</b><span>${Math.min(d.xp,p.goal)}/${p.goal} XP</span></div><div class="pbar"><i style="width:${dn}%"></i></div><small>${d.xp>=p.goal?'Selesai! Streak hari ini aman ✅':'Tinggal '+(p.goal-d.xp)+' XP lagi (jawab benar = 1 XP)'}</small>
   <div class="pg-h" style="margin-top:12px"><b>⭐ Level ${L1}</b><span>${p.xp} XP</span></div><div class="pbar lv"><i style="width:${lp}%"></i></div><small>${b-p.xp} XP menuju level ${L1+1}</small></div></div>
   <h2 class="pg-t">Mulai belajar</h2><div class="grid pg-act">
    <button class="les pgb main" id="a-ch"><b>⏱️ Tantangan 5 menit</b><br><small>10 soal dari huruf yang paling lemah</small></button>
@@ -1325,12 +1409,12 @@ function hari(){
   <h2 class="pg-t">Aktivitas 12 minggu</h2><div class="pg-card">${cal()}<div class="cal-k"><small>Sedikit</small><i class="cd l0"></i><i class="cd l1"></i><i class="cd l2"></i><i class="cd l3"></i><small>Banyak</small><i class="cd lfz"></i><small>Beku</small></div></div>
   <h2 class="pg-t">Lencana (${Object.keys(p.badges).length}/${BG.length})</h2><div class="bg-g">${BG.map(b=>`<div class="bgd ${p.badges[b[0]]?'on':''}" title="${b[3]}"><span>${b[1]}</span><b>${b[2]}</b><small>${p.badges[b[0]]?'Diraih '+p.badges[b[0]]:b[3]}</small></div>`).join('')}</div>
   <h2 class="pg-t">Pengaturan</h2><div class="pg-card pg-set">
-   <label>Target harian <select id="s-goal">${[10,20,40,60].map(x=>`<option ${x==p.goal?'selected':''} value="${x}">${x} XP</option>`).join('')}</select></label>
+   <label>Target harian <select id="s-goal">${[20,30,50,80].map(x=>`<option ${x==p.goal?'selected':''} value="${x}">${x} XP</option>`).join('')}</select></label>
    <label><input type="checkbox" id="s-snd" ${p.snd?'checked':''}> Suara perayaan</label>
    <label><input type="checkbox" id="s-rem" ${p.rem.on?'checked':''}> Pengingat belajar jam <input type="time" id="s-rt" value="${p.rem.t}"></label>
    <small>Pengingat hanya muncul selama halaman ini terbuka di browser.</small>
    <div class="row"><button class="btn alt" id="s-ex">⬇️ Simpan cadangan progres</button><button class="btn alt" id="s-im">⬆️ Pulihkan dari cadangan</button><input type="file" id="s-f" accept=".json,application/json" hidden></div>
-   <small>Cadangan manual berupa file. ${VER?'Versi aplikasi: '+VER+'.':''}</small>
+   <small>Cadangan manual berupa file. ${VER?'Versi aplikasi: '+VER+'.':''} Dibuat oleh Altrax.</small>
    <h3 class="pg-t" style="margin:14px 0 6px">☁️ Sinkron cloud</h3>
    ${CS.ui()}</div>`;
   const q=id=>A.querySelector(id);
@@ -1348,7 +1432,7 @@ function hari(){
   q('#s-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;if(!confirm('Ganti semua progres di browser ini dengan isi cadangan?'))return;P=o;save();location.reload()}catch(x){toast('File cadangan tidak valid')}};r.readAsText(f)};
   if(p.best<s){p.best=s;save()}
 }
-window.hari=hari;window.PRG={ans,addXP,st,tick,pill,streak,words:(n,pct)=>{const xp=Math.round(n*pct/100)*2;if(xp>0)addXP(xp)},quizEnd:(s,n)=>{if(s>=8)addXP(5)}};
+window.hari=hari;window.PRG={ans,addXP,st,tick,pill,streak,words:(n,pct)=>{const xp=Math.round(n*pct/100);if(xp>0)addXP(xp)},quizEnd:(s,n)=>{if(s>=8)addXP(3)}};
 
 /* pengingat belajar */
 setInterval(()=>{const p=S();if(!p.rem.on||okDay(key()))return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(hm<p.rem.t||p.rem.last===key())return;p.rem.last=key();save();const m='Belum belajar hari ini. Yuk jaga streak 🔥 '+streak()+' hari!';if('Notification' in window&&Notification.permission==='granted')try{new Notification('Kursus Kana',{body:m})}catch(e){}toast('⏰ '+m)},30000);
@@ -1361,6 +1445,7 @@ setTimeout(chk,4000);document.addEventListener('visibilitychange',()=>{if(!docum
 const _rv=resView;resView=function(A,title,p,n){try{PRG.words(n,p)}catch(e){}return _rv.apply(this,arguments)};
 tick();pill();
 })();
+(()=>{const e=document.getElementById('ft-v'),m=document.querySelector('meta[name=app-version]');if(e&&m)e.textContent=m.content;try{console.log('%cKursus Kana%c  · dibuat oleh Altrax · github.com/Altrax10','font-weight:800;font-size:14px;color:#7c6cff','color:#888')}catch(x){}})();
 document.getElementById('stk').onclick=()=>document.querySelector('#nav button[data-t=hari]').click();
 document.querySelector('#nav button[data-t=hari]').click();
 </script></body></html>
