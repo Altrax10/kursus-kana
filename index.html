@@ -442,6 +442,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 @media(max-width:900px){.gm-g{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.ctb{flex-direction:column;align-items:stretch}.seg{display:grid;grid-template-columns:1fr 1fr}.ctl{justify-content:space-between}.ctl .ib{flex:1}.vs{display:none}}
 @media(max-width:700px){.gm-g{gap:8px}.gm-c{padding:8px}.gm-c button{font-size:.78rem;padding:7px 8px}}@media(max-width:340px){.gm-g{grid-template-columns:1fr}}
+.qn{justify-content:space-between;flex-wrap:nowrap;margin-top:12px}.qn .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head><body><!-- Kursus Kana · dibuat oleh Altrax · github.com/Altrax10 --><main>
 <header class="hero"><div class="hd0"><div><h1><b class="g">ひらがな</b><span>Kursus Hiragana</span></h1><p class="sub">Belajar hiragana dari nol: pelajaran, chart, latihan, dan kata. Klik huruf untuk mendengar suaranya.</p><a class="by" href="https://github.com/Altrax10" target="_blank" rel="noopener" title="Dibuat oleh Altrax"><i>A</i><span>Dibuat dengan <em class="hh">♥</em> oleh <em class="nm">Altrax</em></span></a></div><div class="tb"><button class="tbb" id="stk" title="Streak belajar">🔥 0</button><button class="tbb" id="sc" title="Ganti antara Hiragana dan Katakana">カタカナ</button><button class="tbb" id="th"></button><button class="tbb" id="pe"></button><button class="tbb" id="fs"></button></div></div><svg class="hs" viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sun1)"/><stop offset="1" style="stop-color:var(--sun2)"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.25"/></linearGradient></defs>
@@ -680,22 +681,35 @@ function distract(t,scope,n){
   const bad=t.k==='を'?'o':t.k==='お'?'wo':'',seen=new Set([t.r]),out=[];
   const ph=l=>{l.filter(x=>x.r!==bad&&x.k!==t.k).map(x=>({x,s:(vis(x.k,t.k)?3:0)+(vw(x.r)===vw(t.r)?1.5:0)+(cs(x.r)===cs(t.r)?1.5:0)+Math.random()*2.5})).sort((a,b)=>b.s-a.s).forEach(({x})=>{if(out.length<n&&!seen.has(x.r)){seen.add(x.r);out.push(x)}})};
   ph(scope);if(out.length<n)ph(ALL);return out}
-function startQuiz(i){quiz(L[i][1],`Kuis: ${L[i][0]}`,()=>lesson(i),s=>{if(s>=8){P.done=P.done||{};P.done[i]=Math.max(s,P.done[i]||0);save()}},flat(L.slice(0,i+1)))}
-function quiz(pool,title,back,fin,scope){
+function startQuiz(i){quiz(L[i][1],`Kuis: ${L[i][0]}`,()=>lesson(i),s=>{if(s>=8){P.done=P.done||{};P.done[i]=Math.max(s,P.done[i]||0);save()}},flat(L.slice(0,i+1)),{prev:i>0?()=>lesson(i-1):null,next:i<L.length-1?()=>lesson(i+1):null})}
+function quiz(pool,title,back,fin,scope,nav){
   scope=scope||ALL;const A=app;
   const ts=pool.length<=5?pool.flatMap(c=>[[c,0],[c,1]]):sh(pool).slice(0,10).map((c,i)=>[c,i%2]);
   const q=sh(ts.map(([c,d])=>({c,d:d&&AMB.has(c.r)?0:d}))).slice(0,10);let i=0,s=0;
+  const ch=[],ops=[];/* ch[i] = jawaban terpilih, ops[i] = urutan opsi (tetap saat kembali) */
   const go=()=>{
-    if(i>=q.length){const pass=s>=8;fin&&fin(s);PRG.quizEnd(s);A.innerHTML=`<div class="q"><h2>${title}</h2><div class="big">${s}/10</div><p>${pass?'Bagus sekali! 🎉':'Terus berlatih, kamu pasti bisa.'}</p><div class="row" style="justify-content:center"><button class="btn" id="ag">Ulangi</button><button class="btn alt" id="bk">Kembali</button></div></div>`;
-      A.querySelector('#ag').onclick=()=>quiz(pool,title,back,fin,scope);A.querySelector('#bk').onclick=back;return}
-    const {c,d}=q[i],op=sh([c,...distract(c,scope,3)]);
-    A.innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div><div class="q"><small>${title} · ${i+1}/10 · skor ${s}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana hiragana untuk bunyi ini?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(o=>`<button data-k="${o.k}">${d?o.k:o.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row"><button class="btn alt" id="bk">Keluar</button></div>`;
+    if(i>=q.length){const pass=s>=8;fin&&fin(s);PRG.quizEnd(s);A.innerHTML=`<div class="q"><h2>${title}</h2><div class="big">${s}/10</div><p>${pass?'Bagus sekali! 🎉':'Terus berlatih, kamu pasti bisa.'}</p>${nav?`<div class="row qn"><button class="btn alt" id="lp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="ln"${nav.next?'':' disabled'}>${nav.next?(pass?'Pelajaran berikutnya ›':'Lewati ke berikutnya ›'):'Pelajaran terakhir'}</button></div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn alt" id="pv">Tinjau</button><button class="btn alt" id="ag">Ulangi</button><button class="btn alt" id="bk">Ke pelajaran ini</button></div></div>`;
+      A.querySelector('#pv').onclick=()=>{i=q.length-1;go()};A.querySelector('#ag').onclick=()=>quiz(pool,title,back,fin,scope,nav);A.querySelector('#bk').onclick=back;
+      if(nav){const lp=A.querySelector('#lp'),ln=A.querySelector('#ln');if(nav.prev)lp.onclick=nav.prev;if(nav.next)ln.onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}return}
+    const {c,d}=q[i],op=ops[i]||(ops[i]=sh([c,...distract(c,scope,3)])),last=i===q.length-1;
+    A.innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div><div class="q"><small>${title} · ${i+1}/10 · skor ${s}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana hiragana untuk bunyi ini?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(o=>`<button data-k="${o.k}">${d?o.k:o.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row qn"><button class="btn alt" id="pvq"${i?'':' disabled'}>‹ Sebelumnya</button><button class="btn alt" id="bk">Keluar</button><button class="btn" id="nx" disabled>${last?'Selesai ›':'Lanjut ›'}</button></div>`;
     A.querySelector('#bk').onclick=back;
+    A.querySelector('#pvq').onclick=()=>{if(i){i--;go()}};
+    A.querySelector('#nx').onclick=()=>{i++;go()};
+    const show=k=>{
+      A.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===c.k)x.classList.add('ok');else if(x.dataset.k===k)x.classList.add('no')});
+      const r=k===c.k;
+      A.querySelector('#fb').innerHTML=`<p><b>${r?'Benar! ✅ ':''}${c.k} = ${c.r}</b>${hint(c)?'<br><small>'+esc(hint(c))+'</small>':''}</p><button class="btn alt" id="rf">🔄 Petunjuk lain</button>`;
+      A.querySelector('#rf').onclick=()=>{nxt(c.k);const m=A.querySelector('#fb small');if(m)m.textContent=hint(c)};
+      A.querySelector('#nx').disabled=false;
+    };
     A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
-      A.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===c.k)x.classList.add('ok')});
-      const r=b.dataset.k===c.k;say(c.k);PRG.ans(c.k,r);
-      if(r){s++;setTimeout(()=>{i++;go()},900)}else{b.classList.add('no');A.querySelector('#fb').innerHTML=`<p><b>${c.k} = ${c.r}</b>${hint(c)?'<br><small>'+esc(hint(c))+'</small>':''}</p><button class="btn" id="nx">Lanjut</button> <button class="btn alt" id="rf">🔄 Petunjuk lain</button>`;A.querySelector('#rf').onclick=()=>{nxt(c.k);const m=A.querySelector('#fb small');if(m)m.textContent=hint(c)};A.querySelector('#nx').onclick=()=>{i++;go()}}});
-  };go();
+      const k=b.dataset.k,r=k===c.k;ch[i]=k;if(r)s++;say(c.k);PRG.ans(c.k,r);
+      A.querySelector('.q small').textContent=`${title} · ${i+1}/10 · skor ${s}`;show(k)});
+    if(ch[i]!==undefined)show(ch[i]);
+  };
+  document.onkeydown=e=>{const n=A.querySelector('#nx');if(!n||!A.querySelector('.qn'))return;if((e.key==='ArrowRight'||e.key==='Enter')&&!n.disabled){e.preventDefault();n.click()}else if(e.key==='ArrowLeft'){const v=A.querySelector('#pvq');if(v&&!v.disabled){e.preventDefault();v.click()}}};
+  go();
 }
 let CW=72,MAN=false;
 function fit(){const m=document.documentElement.clientWidth<700,n=(typeof NCOL==='number'?NCOL:5),box=$('#ch')||$('main'),lw=m?36:52,avail=box.clientWidth-16-lw-4*(n+1);CW=Math.max(m?48:52,Math.min(m?84:120,Math.floor(avail/n)));const c=$('#ch');if(c)c.style.setProperty('--cw',CW+'px')}
