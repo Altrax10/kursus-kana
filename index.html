@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-06.8">
+<meta name="app-version" content="2026-12-06.9">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -580,7 +580,11 @@ details{margin:2px 0 12px}summary{cursor:pointer;font-size:14px;font-weight:700;
 
 @media (pointer:coarse){select{font-size:16px}.sw button{width:44px;height:44px}label span{padding:9px 16px}}
 @media (max-width:520px){header{padding:8px 10px}h1{font-size:19px}.top{flex-wrap:wrap}.sw{max-width:none;flex:1 1 100%}.lg{padding:12px 14px}}
-.p,.lg{overflow-wrap:anywhere}.p table{display:block;overflow-x:auto;max-width:100%}img,svg{max-width:100%}
+.lg{overflow-wrap:anywhere}img,svg{max-width:100%}
+.pn .tw{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:linear-gradient(90deg,var(--board) 30%,#0000) left/28px 100% no-repeat local,linear-gradient(270deg,var(--board) 30%,#0000) right/28px 100% no-repeat local,linear-gradient(90deg,rgba(0,0,0,.4),#0000) left/10px 100% no-repeat scroll,linear-gradient(270deg,rgba(0,0,0,.4),#0000) right/10px 100% no-repeat scroll}
+.pn td,.pn th{overflow-wrap:normal;word-break:normal}
+.pn tr>:first-child:not(:nth-last-child(2)){position:sticky;left:0;z-index:1;background:var(--board);box-shadow:1px 0 0 rgba(243,241,231,.28)}.pn th:first-child:not(:nth-last-child(2)){background:var(--board2)}
+@media (max-width:520px){.pn table{font-size:13px;line-height:1.45}.pn th,.pn td{padding:6px 8px}.pn td:first-child{min-width:5.5em}.pn td:last-child{min-width:9.5em}.pn caption{font-size:14px}}
 </style><div class="mnb"><header><div class="top"><h1>日本語<small>Minna No Nihongo</small></h1><div class="sw"><button id="pv" aria-label="Bab sebelumnya">‹</button><select id="bb"></select><button id="nx" aria-label="Bab berikutnya">›</button></div></div><div class="tg2"><label><input type="checkbox" id="y"><span>Romaji</span></label><label><input type="checkbox" id="z" checked><span>Label kata</span></label></div></header><main id="app"></main></div></template>
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
