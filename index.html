@@ -538,7 +538,7 @@ const hint=c=>{const l=lst(c);return l.length?l[((P.hi&&P.hi[c.k])||0)%l.length]
 function setH(k,v){const c=byK(k);P.hints=P.hints||{};P.hi=P.hi||{};if(v&&![c.h,...(c.a||[])].includes(v))P.hints[k]=v;else delete P.hints[k];P.hi[k]=Math.max(0,lst(c).indexOf(v));save();mark(k)}
 function nxt(k){const n=lst(byK(k)).length;if(n<2)return;P.hi=P.hi||{};P.hi[k]=((P.hi[k]||0)+1)%n;save()}
 function rfAll(){ALL.forEach(c=>nxt(c.k))}
-const EA=k=>`<button class="btn alt" onclick="event.stopPropagation();rfC('${k}')">🔄 Petunjuk lain</button> <button class="btn alt" onclick="event.stopPropagation();edC('${k}')">✎ Ubah</button>`;
+const EA=k=>`<button class="btn alt" onclick="event.stopPropagation();rfC('${k}')">🔄 Petunjuk lain</button> <button class="btn alt" onclick="event.stopPropagation();edC('${k}')">✎ Ubah</button> <button class="btn alt" onclick="event.stopPropagation();strokes('${k}')">✍️ Urutan tulis</button>`;
 function rfC(k){nxt(k);cardShow(k)}
 function rfP(k){nxt(k);pick(k,1)}
 const TTS='speechSynthesis' in window;let VOICE=null,U=null;
@@ -676,13 +676,13 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const t=b.dat
 function kursus(){
   const n=Object.keys(P.done||{}).length;
   app.innerHTML=`<p class="sub">Selesai: <b>${n}</b> dari ${L.length} pelajaran. Selesaikan kuis dengan skor 8/10 atau lebih untuk menandai pelajaran selesai.</p><div class="grid one">`+
-  L.map((l,i)=>{const d=(P.done||{})[i];return `<button class="les row ${d!=null?'done':''}" onclick="lesson(${i})"><div><small>Pelajaran ${i+1}</small><b>${l[0].split(' (')[0]}</b><small>${d!=null?'✓ skor terbaik '+d+'/10':'Belum selesai'}</small></div><span class="k">${l[1].slice(0,5).map(c=>c.k).join('')}</span></button>`}).join('')+'</div>';
+  L.map((l,i)=>{const d=(P.done||{})[i];return `<button class="les row ${d!=null?'done':''}" onclick="lesson(${i})"><div><small>Pelajaran ${i+1}</small><b>${l[0].split(' (')[0]}</b><small>${d!=null?'✓ skor terbaik '+d+'/10':'Belum selesai'}${(P.wd||{})[i]!=null?' · ✍️ menulis '+P.wd[i]+'%':''}</small></div><span class="k">${l[1].slice(0,5).map(c=>c.k).join('')}</span></button>`}).join('')+'</div>';
 }
 function lesson(i){
   const l=L[i];
   app.innerHTML=`<button class="btn alt" onclick="kursus()">← Semua pelajaran</button><h2>Pelajaran ${i+1}: ${l[0]}</h2><p class="sub">Klik kartu untuk mendengar pelafalan. Ucapkan setiap huruf keras-keras sambil menulisnya 5 kali di kertas.</p><div class="cards">`+
   l[1].map(c=>`<div class="card" data-k="${c.k}" onclick="say('${c.k}')" style="cursor:pointer"><div class="big">${c.k}</div><div class="ro">${c.r}</div><div class="h">${esc(hint(c))}</div>${bi(c)}<div class="ea">${EA(c.k)}</div></div>`).join('')+
-  `</div><button class="btn" onclick="startQuiz(${i})">Mulai kuis pelajaran</button> <button class="btn alt" onclick="rfAll();lesson(${i})">🔄 Petunjuk lain (semua)</button>`;
+  `</div><button class="btn" onclick="startQuiz(${i})">Mulai kuis pelajaran</button> <button class="btn" onclick="startWriteQuiz(${i})">✍️ Kuis menulis</button> <button class="btn alt" onclick="rfAll();lesson(${i})">🔄 Petunjuk lain (semua)</button>`;
 }
 const VIS=['さち','ぬめ','ねれわ','はほ','るろ','いり','すむ','あお','まよ','きさ','けはほ','うら','らち','しつ','へく','たな','にこ','ゆぬ','やか','ふぷ','のめ'].map(x=>[...x]);
 const bs=k=>k.normalize('NFD')[0],vis=(a,b)=>VIS.some(g=>g.includes(a)&&g.includes(b))||bs(a[0])===bs(b[0])||(a.length>1&&b.length>1&&a[1]===b[1]);
@@ -692,6 +692,7 @@ function distract(t,scope,n){
   const ph=l=>{l.filter(x=>x.r!==bad&&x.k!==t.k).map(x=>({x,s:(vis(x.k,t.k)?3:0)+(vw(x.r)===vw(t.r)?1.5:0)+(cs(x.r)===cs(t.r)?1.5:0)+Math.random()*2.5})).sort((a,b)=>b.s-a.s).forEach(({x})=>{if(out.length<n&&!seen.has(x.r)){seen.add(x.r);out.push(x)}})};
   ph(scope);if(out.length<n)ph(ALL);return out}
 function startQuiz(i){quiz(L[i][1],`Kuis: ${L[i][0]}`,()=>lesson(i),s=>{if(s>=8){P.done=P.done||{};P.done[i]=Math.max(s,P.done[i]||0);save()}},flat(L.slice(0,i+1)),{prev:i>0?()=>lesson(i-1):null,next:i<L.length-1?()=>lesson(i+1):null})}
+function startWriteQuiz(i){charDrawGame(L[i][1],`Kuis menulis: ${L[i][0]}`,()=>lesson(i),p=>{P.wd=P.wd||{};P.wd[i]=Math.max(p,P.wd[i]||0);save()})}
 function fbBox(c,k){const w=k===c.k?null:byK(k),r=!w;
   const box=(cls,t,x)=>`<div class="fbk ${cls}"><b>${t}</b>${bi(x)||(hint(x)?'<small>'+esc(hint(x))+'</small>':'')}</div>`;
   return box('ok',(r?'Benar! ✅ ':'✅ Yang benar: ')+c.k+' = '+c.r,c)+(w?box('no','❌ Pilihanmu: '+w.k+' = '+w.r,w):'')}
@@ -1385,10 +1386,10 @@ function mgame(pool,title,back,mode){
 
 
 /* Latihan menggambar karakter tunggal, terpisah dari latihan menulis kata. */
-function charDrawGame(chars,title,back){
+function charDrawGame(chars,title,back,fin){
   const A=app,base=chars.slice(),q=sh(base).slice(0,Math.min(KN,base.length)),n=q.length,miss=new Set();let c=0,x=0;
   const go=()=>{
-    if(!q.length){resView(A,title,c+x?Math.round(c*100/(c+x)):0,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back),back);return}
+    if(!q.length){const pc=c+x?Math.round(c*100/(c+x)):0;fin&&fin(pc);resView(A,title,pc,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back),back);return}
     const v=q[0];let strokes=[],drawing=false,current=null,shown=false;
     A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss)}<div class="tc"><div class="tl">${title}</div><div class="tgw" style="font-size:2.2rem">${v.r}</div><div class="tl">Gambarkan huruf hiragana untuk bunyi di atas</div>
       <div class="hw-wrap"><div class="hw-top"><span>✍️ Kanvas latihan huruf</span><span id="hw-count">0 goresan</span></div><canvas id="hw-pad" aria-label="Kanvas menggambar satu huruf hiragana"></canvas><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Undo</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button></div><div id="hw-ref" hidden><div class="hw-answer">${v.k}</div><div class="hw-note">${v.r} — contoh bentuk huruf yang benar</div></div><div class="hw-note">Tulis sendiri dari ingatan. Gunakan mouse atau jari pada touchscreen.</div></div>
@@ -1404,7 +1405,7 @@ function charDrawGame(chars,title,back){
     A.querySelector('#hw-clear').onclick=()=>{strokes=[];redraw();check.disabled=true;A.querySelector('#hw-count').textContent='0 goresan'};
     A.querySelector('#hw-undo').onclick=()=>{strokes.pop();redraw();check.disabled=!strokes.length;A.querySelector('#hw-count').textContent=strokes.length+' goresan'};
     A.querySelector('#hw-show').onclick=()=>{shown=!shown;A.querySelector('#hw-ref').hidden=!shown;A.querySelector('#hw-show').textContent=shown?'🙈 Sembunyikan contoh':'👁 Lihat contoh'};
-    const finish=ok=>{if(ok)c++;else{x++;miss.add(v.k)}q.shift();A.querySelector('#ctl').style.display='none';msg.textContent=ok?'Bagus! Lanjut ke huruf berikutnya.':'Huruf ini akan masuk daftar pengulangan.';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r}</b></div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;say(v.k);A.querySelector('#nx').onclick=go};
+    const finish=ok=>{if(ok)c++;else{x++;miss.add(v.k)}q.shift();A.querySelector('#ctl').style.display='none';msg.textContent=ok?'Bagus! Lanjut ke huruf berikutnya.':'Huruf ini akan masuk daftar pengulangan.';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r}</b>${strokeBtns(v.k)}</div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;say(v.k);A.querySelector('#nx').onclick=go};
     check.onclick=()=>{if(!strokes.length)return;shown=true;A.querySelector('#hw-ref').hidden=false;A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.textContent='Bandingkan tulisanmu dengan contoh. Penilaian dilakukan sendiri, bukan otomatis.';A.querySelector('#ctl').innerHTML='<button class="btn" id="yes">✅ Sudah benar</button><button class="btn alt" id="no">↻ Belum benar</button>';A.querySelector('#yes').onclick=()=>finish(true);A.querySelector('#no').onclick=()=>{x++;miss.add(v.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button>';const b=A.querySelector('#sb');b.disabled=true;b.onclick=check.onclick;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Coba gambar ulang huruf ini.'}};
     A.querySelector('#gv').onclick=()=>finish(false);requestAnimationFrame(setup);
   };go();
