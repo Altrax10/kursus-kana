@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Hiragana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-06.3">
+<meta name="app-version" content="2026-12-06.4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1917;--card:#292524;--tx:#f3ece4;--mu:#a8a098;--ac:#ef6b5f;--ac2:#3b2522;--bd:#3d3834;--ok:#5cc48a;--no:#ff8a80;color-scheme:dark}}
@@ -465,9 +466,10 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 :root[data-style="papan"] .tbb{border-style:dashed}
 :root[data-style="papan"] #v-minna{--board:rgba(255,255,255,.035);--board2:rgba(0,0,0,.22);--pshadow:none;--pborder:2px dashed rgba(241,239,228,.42);--yel:#ffd966;--yb:#ffd966;--ctl:rgba(241,239,228,.5);--ch:#f1efe4;--chm:#c3d2c9;--n:#8fd3ff;--n2:#7be8d6;--v:#b8f08a;--ai:#ffb86b;--an:#e0b8ff;--acc:#ff9b9b}
 @media (max-width:700px){:root[data-style="papan"] body::after{border-width:5px}}
+h1 .logo{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:10px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}.hero svg.logo{display:inline-block}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Yomogi&family=Patrick+Hand&display=swap" rel="stylesheet">
 </head><body><!-- Kursus Kana · dibuat oleh Altrax · github.com/Altrax10 --><main>
-<header class="hero"><div class="hd0"><div><h1><b class="g">ひらがな</b><span>Kursus Hiragana</span></h1><p class="sub">Belajar hiragana dari nol: pelajaran, chart, latihan, dan kata. Klik huruf untuk mendengar suaranya.</p><a class="by" href="https://github.com/Altrax10" target="_blank" rel="noopener" title="Dibuat oleh Altrax"><i>A</i><span>Dibuat dengan <em class="hh">♥</em> oleh <em class="nm">Altrax</em></span></a></div><div class="tb"><button class="tbb" id="stk" title="Streak belajar">🔥 0</button><button class="tbb" id="sc" title="Ganti antara Hiragana dan Katakana">カタカナ</button><button class="tbb" id="th"></button><button class="tbb" id="pe"></button><button class="tbb" id="fs"></button></div></div><svg class="hs" viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sun1)"/><stop offset="1" style="stop-color:var(--sun2)"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.25"/></linearGradient></defs>
+<header class="hero"><div class="hd0"><div><h1><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Logo Kursus Hiragana"><rect width="64" height="64" rx="15" style="fill:var(--ac)"/><circle cx="32" cy="33" r="19" fill="#fff" opacity=".22"/><g fill="#fff"><path d="M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z"/><rect x="14" y="28" width="36" height="4.5" rx="1.5"/><rect x="19" y="24" width="5.5" height="28" rx="1.5"/><rect x="39.5" y="24" width="5.5" height="28" rx="1.5"/><rect x="29.5" y="23" width="5" height="6"/></g></svg><b class="g">ひらがな</b><span>Kursus Hiragana</span></h1><p class="sub">Belajar hiragana dari nol: pelajaran, chart, latihan, dan kata. Klik huruf untuk mendengar suaranya.</p><a class="by" href="https://github.com/Altrax10" target="_blank" rel="noopener" title="Dibuat oleh Altrax"><i>A</i><span>Dibuat dengan <em class="hh">♥</em> oleh <em class="nm">Altrax</em></span></a></div><div class="tb"><button class="tbb" id="stk" title="Streak belajar">🔥 0</button><button class="tbb" id="sc" title="Ganti antara Hiragana dan Katakana">カタカナ</button><button class="tbb" id="th"></button><button class="tbb" id="pe"></button><button class="tbb" id="fs"></button></div></div><svg class="hs" viewBox="0 0 720 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sun1)"/><stop offset="1" style="stop-color:var(--sun2)"/></linearGradient><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ac);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--ac);stop-opacity:.25"/></linearGradient></defs>
 <g style="fill:var(--star)" opacity=".8"><circle cx="40" cy="22" r="1.5"/><circle cx="150" cy="40" r="1.2"/><circle cx="330" cy="18" r="1.5"/><circle cx="470" cy="34" r="1.2"/><circle cx="660" cy="20" r="1.5"/></g>
 <circle class="sun" cx="560" cy="62" r="40" fill="url(#sg)" opacity=".9"/>
 <path d="M360 150 L470 70 L580 150Z" style="fill:var(--ac)" opacity=".22"/>
@@ -478,7 +480,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 <g style="fill:var(--petal)"><circle cx="652" cy="30" r="6"/><circle cx="632" cy="46" r="5"/><circle cx="676" cy="44" r="5"/><circle cx="690" cy="22" r="6"/><circle cx="612" cy="60" r="4.5"/></g><g fill="#fff" opacity=".8"><circle cx="652" cy="30" r="1.8"/><circle cx="690" cy="22" r="1.8"/><circle cx="632" cy="46" r="1.6"/></g>
 <path d="M0 128 Q45 108 90 128 T180 128 T270 128 T360 128 T450 128 T540 128 T630 128 T720 128 V150 H0Z" style="fill:var(--ac)" opacity=".3"/>
 <path d="M0 138 Q45 120 90 138 T180 138 T270 138 T360 138 T450 138 T540 138 T630 138 T720 138 V150 H0Z" style="fill:var(--ac)" opacity=".5"/></svg></header>
-<nav id="nav"><button data-t="hari">Home</button><button data-t="kursus" class="on">Kursus</button><button data-t="chart">Chart</button><button data-t="latihan">Latihan</button><button data-t="kata">Kata</button><button data-t="minna">Minna</button></nav>
+<nav id="nav"><button data-t="hari">Home</button><button data-t="kursus" class="on">Kursus</button><button data-t="chart">Chart</button><button data-t="latihan">Latihan</button><button data-t="kata">Kata</button><button data-t="minna" title="Minna No Nihongo" aria-label="Minna No Nihongo">Minna</button></nav>
 <div id="snd"></div><div id="v-hari" hidden></div><div id="v-kursus"></div><div id="v-chart" hidden></div><div id="v-latihan" hidden></div><div id="v-kata" hidden></div><div id="v-minna" hidden></div><footer class="ft"><span class="ft-m">A</span><span>Dibuat dengan <i>♥</i> oleh <a href="https://github.com/Altrax10" target="_blank" rel="noopener">Altrax</a></span><small>Kursus Kana · versi <span id="ft-v"></span></small></footer>
 <svg class="sg" width="100%" height="64" aria-hidden="true"><defs><pattern id="sgp" width="40" height="20" patternUnits="userSpaceOnUse"><g fill="none" style="stroke:var(--ac)" stroke-width="1.5"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6"/><circle cx="0" cy="10" r="18"/><circle cx="0" cy="10" r="12"/><circle cx="0" cy="10" r="6"/><circle cx="40" cy="10" r="18"/><circle cx="40" cy="10" r="12"/><circle cx="40" cy="10" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#sgp)"/></svg>
 </main>
@@ -527,7 +529,8 @@ details{margin:2px 0 12px}summary{cursor:pointer;font-size:14px;font-weight:700;
 .op:disabled{cursor:default}.op:disabled:hover{background:transparent}.op.ok:disabled{opacity:1}.op.no:disabled{opacity:.6}
 
 .top{flex-wrap:wrap}.top h1{white-space:nowrap}.top .sw{flex:1 1 220px;max-width:none}
-</style><div class="mnb"><header><div class="top"><h1>日本語<small>Minna no Nihongo I</small></h1><div class="sw"><button id="pv" aria-label="Bab sebelumnya">‹</button><select id="bb"></select><button id="nx" aria-label="Bab berikutnya">›</button></div></div><div class="tg2"><label><input type="checkbox" id="y"><span>Romaji</span></label><label><input type="checkbox" id="z" checked><span>Label kata</span></label></div></header><main id="app"></main></div></template>
+.pn .pi{font-size:15px;line-height:1.75;margin:0 0 10px}.pn ul{margin:8px 0 10px;padding-left:20px;font-size:15px;line-height:1.7}.pn li{margin:5px 0}.pn b{color:var(--ch)}.pn .rm{font-style:normal;font-size:.8em;color:var(--chm);margin-left:2px;font-weight:400}.pn .tw{overflow-x:auto;margin:10px 0;border-radius:10px}.pn table{border-collapse:collapse;min-width:100%;font-size:14px;line-height:1.55}.pn caption{caption-side:top;text-align:left;font-weight:700;font-size:15px;color:var(--yel);padding:2px 0 6px}.pn th,.pn td{border:1px solid rgba(243,241,231,.28);padding:7px 10px;text-align:left;vertical-align:top}.pn th{background:var(--board2);color:var(--yel);white-space:nowrap}.pn td:first-child{min-width:7em}.pn td:last-child{min-width:11em}.pn .wr{margin-top:10px;font-size:14px;line-height:1.6;background:var(--board2);border-radius:10px;padding:9px 12px;border-left:4px solid var(--yb)}
+</style><div class="mnb"><header><div class="top"><h1>日本語<small>Minna No Nihongo</small></h1><div class="sw"><button id="pv" aria-label="Bab sebelumnya">‹</button><select id="bb"></select><button id="nx" aria-label="Bab berikutnya">›</button></div></div><div class="tg2"><label><input type="checkbox" id="y"><span>Romaji</span></label><label><input type="checkbox" id="z" checked><span>Label kata</span></label></div></header><main id="app"></main></div></template>
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
 let P={};try{P=JSON.parse(localStorage.getItem('hira')||'{}')}catch(e){}
@@ -856,8 +859,248 @@ AP(15,"Setelah melakukan: ～てから、～","<n>KB</n> <x>を</x> <v>KK て</v
 AP(18,"Menyebut beberapa contoh kegiatan: ～たり ～たり します","<v>KK た</v><x>り</x> <v>KK た</v><x>り</x> <v>します</v>","Hari Minggu, belanja dan menonton film.","にちようび:nichiyōbi:n,は:wa:x,かいもの:kaimono:n,を:o:x,したり:shitari:v,えいが:eiga:n,を:o:x,みたり:mitari:v,します。:shimasu:v",[["Saat libur, tidur dan menonton TV.","やすみ:yasumi:n,は:wa:x,ねたり:netari:v,テレビ:terebi:n,を:o:x,みたり:mitari:v,します。:shimasu:v"],["Di kelas, menulis dan membaca.","きょうしつ:kyōshitsu:n,で:de:x,かいたり:kaitari:v,よんだり:yondari:v,します。:shimasu:v"]]);
 AP(20,"Mengutip ucapan: ～と いいます","<n>KB</n> <x>は</x> <x>kalimat biasa</x> <x>と</x> <v>いいます</v>","Guru bilang besok ada tes.","せんせい:sensei:n,は:wa:x,あした:ashita:n,テスト:tesuto:n,が:ga:x,ある:aru:v,と:to:x,いいました。:iimashita:v",[["Tanaka bilang dia sibuk.","たなかさん:Tanaka san:n,は:wa:x,いそがしい:isogashii:ai,と:to:x,いいました。:iimashita:v"],["Sebelum makan, katakan “itadakimasu”.","しょくじ:shokuji:n,の:no:x,まえ:mae:n,に:ni:x,いただきます:itadakimasu:x,と:to:x,いいます。:iimasu:v"]]);
 D.forEach(function(l,i){l[0]='Bab '+(i+1)+' · '+MNT[i]});
+/*MN-EXP*/
+var EXP=[
+{i:`Kalimat paling dasar adalah <b>A は B です</b>, artinya “A adalah B”. Kata “adalah” cukup ditulis <x>です</x>⟦desu⟧ di akhir kalimat dan tidak berubah menurut orangnya.`,
+t:[["Empat bentuk kalimat dasar",[["Bentuk","Pola","Contoh","Arti"],["Biasa","A は B です","わたしは がくせいです。⟦watashi wa gakusei desu⟧","Saya mahasiswa."],["Negatif","A は B じゃ ありません","サントスさんは せんせいじゃ ありません。","Santos bukan guru."],["Tanya","A は B ですか","ミラーさんは かいしゃいんですか。","Apakah Miller karyawan?"],["“Juga”","A も B です","ミラーさんも かいしゃいんです。","Miller juga karyawan."]]]],
+k:[`<x>は</x>⟦wa⟧ menandai topik (“kalau soal A ...”). Ditulis は tetapi dibaca <b>wa</b>.`,
+`<x>か</x>⟦ka⟧ di akhir kalimat membuatnya jadi pertanyaan, tanpa tanda tanya, dan nadanya naik. Jawab dengan はい⟦hai⟧ “ya” atau いいえ⟦iie⟧ “bukan/tidak”.`,
+`<x>も</x>⟦mo⟧ = “juga”, menggantikan は pada kalimat itu.`,
+`<x>の</x>⟦no⟧ menghubungkan dua nomina: わたしの せんせい = “guru saya”.`,
+`<x>さん</x>⟦san⟧ ditambahkan ke nama orang lain sebagai tanda hormat. Jangan dipakai untuk nama sendiri.`,
+`Nomina tidak berubah untuk jamak: がくせい bisa berarti “mahasiswa” atau “para mahasiswa”.`],
+w:`は dibaca “wa”, bukan “ha”. じゃ ありません boleh ditulis ではありません (lebih formal), artinya sama.`},
+
+{i:`Bahasa Jepang punya tiga kata “ini/itu” yang dibedakan menurut <b>jarak dari pembicara dan lawan bicara</b>. Polanya <b>ko- · so- · a- · do-</b> dan akan terus muncul di bab berikutnya.`,
+t:[["Perbedaan これ・それ・あれ (berdiri sendiri) dan この・その・あの (harus diikuti nomina)",[["Posisi benda","Berdiri sendiri","+ nomina","Contoh"],["Dekat <b>saya</b> (pembicara)","<x>これ</x>⟦kore⟧ ini","<x>この</x>⟦kono⟧ + N","これは ほんです。Ini buku."],["Dekat <b>kamu</b> (lawan bicara)","<x>それ</x>⟦sore⟧ itu","<x>その</x>⟦sono⟧ + N","それは ほんですか。Itu buku? (di dekatmu)"],["Jauh dari <b>kita berdua</b>","<x>あれ</x>⟦are⟧ itu (di sana)","<x>あの</x>⟦ano⟧ + N","あれは ほんです。Itu buku (di sana)."],["Menanyakan “yang mana”","<x>どれ</x>⟦dore⟧","<x>どの</x>⟦dono⟧ + N","あなたの かさは どれですか。Payung Anda yang mana?"]]],
+["Tanya-jawab: “itu” dari mulut lawan bicara berubah menjadi “ini”",[["Dialog","Arti"],["A: それは なんですか。⟦sore wa nan desu ka⟧","A: Itu apa? (benda ada di dekat B)"],["B: これは じしょです。⟦kore wa jisho desu⟧","B: Ini kamus. (bagi B, benda itu dekat)"],["A: あれは なんですか。⟦are wa nan desu ka⟧","A: Itu apa? (benda jauh dari kita berdua)"],["B: あれは とけいです。⟦are wa tokei desu⟧","B: Itu jam."]]]],
+k:[`<b>これ = ini</b> (dekat pembicara), <b>それ = itu</b> (dekat lawan bicara), <b>あれ = itu yang di sana</b> (jauh dari keduanya), <b>どれ = yang mana</b> (memilih dari tiga atau lebih).`,
+`<b>Bedanya それ dan あれ:</b> keduanya sering diterjemahkan “itu”, tetapi それ berarti dekat <b>lawan bicara</b>, sedangkan あれ jauh dari <b>kita berdua</b>.`,
+`<b>Sudut pandang berpindah saat tanya-jawab.</b> Kalau lawan bicara bertanya それは なんですか, kamu menjawab <b>これ</b>は ～です, karena bagimu benda itu dekat. Jadi それ dijawab dengan これ.`,
+`Kalau kamu dan lawan bicara berdiri berdampingan, benda yang dekat kalian berdua disebut これ, dan yang jauh dari kalian berdua disebut あれ. それ dipakai bila benda lebih dekat ke lawan bicara atau menunjuk hal yang baru ia katakan.`,
+`<b>これ</b> berdiri sendiri: これは ほんです。 Tidak boleh これ ほん. <b>この</b> harus langsung diikuti nomina: この ほん⟦kono hon⟧ “buku ini”. Aturan sama untuk その, あの, どの.`,
+`これ/それ/あれ hanya untuk <b>benda</b>. Untuk tempat pakai ここ/そこ/あそこ (Bab 3). Untuk orang pakai この ひと, あの ひと.`,
+`Kepemilikan: N の. この かさは わたしのです。 “Payung ini punya saya.” Nomina setelah の boleh dihilangkan bila sudah jelas. Tanya pemilik: だれの⟦dare no⟧ “milik siapa”.`,
+`Benar/salah: ええ、そうです⟦ee, sou desu⟧ “Ya, benar”, atau いいえ、ちがいます⟦iie, chigaimasu⟧ “Bukan”. Tanya “apa”: なんですか⟦nan desu ka⟧.`],
+w:`これ・それ・あれ tidak bisa langsung diikuti nomina. Kalau ada nomina sesudahnya, pakai この・その・あの. Jangan pakai これ untuk tempat atau orang.`},
+
+{i:`Setelah benda (Bab 2), sekarang <b>tempat</b>. Aturan jaraknya sama persis: ko-, so-, a-, do-.`,
+t:[["Seri ko-so-a-do: benda, tempat, dan arah",[["Jarak","Benda","Nomina","Tempat","Arah / sopan"],["Dekat saya","これ⟦kore⟧","この","<x>ここ</x>⟦koko⟧ di sini","こちら⟦kochira⟧"],["Dekat kamu","それ⟦sore⟧","その","<x>そこ</x>⟦soko⟧ di situ","そちら⟦sochira⟧"],["Jauh dari kita","あれ⟦are⟧","あの","<x>あそこ</x>⟦asoko⟧ di sana","あちら⟦achira⟧"],["Tanya","どれ⟦dore⟧","どの","<x>どこ</x>⟦doko⟧ di mana","どちら⟦dochira⟧"]]]],
+k:[`<b>ここ/そこ/あそこ</b> menunjuk <b>tempat</b>. Pola: ここは しょくどうです “Ini kantin”, atau でんわは あそこです “Telepon ada di sana”. Tanya: でんわは どこですか。`,
+`<b>こちら/そちら/あちら/どちら</b> adalah versi <b>sopan</b> dari ここ/そこ/あそこ/どこ, dan juga bisa berarti “arah”. Dipakai juga untuk memperkenalkan orang: こちらは ミラーさんです。 “Ini Pak Miller.”`,
+`Menanyakan negara atau perusahaan dengan sopan memakai どちら: おくには どちらですか。 “Anda dari negara mana?”`,
+`Menanyakan asal barang: これは どこの ～ですか “Ini buatan mana?”. Jawab: にほんの ～です。`,
+`Seperti di Bab 2: kalau lawan bicara bertanya dengan そこ, kamu menjawab dengan ここ.`],
+w:`Jangan tertukar: <b>これ</b> untuk benda, <b>ここ</b> untuk tempat. これは しょくどうです itu salah. Yang benar: ここは しょくどうです。`},
+
+{i:`Mulai bab ini ada <b>kata kerja bentuk sopan (ます)</b>. Bentuknya tidak berubah menurut orang (saya/kamu/dia sama).`,
+t:[["Empat bentuk kata kerja sopan",[["Bentuk","Arti","Contoh"],["～ます⟦masu⟧","kebiasaan atau akan","おきます⟦okimasu⟧ bangun"],["～ません⟦masen⟧","tidak","おきません tidak bangun"],["～ました⟦mashita⟧","sudah (lampau)","おきました sudah bangun"],["～ませんでした⟦masen deshita⟧","tidak (lampau)","おきませんでした tidak bangun"]]]],
+k:[`Waktu dengan angka pasti pakai <x>に</x>⟦ni⟧: ろくじに おきます “bangun jam 6”, にちようびに “pada hari Minggu”.`,
+`Waktu tanpa angka pasti <b>tidak</b> pakai に: まいあさ⟦maiasa⟧ tiap pagi, きょう hari ini, あした besok, きのう kemarin, いま sekarang, こんばん nanti malam.`,
+`<x>から</x>⟦kara⟧ = dari, <x>まで</x>⟦made⟧ = sampai: くじから ごじまで はたらきます。 “Bekerja dari jam 9 sampai jam 5.”`,
+`Tanya jam: いま なんじですか。 “Sekarang jam berapa?” Jawab dengan ～じ⟦ji⟧ untuk jam dan ～ふん/ぷん⟦fun/pun⟧ untuk menit.`,
+`Nomina juga punya bentuk lampau: きのうは やすみでした “Kemarin libur”. Untuk nomina pakai でした, bukan ました.`],
+w:`に dipakai setelah jam, tanggal, dan nama hari, tetapi <b>tidak</b> setelah まいあさ, きょう, あした, いま. Dan ます bukan hanya “sekarang”; artinya “biasa” atau “akan”.`},
+
+{i:`Tiga kata kerja gerak: いきます⟦ikimasu⟧ pergi, きます⟦kimasu⟧ datang, かえります⟦kaerimasu⟧ pulang. Masing-masing ditemani partikel untuk tujuan, kendaraan, dan teman.`,
+t:[["Tiga partikel penting",[["Partikel","Fungsi","Contoh"],["<x>へ</x>⟦e⟧","ke (tujuan)","がっこうへ いきます。Pergi ke sekolah."],["<x>で</x>⟦de⟧","naik / dengan (kendaraan)","でんしゃで いきます。Pergi naik kereta."],["<x>と</x>⟦to⟧","bersama (orang)","ともだちと かえります。Pulang bersama teman."]]]],
+k:[`へ ditulis へ tetapi dibaca <b>e</b>. Tujuan boleh juga memakai に: がっこうに いきます (artinya sama).`,
+`Kendaraan memakai で. <b>Jalan kaki</b> memakai あるいて⟦aruite⟧ tanpa で: あるいて いきます。`,
+`Sendirian: ひとりで⟦hitori de⟧. Contoh: ひとりで いきます “Pergi sendirian”.`,
+`Kata tanya: どこへ⟦doko e⟧ ke mana, なんで⟦nan de⟧ naik apa, だれと⟦dare to⟧ dengan siapa, いつ⟦itsu⟧ kapan.`,
+`Menyangkal “ke mana pun”: どこへも いきません “Tidak pergi ke mana-mana”.`],
+w:`へ dibaca “e”. Jalan kaki tidak pakai で. と dipakai untuk teman yang <b>ikut</b> pergi, sedangkan で untuk kendaraan.`},
+
+{i:`Bab ini memperkenalkan <x>を</x>⟦o⟧ untuk objek, serta ajakan dengan <b>～ませんか</b> dan <b>～ましょう</b>.`,
+t:[["を, で, dan へ: jangan tertukar",[["Partikel","Menandai","Contoh"],["<x>を</x>⟦o⟧","benda yang dikenai aksi","パンを たべます。Makan roti."],["<x>で</x>⟦de⟧","<b>tempat</b> melakukan aksi","えきで しんぶんを かいます。Beli koran di stasiun."],["<x>へ</x>⟦e⟧","tujuan gerakan","えきへ いきます。Pergi ke stasiun."]]],
+["Dua cara mengajak",[["Bentuk","Nuansa","Contoh"],["～ませんか⟦masen ka⟧","“mau ... tidak?” (sopan, memberi pilihan)","いっしょに ひるごはんを たべませんか。Mau makan siang bersama?"],["～ましょう⟦mashou⟧","“ayo ...!” (menyetujui atau mengajak)","ええ、たべましょう。Ya, ayo makan."]]]],
+k:[`を ditulis を tetapi dibaca <b>o</b>. Hanya dipakai sebagai partikel.`,
+`Menolak ajakan dengan halus: ちょっと……⟦chotto⟧ atau すみません、ちょっと…… “Maaf, agak sulit ...”.`,
+`<b>します</b>⟦shimasu⟧ “melakukan” bisa digabung dengan nomina: サッカーを します “main sepak bola”, べんきょうを します “belajar”.`,
+`Kata tanya: なにを しますか⟦nani o shimasu ka⟧ “Melakukan apa?”, なにを たべますか “Makan apa?”. いっしょに⟦issho ni⟧ = bersama.`],
+w:`Tempat melakukan aksi pakai <b>で</b>, bukan を atau へ. Tempat tujuan pakai へ. を hanya untuk benda yang dikenai aksi.`},
+
+{i:`Dua hal baru: <x>で</x> untuk <b>alat</b> dan bahasa, serta kata kerja memberi dan menerima. Ada juga <b>もう</b> untuk “sudah”.`,
+t:[["Memberi dan menerima",[["Kata kerja","Arah","Pola","Contoh"],["あげます⟦agemasu⟧","saya memberi ke orang lain","A は B に N を あげます","ともだちに はなを あげます。Memberi bunga ke teman."],["もらいます⟦moraimasu⟧","saya menerima dari orang lain","B は A に N を もらいます","ともだちに はなを もらいます。Menerima bunga dari teman."],["おしえます / かします","mengajarkan / meminjamkan","A は B に N を ...","せんせいは がくせいに にほんごを おしえます。"]]]],
+k:[`<x>で</x> untuk alat atau cara: はしで たべます “makan dengan sumpit”, にほんごで はなします “bicara dalam bahasa Jepang”. Tanya: なんで⟦nan de⟧ “dengan apa?”.`,
+`Menanyakan arti dalam bahasa lain: ～は にほんごで なんですか “~ dalam bahasa Jepang apa?”.`,
+`<x>に</x> menandai <b>orang penerima atau sumber</b> pada あげます, もらいます, かします, かります, おしえます, ならいます.`,
+`Beda arah: あげます = memberi, もらいます = menerima. Keduanya memakai に untuk orangnya, tetapi artinya berlawanan. Untuk もらいます, orang sumber boleh pakai に atau から.`,
+`<b>もう～ました</b>⟦mou ... mashita⟧ = “sudah ...”. Jawab: はい、もう たべました “Ya, sudah” atau いいえ、<b>まだ</b>です⟦mada desu⟧ “Belum”.`],
+w:`あげます tidak dipakai untuk “seseorang memberi saya”. Untuk itu pakai くれます (Bab 24). Jawaban “belum” adalah まだです, bukan ません.`},
+
+{i:`Kata sifat Jepang ada dua keluarga: <b>kata sifat-i</b> (berakhir い) dan <b>kata sifat-na</b> (memakai な sebelum nomina). Cara memakainya berbeda.`,
+t:[["Perbedaan kata sifat-i dan kata sifat-na",[["","Kata sifat-i","Kata sifat-na"],["Contoh","おいしい⟦oishii⟧ enak, たかい⟦takai⟧ tinggi/mahal","しずか⟦shizuka⟧ tenang, きれい⟦kirei⟧ bersih"],["Sebelum nomina","langsung: おいしい りょうり","tambah な: しずかな まち"],["Akhir kalimat","おいしいです","しずかです"],["Negatif","～くないです: おいしくないです","～じゃ ありません: しずかじゃ ありません"]]]],
+k:[`Cara mengenali: kata berakhir い biasanya kata sifat-i. Tetapi ada kata sifat-na yang berakhir い: <b>きれい</b>, <b>ゆうめい</b>, <b>きらい</b>. Hafalkan sebagai na.`,
+`とても⟦totemo⟧ “sangat”, あまり⟦amari⟧ + negatif “tidak terlalu”: あまり たかくないです。`,
+`Tanya: どうですか⟦dou desu ka⟧ “Bagaimana (kondisinya)?”, どんな N ですか⟦donna N desu ka⟧ “N seperti apa?”.`,
+`Menyambung dengan が “tetapi”: おいしいですが、たかいです。 “Enak, tetapi mahal.”`,
+`いい⟦ii⟧ “baik” tidak beraturan: negatifnya <b>よくないです</b>, bukan いくないです.`],
+w:`Kata sifat-na memakai な <b>hanya</b> sebelum nomina; di akhir kalimat tanpa な (しずかです, bukan しずかなです). Kata sifat-i tidak pernah diberi な.`},
+
+{i:`Bab ini punya dua partikel yang mirip tetapi beda tugas: <b>が</b> untuk perasaan dan kemampuan, <b>を</b> untuk tindakan. Ada juga <b>から</b> untuk alasan.`,
+t:[["を dan が",[["","を","が"],["Dipakai dengan","kata kerja tindakan (たべます, よみます)","すき, きらい, じょうず, へた, わかります, あります"],["Contoh","ほんを よみます。Membaca buku.","ねこが すきです。Suka kucing."]]],
+["Dua から yang berbeda",[["Arti","Letak","Contoh"],["から = dari","setelah titik awal","くじから はたらきます。Bekerja dari jam 9."],["から = karena","setelah klausa alasan","ひまですから、あそびに いきます。Karena senggang, saya main."]]]],
+k:[`Objek perasaan dan kemampuan memakai が: すきです (suka), きらいです (tidak suka), じょうずです (pandai), へたです (kurang pandai), わかります (mengerti), あります (punya).`,
+`Tingkat: よく⟦yoku⟧ “baik/sering”, だいたい⟦daitai⟧ “kurang lebih”, すこし⟦sukoshi⟧ “sedikit”, あまり + negatif “tidak terlalu”, ぜんぜん⟦zenzen⟧ + negatif “sama sekali tidak”.`,
+`Tanya alasan: どうして⟦doushite⟧ ですか “Mengapa?”. Jawab: ～からです⟦kara desu⟧ “Karena ...”.`,
+`Pola alasan: <b>alasan から、akibat</b>. Alasan ditulis lebih dulu. ですから di awal kalimat berarti “karena itu”.`,
+`Tanya “suka apa”: なにが すきですか⟦nani ga suki desu ka⟧ memakai が, bukan を.`],
+w:`Jangan tulis ねこを すきです. Yang benar ねこが すきです。 Dan から “karena” diletakkan <b>sesudah</b> alasan, bukan sebelumnya.`},
+
+{i:`Untuk mengatakan sesuatu “ada”, bahasa Jepang membedakan <b>あります</b> (benda dan tumbuhan) dan <b>います</b> (orang dan hewan).`,
+t:[["あります dan います",[["Kata kerja","Untuk","Contoh"],["<x>あります</x>⟦arimasu⟧","benda mati, tumbuhan, kejadian","つくえの うえに ほんが あります。Di atas meja ada buku."],["<x>います</x>⟦imasu⟧","orang dan hewan","いすの したに ねこが います。Di bawah kursi ada kucing."]]],
+["Dua pola: “ada apa” dan “di mana letaknya”",[["Pola","Fokus","Contoh"],["Tempat に N が あります/います","memberitahu bahwa N ada di tempat itu (N baru)","つくえの うえに ほんが あります。"],["N は tempat に あります/います","menjelaskan letak N yang sudah diketahui","ほんは つくえの うえに あります。"]]]],
+k:[`に menandai <b>tempat keberadaan</b>, sedangkan で menandai <b>tempat melakukan aksi</b>: つくえの うえに ほんが あります (ada) ≠ つくえの うえで ほんを よみます (aksi).`,
+`Kata posisi: うえ⟦ue⟧ atas, した⟦shita⟧ bawah, まえ depan, うしろ belakang, みぎ kanan, ひだり kiri, なか dalam, そと luar, となり sebelah, よこ samping, ちかく dekat, あいだ antara.`,
+`Tanya: なにが ありますか⟦nani ga arimasu ka⟧ “Ada apa?”, だれが いますか⟦dare ga imasu ka⟧ “Ada siapa?”, どこに ありますか “Di mana?”.`,
+`Negatif: ありません (tidak ada benda), いません (tidak ada orang atau hewan).`,
+`Menyebut beberapa contoh: ～や～など⟦ya ... nado⟧ “... dan ... dan sebagainya”.`],
+w:`Jangan pakai あります untuk orang atau hewan; pakai います. Dan jangan pakai で untuk “ada di”; pakai に.`},
+
+{i:`Menghitung memakai <b>kata bantu bilangan</b> yang berbeda menurut jenis benda. Jumlah diletakkan <b>sesudah partikel dan sebelum kata kerja</b>.`,
+t:[["Kata bantu bilangan utama",[["Untuk","Bentuk","Contoh"],["benda umum","ひとつ, ふたつ, みっつ ... とお (1–10)","りんごを みっつ かいました。"],["orang","ひとり, ふたり, さんにん ...","がくせいが ふたり います。"],["benda tipis (kertas, tiket)","～まい⟦mai⟧","きってを ごまい ください。"],["mesin, kendaraan","～だい⟦dai⟧","くるまが にだい あります。"],["lantai (階)","～かい⟦kai⟧","さんかいに あります。"],["kali (回)","～かい⟦kai⟧","いっしゅうかんに にかい いきます。"]]]],
+k:[`Susunan: N を <b>jumlah</b> kata kerja: りんごを みっつ かいました。 Tidak ada partikel sesudah jumlah.`,
+`Tanya: いくつ⟦ikutsu⟧ “berapa (benda)?”, なんにん “berapa orang?”, なんまい, なんだい, なんかい, なんじかん “berapa jam?”.`,
+`Orang: <b>ひとり</b> (1) dan <b>ふたり</b> (2) tidak beraturan. Mulai 3 pakai ～にん: さんにん, よにん ...`,
+`<b>Jangka waktu</b> tanpa partikel: ～じかん jam, ～かげつ⟦kagetsu⟧ bulan, ～ねん tahun. Tanya: どのくらい⟦donokurai⟧ “berapa lama?”.`,
+`<b>ごろ</b>⟦goro⟧ untuk <b>titik waktu</b> (sekitar jam 7: しちじごろ). <b>ぐらい</b>⟦gurai⟧ untuk <b>lamanya</b> (kira-kira 1 jam: いちじかんぐらい). Jangan tertukar.`,
+`Frekuensi: ～に ～かい: いっしゅうかんに さんかい “3 kali seminggu”.`],
+w:`Jangan beri partikel setelah jumlah: りんごを みっつ かいます, bukan りんごを みっつを かいます. Dan jangan pakai ～つ untuk orang; pakai ～にん.`},
+
+{i:`Bab ini mengajarkan bentuk <b>lampau</b> kata sifat dan nomina, serta <b>perbandingan</b>.`,
+t:[["Lampau kata sifat dan nomina",[["Jenis","Sekarang","Lampau","Negatif lampau"],["Kata sifat-i","あついです","あつかったです","あつくなかったです"],["Kata sifat-na","しずかです","しずかでした","しずかじゃ ありませんでした"],["Nomina","あめです","あめでした","あめじゃ ありませんでした"]]],
+["Tiga pola perbandingan",[["Pola","Arti","Contoh"],["A は B より ～","A lebih ... daripada B","でんしゃは バスより はやいです。"],["A と B と どちらが ～ですか","membandingkan <b>dua</b> hal","バスと でんしゃと どちらが はやいですか。"],["N の なかで なにが いちばん ～","paling ... (<b>tiga atau lebih</b>)","にほんで ふじさんが いちばん たかいです。"]]]],
+k:[`Lampau kata sifat-i: buang い, tambah かったです (あつい → あつかったです). Negatif lampau: ～くなかったです.`,
+`Kata sifat-na dan nomina: ～でした. Negatif: ～じゃ ありませんでした.`,
+`いい⟦ii⟧ tidak beraturan: <b>よかったです</b>, bukan いかったです.`,
+`<b>どちら</b>⟦dochira⟧ untuk <b>dua</b> pilihan. <b>いちばん</b>⟦ichiban⟧ untuk <b>tiga atau lebih</b> (dengan なに, どこ, だれ, いつ).`,
+`Menjawab どちら: ～のほうが ～です⟦no hou ga ... desu⟧: でんしゃのほうが はやいです。 “Kereta lebih cepat.”`],
+w:`Lampau kata sifat-i: あつい → あつかったです (bukan あついでした). Kata sifat-na dan nomina memakai でした.`},
+
+{i:`Dua jenis keinginan: <b>ほしい</b> untuk “ingin memiliki benda”, dan <b>～たい</b> untuk “ingin melakukan sesuatu”. Keduanya berperilaku seperti kata sifat-i.`,
+t:[["ほしい dan ～たい",[["","ほしい⟦hoshii⟧","～たい⟦tai⟧"],["Arti","ingin memiliki (benda)","ingin melakukan (aksi)"],["Dipasang pada","nomina: N が ほしいです","kata kerja (stem ます): V たいです"],["Contoh","くるまが ほしいです。Ingin mobil.","すしを たべたいです。Ingin makan sushi."],["Negatif","ほしくないです","たべたくないです"],["Lampau","ほしかったです","たべたかったです"]]]],
+k:[`Stem ます = kata kerja tanpa ます: たべます → たべ, いきます → いき. Tambah たいです.`,
+`Objek ～たい boleh を atau が: すしを/が たべたいです。 Objek ほしい harus が.`,
+`Menanyakan keinginan lawan bicara: なにが ほしいですか。 / なにを たべたいですか。`,
+`Tujuan gerak: <b>tempat へ ～に いきます/きます/かえります</b>. Sebelum に boleh <b>nomina kegiatan</b> (かいもの) atau <b>stem ます</b> (かい): デパートへ かいものに いきます。`,
+`ほしい dan ～たい hanya untuk perasaan <b>pembicara</b> atau pertanyaan kepada lawan bicara.`],
+w:`ほしい memakai が, bukan を. ～たい dipasang pada stem ます (たべたい), bukan ますたい. Dan keduanya tidak dipakai untuk menyebut keinginan orang ketiga.`},
+
+{i:`Bentuk て adalah fondasi banyak pola. Cara membentuknya ditentukan oleh <b>kelompok kata kerja</b>.`,
+t:[["Aturan bentuk て",[["Kelompok","Akhiran ます","Bentuk て","Contoh"],["I (godan)","～い・ち・り ます","<x>って</x>","かいます → かって, まちます → まって, かえります → かえって"],["I","～み・び・に ます","<x>んで</x>","のみます → のんで, あそびます → あそんで"],["I","～き ます","<x>いて</x>","かきます → かいて (kecuali いきます → <b>いって</b>)"],["I","～ぎ ます","<x>いで</x>","およぎます → およいで"],["I","～し ます","<x>して</x>","はなします → はなして"],["II (ichidan)","stem berakhir え・い","buang ます + <x>て</x>","たべます → たべて, みます → みて"],["III","します / きます","して / きて","べんきょうします → べんきょうして, きます → きて"]]]],
+k:[`<b>～て ください</b>⟦te kudasai⟧ = “tolong ...”: ここに なまえを かいて ください。`,
+`<b>～て います</b>⟦te imasu⟧ = “sedang ...”: いま べんきょうして います。`,
+`<b>～ましょうか</b>⟦mashouka⟧ = “Mau saya ...?” (menawarkan bantuan): にもつを もちましょうか。`,
+`Mengenali kelompok II: stem berakhir bunyi え atau い (たべ, み, おき). Tetapi ada pengecualian yang termasuk kelompok I: かえります, はいります, はしります.`,
+`Menolak permintaan dengan halus: すみません、ちょっと……`],
+w:`いきます → <b>いって</b> (bukan いいて). かえります dan はいります termasuk kelompok I walau terlihat seperti II: かえって, はいって.`},
+
+{i:`Memakai bentuk て, bab ini mengajarkan <b>izin dan larangan</b>, serta ～ています untuk <b>keadaan</b>.`,
+t:[["Izin, larangan, dan keadaan",[["Pola","Arti","Contoh"],["V て も いいです","boleh ...","ここで しゃしんを とっても いいです。"],["V て は いけません","dilarang ...","ここで たばこを すっては いけません。"],["V て います (keadaan)","berada dalam keadaan ...","とうきょうに すんで います。"]]]],
+k:[`Menanyakan izin: ～ても いいですか⟦temo ii desu ka⟧ “Bolehkah ...?”. Menolak: いいえ、いけません atau lebih halus すみません、ちょっと……`,
+`Pada larangan, は dibaca <b>wa</b>: ～てはいけません⟦te wa ikemasen⟧.`,
+`<b>ています</b> punya tiga makna: (1) sedang berlangsung, (2) keadaan hasil (すんでいます “tinggal”, けっこんしています “sudah menikah”, もっています “memiliki”), (3) pekerjaan atau kebiasaan (はたらいています).`,
+`しっています⟦shitte imasu⟧ “tahu”. Negatifnya <b>しりません</b>⟦shirimasen⟧, bukan しっていません.`],
+w:`Jawaban “tidak tahu” adalah <b>しりません</b>, bukan しっていません. Dan は pada ては dibaca wa.`},
+
+{i:`Bentuk て juga dipakai untuk <b>menyambung</b> beberapa aksi atau sifat dalam satu kalimat. Waktu (lampau/negatif) hanya ditunjukkan oleh kata terakhir.`,
+t:[["Cara menyambung",[["Yang disambung","Bentuk","Contoh"],["Kata kerja","V て, V て, V ます","おきて、シャワーを あびて、でかけます。"],["Kata sifat-i","い → ～くて","このへやは ひろくて、あかるいです。"],["Kata sifat-na / nomina","～で","しずかで、きれいです。"]]]],
+k:[`Urutan kata kerja sama dengan urutan kejadian: bangun → mandi → berangkat.`,
+`<b>V てから</b>⟦te kara⟧ = “setelah ... (barulah ...)”: ごはんを たべてから、くすりを のみます。`,
+`Beda <b>て</b> dan <b>てから</b>: V て hanya menyusun urutan, sedangkan V てから menegaskan “setelah A selesai, baru B”.`,
+`N1 は N2 が Adj: ミラーさんは あたまが いいです “Miller itu pintar”. は menandai topik, が menandai bagian yang dijelaskan.`,
+`Bertanya cara atau rute: どうやって⟦dou yatte⟧ いきますか “Bagaimana cara pergi?”.`],
+w:`Waktu lampau atau negatif hanya di kata kerja terakhir: おきて、シャワーを あびて、でかけました. ～くて hanya untuk kata sifat-i; kata sifat-na pakai で.`},
+
+{i:`Bentuk ない adalah bentuk negatif kata kerja, dasar untuk larangan, kewajiban, dan ketidakperluan.`,
+t:[["Cara membentuk bentuk ない",[["Kelompok","Cara","Contoh"],["I","ubah bunyi akhir kamus ke baris あ (a), lalu tambah ない. う → <b>わ</b>","かく → かかない, のむ → のまない, かう → かわない, はなす → はなさない"],["II","buang る, tambah ない","たべる → たべない, みる → みない"],["III","する → しない, くる → こない","べんきょうする → べんきょうしない"]]],
+["Tiga pola dengan ない",[["Pola","Arti","Contoh"],["V ないで ください","tolong jangan ...","ここで はしらないで ください。"],["V なければ なりません","harus ...","くすりを のまなければ なりません。"],["V なくても いいです","tidak perlu ...","あした こなくても いいです。"]]]],
+k:[`Perhatikan: <b>なければ なりません</b> (harus) berlawanan dengan <b>なくても いいです</b> (tidak perlu).`,
+`<b>ない</b> berperilaku seperti kata sifat-i: ～ない → ～なかった (lampau), ～なくて (menyambung).`,
+`Larangan tegas: ～ては いけません (Bab 15). Permintaan halus untuk tidak melakukan: ～ないで ください.`,
+`Kata kerja <b>ある</b> berbeda: negatifnya <b>ない/ありません</b>, bukan あらない.`],
+w:`Kelompok I yang berakhir う: かう → <b>かわない</b> (bukan かあない). なければ なりません berarti “harus”, bukan “tidak boleh”.`},
+
+{i:`Bentuk kamus (jisho-kei) adalah bentuk dasar kata kerja yang tertera di kamus. Dipakai untuk kemampuan dan “sebelum ...”.`,
+t:[["Bentuk kamus",[["Kelompok","Cara","Contoh"],["I","ubah ～い ます ke baris う (u)","かきます → かく, のみます → のむ, かいます → かう"],["II","stem + る","たべます → たべる, みます → みる"],["III","します → する, きます → くる","べんきょうします → べんきょうする"]]],
+["まえに dan てから",[["Pola","Arti","Contoh"],["V (kamus) まえに","<b>sebelum</b> melakukan","ねる まえに、ほんを よみます。Sebelum tidur, baca buku."],["N の まえに","sebelum N","しょくじの まえに、くすりを のみます。"],["V て から","<b>setelah</b> melakukan","ごはんを たべてから、くすりを のみます。"]]]],
+k:[`<b>ことが できます</b>⟦koto ga dekimasu⟧ = “bisa ...”: ピアノを ひく ことが できます。 こと mengubah kata kerja menjadi nomina.`,
+`Dengan nomina cukup <b>が できます</b>: にほんごが できます “Bisa bahasa Jepang”.`,
+`Hobi: しゅみは V (kamus) こと です。 “Hobi saya ...”.`,
+`Durasi + まえに: さんじかん まえに “3 jam sebelumnya”.`,
+`Kata kerja sebelum まえに <b>selalu</b> bentuk kamus, walaupun kalimat utamanya lampau.`],
+w:`Sebelum まえに dan ことが できます, kata kerja harus bentuk <b>kamus</b>, bukan ます. まえに (sebelum) berbeda dengan てから (setelah).`},
+
+{i:`Bentuk た adalah bentuk lampau biasa. Caranya sama dengan bentuk て: て → <b>た</b>, で → <b>だ</b>.`,
+t:[["Dari bentuk て ke bentuk た",[["Bentuk て","Bentuk た","Contoh"],["～って","<x>～った</x>","かって → かった"],["～んで","<x>～んだ</x>","のんで → のんだ"],["～いて","<x>～いた</x>","かいて → かいた (いった untuk いく)"],["～して","<x>～した</x>","はなして → はなした"],["II, III","<x>～た</x>","たべて → たべた, して → した, きて → きた"]]],
+["Tiga pola bab ini",[["Pola","Arti","Contoh"],["V た ことが あります","pernah ... (pengalaman)","ふじさんに のぼった ことが あります。"],["V たり V たり します","melakukan ... dan ... (contoh kegiatan)","にちようびは かいものを したり、えいがを みたり します。"],["Adj-i く / Adj-na・N に なります","menjadi ...","さむく なりました。 げんきに なりました。"]]]],
+k:[`<b>ことが あります</b> = pernah (pengalaman dalam hidup). Sedangkan ～ました = kejadian lampau tertentu. “Belum pernah”: ～た ことが ありません。`,
+`<b>V たり V たり します</b>: waktu (tense) ada di します. Cocok untuk menyebut beberapa contoh kegiatan.`,
+`Beda <b>～て～て</b> (urutan) dan <b>～たり～たり</b> (contoh kegiatan tanpa urutan pasti).`,
+`<b>なります</b>⟦narimasu⟧ = “menjadi”. Kata sifat-i: buang い, tambah <b>く</b>. Kata sifat-na dan nomina: tambah <b>に</b>.`,
+`Umur: 25さいに なります “menjadi berumur 25”.`],
+w:`Kata sifat-i + <b>く</b> なります, kata sifat-na/nomina + <b>に</b> なります; jangan tertukar. Pengalaman memakai bentuk <b>た</b> + ことが あります.`},
+
+{i:`Bentuk biasa (futsuukei) adalah ragam akrab untuk teman dan keluarga. Ini juga fondasi untuk Bab 21–25.`,
+t:[["Sopan → biasa",[["","Sopan","Biasa"],["Kata kerja","ます / ません / ました / ませんでした","kamus / ない / た / なかった (いく / いかない / いった / いかなかった)"],["Kata sifat-i","～いです / ～くないです / ～かったです","～い / ～くない / ～かった / ～くなかった"],["Kata sifat-na","～です / ～じゃ ありません / ～でした","～だ / ～じゃ ない / ～だった / ～じゃ なかった"],["Nomina","～です / ～じゃ ありません / ～でした","～だ / ～じゃ ない / ～だった / ～じゃ なかった"]]]],
+k:[`Tanya akrab: ～か dibuang, nada naik: いく？ “Mau pergi?”. Kata sifat-na dan nomina juga: ひま？ “Senggang?”.`,
+`Jawaban akrab: はい → <b>うん</b>, いいえ → <b>ううん</b>.`,
+`Partikel は, が, を, へ sering dihilangkan dalam percakapan: ごはん たべた？`,
+`Dipakai kepada teman dekat, keluarga, dan yang lebih muda. Jangan dipakai kepada atasan atau orang yang baru dikenal.`],
+w:`Kata sifat-na dan nomina di akhir kalimat memakai だ (ひまだ), bukan です. Bentuk biasa tidak dipakai kepada atasan.`},
+
+{i:`Bentuk biasa dipakai sebelum <b>と おもいます</b> (saya kira ...) dan <b>と いいます</b> (mengatakan ...).`,
+t:[["Tiga pola utama",[["Pola","Arti","Contoh"],["bentuk biasa と おもいます","saya kira ...","あした あめが ふると おもいます。"],["bentuk biasa と いいます","(orang) mengatakan ...","せんせいは あした テストが あると いいました。"],["「kutipan langsung」と いいます","mengutip persis","「ありがとう」と いいます。"]]]],
+k:[`<b>と</b> di sini menandai isi pikiran atau ucapan. Sebelum と pakai bentuk biasa: ふる, ふらない, ふった, ふらなかった.`,
+`Kata sifat-na dan nomina sebelum と memakai <b>だ</b>: あしたは ひまだと おもいます。`,
+`Menanyakan pendapat: ～に ついて どう おもいますか⟦ni tsuite dou omoimasu ka⟧ “Bagaimana pendapat tentang ~?”.`,
+`Setuju: そう おもいます “Saya juga berpikir begitu”. Tidak setuju: ちがうと おもいます “Saya kira berbeda”.`,
+`Kutipan langsung ditulis dalam 「 」; kutipan tak langsung memakai bentuk biasa tanpa 「 」.`,
+`<b>でしょう？</b>⟦deshou⟧ dengan nada naik = “bukan?”, meminta persetujuan.`],
+w:`Sebelum と おもいます harus bentuk biasa, bukan bentuk ます: ふると おもいます (bukan ふりますと おもいます).`},
+
+{i:`Anak kalimat bisa menerangkan nomina, seperti “yang ...” dalam bahasa Indonesia. Bedanya, <b>klausa ditaruh di depan nomina</b>.`,
+t:[["Urutan dibalik",[["Bahasa Indonesia","Bahasa Jepang"],["buku <b>yang saya beli</b>","<b>わたしが かった</b> ほん"],["orang <b>yang bermain gitar</b>","<b>ギターを ひいている</b> ひと"],["tempat <b>yang saya kunjungi kemarin</b>","<b>きのう いった</b> ところ"]]]],
+k:[`Klausa memakai <b>bentuk biasa</b> (kamus, ない, た, なかった).`,
+`Subjek dalam klausa memakai <b>が</b>, bukan は: ミラーさんが かいた ほん。`,
+`Kata sifat-na → ～な N; nomina → ～の N: しずかな まち, ともだちの いえ.`,
+`Contoh tanya-jawab: どんな ほんですか。 → わたしが かった ほんです。`,
+`Klausa penerang bisa dipakai di mana saja: これは わたしが かった ほんです。`],
+w:`Jangan ikuti urutan bahasa Indonesia. Klausa <b>sebelum</b> nomina, bukan sesudahnya. Subjek dalam klausa pakai が.`},
+
+{i:`Dua pola “ketika/kalau”: <b>とき</b> dan <b>と</b>. Mirip tetapi tidak sama.`,
+t:[["Cara menyambung ke とき",[["Jenis","Bentuk","Contoh"],["Kata kerja","kamus / ない / た + とき","ほんを かりる とき、カードが いります。"],["Kata sifat-i","～い とき","さむい とき、コートを きます。"],["Kata sifat-na","～な とき","ひまな とき、えいがを みます。"],["Nomina","～の とき","あめの とき、いきません。"]]],
+["とき dan と",[["Pola","Makna","Catatan"],["～とき、～","ketika ...","kalimat utama bebas"],["V (kamus) と、～","kalau ... maka pasti ... (akibat otomatis)","tidak boleh diikuti permintaan, ajakan, keinginan, atau izin"]]]],
+k:[`<b>V kamus + とき</b> = saat belum/sedang melakukan. <b>V た + とき</b> = saat sudah selesai melakukan. Contoh: ほんを かりる とき (hendak meminjam) vs かりた とき (setelah meminjam).`,
+`<b>V (kamus) と</b>: akibat otomatis, seperti mesin, hukum alam, atau petunjuk arah: この ボタンを おすと、おつりが でます。 みぎへ まがると、ゆうびんきょくが あります。`,
+`Partikel を untuk titik lintasan: こうえんを さんぽします, はしを わたります, みちを まがります.`,
+`Dalam klausa とき, subjek memakai が.`],
+w:`Kata sifat-na + <b>な</b> + とき, nomina + <b>の</b> + とき. ～と tidak dipakai untuk meminta atau mengajak; untuk itu pakai ～たら (Bab 25).`},
+
+{i:`Tiga kata kerja memberi dan menerima. Kuncinya: <b>arah pemberian</b> dilihat dari posisi pembicara.`,
+t:[["Arah pemberian",[["Kata kerja","Arah","Pola","Contoh"],["<x>あげます</x>⟦agemasu⟧","saya → orang lain","pemberi は penerima に N を あげます","ともだちに はなを あげます。"],["<x>もらいます</x>⟦moraimasu⟧","orang lain → saya","penerima は pemberi に N を もらいます","ともだちに はなを もらいます。"],["<x>くれます</x>⟦kuremasu⟧","orang lain → saya","pemberi は わたしに N を くれます","ともだちが わたしに ほんを くれました。"]]],
+["Memberi dan menerima jasa (～て)",[["Pola","Arti","Contoh"],["V て あげます","saya melakukan sesuatu <b>untuk</b> orang","てつだって あげます。"],["V て もらいます","saya <b>dibantu</b> orang","ともだちに おしえて もらいました。"],["V て くれます","orang melakukan sesuatu <b>untuk saya</b>","ともだちが おしえて くれました。"]]]],
+k:[`<b>くれます</b> dipakai bila penerima adalah <b>saya atau orang dekat saya</b>. Kalau penerima orang lain, pakai あげます.`,
+`<b>もらいます</b> dari sisi penerima, <b>くれます</b> dari sisi pemberi. Artinya sama, sudut pandangnya berbeda.`,
+`<b>～て あげます</b> bisa terdengar seperti “saya berbaik hati”, kurang sopan kepada atasan. Untuk menawarkan bantuan lebih halus: ～ましょうか。`,
+`わたしに “kepada saya” sering dihilangkan pada くれます.`],
+w:`Jangan pakai あげます untuk “dia memberi saya”. Yang benar くれます. Dan ～て あげます kurang sopan kepada atasan.`},
+
+{i:`Dua pola persyaratan: <b>～たら</b> (jika/setelah) dan <b>～ても</b> (meskipun).`,
+t:[["Cara membentuk",[["Jenis","～たら (jika)","～ても (meskipun)"],["Kata kerja","bentuk た + ら: ふったら","bentuk て + も: ふっても"],["Kata sifat-i","～かったら: さむかったら","～くても: さむくても"],["Kata sifat-na","～だったら: ひまだったら","～でも: ひまでも"],["Nomina","～だったら: あめだったら","～でも: あめでも"]]]],
+k:[`<b>～たら</b>: kalau kondisi terpenuhi, maka ... Kalimat sesudahnya bebas (permintaan, ajakan, keinginan boleh). おかねが あったら、りょこうします。`,
+`<b>～ても</b>: meskipun kondisi terpenuhi, hasilnya tetap: あめが ふっても、いきます。`,
+`<b>いくら ～ても</b> = seberapa pun ... tetap ...: いくら かんがえても、わかりません。`,
+`<b>もし</b> di awal menegaskan pengandaian: もし あめが ふったら、...`,
+`Beda dengan ～と (Bab 23): ～と hanya untuk akibat otomatis; ～たら bebas dan bisa diikuti permintaan atau ajakan.`],
+w:`ふったら (bukan ふるたら). ～ても = bentuk て + も, bukan bentuk た.`}
+];
+function RM(s){return String(s).replace(/⟦([^⟧]*)⟧/g,'<i class="rm">($1)</i>')}
+function PX(i){var e=EXP[i];if(!e)return '';var h='<div class="p pn"><div class="ti">📖 Penjelasan Bab '+(i+1)+'</div>';if(e.i)h+='<p class="pi">'+RM(e.i)+'</p>';(e.t||[]).forEach(function(t){h+='<div class="tw"><table><caption>'+t[0]+'</caption><thead><tr>'+t[1][0].map(function(c){return '<th>'+RM(c)+'</th>'}).join('')+'</tr></thead><tbody>'+t[1].slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+RM(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'});if(e.k)h+='<ul>'+e.k.map(function(k){return '<li>'+RM(k)+'</li>'}).join('')+'</ul>';if(e.w)h+='<div class="wr">⚠️ <b>Sering salah:</b> '+RM(e.w)+'</div>';return h+'</div>'}
+/*END-EXP*/
 var h='<div class="lg"><div class="kk"><n1>KB1</n1><n2>KB2</n2><span>kata benda</span><v>KK</v><span>kata kerja</span><ai>KS-i</ai><an>KS-na</an><span>kata sifat</span><x>merah</x><span>bagian tetap</span></div><div class="ks">KT = kata tunjuk (これ, それ, あれ). Label kecil di bawah kata menunjukkan perannya. Terjemahan Indonesia ikut diberi warna yang sama.</div></div>';
-D.forEach(function(l,i){h+='<section data-b="'+i+'"><h2>'+l[0]+'</h2>'+(VO[i]?VT(VO[i]):'');l[1].forEach(function(p,j){if(p.w){h+=RN2(p,TT[i][j],(EX[i]||[])[j],(AR[i]||[])[j]);return}h+='<div class="p"><div class="ti">'+TT[i][j]+'</div><div class="f">'+F(p[0])+(p[4]?'':' <span class="m">→ '+M[i][j]+'</span>')+'</div><div class="e">'+p[1]+'</div><div class="r">'+p[2]+'</div><div class="t">'+p[3]+'</div>'+(p[4]?'<div class="bd">'+p[4]+'</div>':'')+'</div>'});h+='</section>';});
+D.forEach(function(l,i){h+='<section data-b="'+i+'"><h2>'+l[0]+'</h2>'+PX(i)+(VO[i]?VT(VO[i]):'');l[1].forEach(function(p,j){if(p.w){h+=RN2(p,TT[i][j],(EX[i]||[])[j],(AR[i]||[])[j]);return}h+='<div class="p"><div class="ti">'+TT[i][j]+'</div><div class="f">'+F(p[0])+(p[4]?'':' <span class="m">→ '+M[i][j]+'</span>')+'</div><div class="e">'+p[1]+'</div><div class="r">'+p[2]+'</div><div class="t">'+p[3]+'</div>'+(p[4]?'<div class="bd">'+p[4]+'</div>':'')+'</div>'});h+='</section>';});
 R.getElementById('app').innerHTML=h;
 R.getElementById('y').onchange=function(){B.classList.toggle('ro',this.checked)};R.getElementById('z').onchange=function(){B.classList.toggle('nolb',!this.checked)};var sel=R.getElementById('bb');sel.innerHTML=D.map(function(l,i){return '<option value="'+i+'">'+l[0]+'</option>'}).join('');var pv=R.getElementById('pv'),nx=R.getElementById('nx');function show(){var v=+sel.value;R.querySelectorAll('section').forEach(function(s){s.hidden=s.dataset.b!=v});if(SC)window.scrollTo(0,Math.max(0,host.getBoundingClientRect().top+window.scrollY-130));pv.disabled=v==0;nx.disabled=v==D.length-1}sel.onchange=show;show();SC=1;pv.onclick=function(){sel.value=+sel.value-1;show()};nx.onclick=function(){sel.value=+sel.value+1;show()};
 R.querySelectorAll('.jw').forEach(function(d){var b=document.createElement('button');b.className='sp';b.textContent='\u{1F50A}';b.title='Dengar';b.onclick=function(){var t=Array.from(d.querySelectorAll('.w')).map(function(w){return w.firstChild.textContent}).join('');speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(typeof VOICE!=='undefined'&&VOICE){u.voice=VOICE;u.lang=VOICE.lang}u.rate=.8;speechSynthesis.speak(u)};d.appendChild(b)});
@@ -1817,7 +2060,7 @@ function hari(){
    <button class="les pgb" id="a-sr"><b>🔁 Ulangan hari ini</b><br><small>${due?due+' huruf jatuh tempo (ulangan berjarak)':'Belum ada yang jatuh tempo ✅'}</small></button>
    <button class="les pgb" id="a-tw"><b>⚡ Balap 60 detik</b><br><small>Rekor: ${p.tw.best||0} benar</small></button>
    <button class="les pgb" id="a-all"><b>🎯 Tebak huruf: semua huruf</b><br><small>${ALL.length} huruf: dasar, dakuten, yōon · pilihan ganda</small></button></div>
-  <h2 class="pg-t">Progres Minna</h2><div class="pg-card"><div class="pg-h"><b>📘 Minna no Nihongo I</b><span>${mnOk}/25 bab lulus</span></div><div class="pbar"><i style="width:${mnOk*4}%"></i></div><div class="mng">${Array.from({length:25},(_,k)=>`<i class="${mn.ok[k]?'g':mn.runs[k]?'y':''}" title="Bab ${k+1}${mn.ok[k]?': lulus '+mn.ok[k]+'%':''}">${k+1}</i>`).join('')}</div><small>${mnRuns} ronde latihan · lulus = Ujian Akhir Bab ≥ 70% · hijau lulus, kuning sudah dilatih</small><button class="btn" id="a-mn" style="margin-top:10px">Lanjut: Bab ${mnNx+1} · ${MNT[mnNx]}</button></div>
+  <h2 class="pg-t">Progres Minna</h2><div class="pg-card"><div class="pg-h"><b>📘 Minna No Nihongo</b><span>${mnOk}/25 bab lulus</span></div><div class="pbar"><i style="width:${mnOk*4}%"></i></div><div class="mng">${Array.from({length:25},(_,k)=>`<i class="${mn.ok[k]?'g':mn.runs[k]?'y':''}" title="Bab ${k+1}${mn.ok[k]?': lulus '+mn.ok[k]+'%':''}">${k+1}</i>`).join('')}</div><small>${mnRuns} ronde latihan · lulus = Ujian Akhir Bab ≥ 70% · hijau lulus, kuning sudah dilatih</small><button class="btn" id="a-mn" style="margin-top:10px">Lanjut: Bab ${mnNx+1} · ${MNT[mnNx]}</button></div>
   <h2 class="pg-t">Penguasaan huruf dasar</h2><div class="pg-card"><div class="mbar">${[3,2,1,0].map(i=>`<i class="s${i}" style="flex:${cnt[i]}" title="${['Belum dicoba','Masih lemah','Mulai hafal','Hafal'][i]}: ${cnt[i]}"></i>`).join('')}</div><div class="mleg"><span><i class="s3"></i>Hafal ${cnt[3]}</span><span><i class="s2"></i>Mulai hafal ${cnt[2]}</span><span><i class="s1"></i>Lemah ${cnt[1]}</span><span><i class="s0"></i>Belum dicoba ${cnt[0]}</span></div><small>${cnt[3]} dari ${tot} huruf sudah hafal. Warnanya juga tampil di tabel Chart.</small> <button class="btn alt" id="a-ct" style="margin-top:8px">Lihat di Chart</button></div>
   <h2 class="pg-t">Aktivitas 12 minggu</h2><div class="pg-card">${cal()}<div class="cal-k"><small>Sedikit</small><i class="cd l0"></i><i class="cd l1"></i><i class="cd l2"></i><i class="cd l3"></i><small>Banyak</small><i class="cd lfz"></i><small>Beku</small></div></div>
   <h2 class="pg-t">Lencana (${Object.keys(p.badges).length}/${BG.length})</h2><div class="bg-g">${BG.map(b=>`<div class="bgd ${p.badges[b[0]]?'on':''}" title="${b[3]}"><span>${b[1]}</span><b>${b[2]}</b><small>${p.badges[b[0]]?'Diraih '+p.badges[b[0]]:b[3]}</small></div>`).join('')}</div>
