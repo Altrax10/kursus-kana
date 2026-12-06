@@ -939,6 +939,9 @@ AP(12,"Pergi untuk melakukan sesuatu: ～に いきます","<n>KB(tempat)</n> <x
 AP(15,"Setelah melakukan: ～てから、～","<n>KB</n> <x>を</x> <v>KK て</v> <x>から</x> <v>KK</v><x>ます</x>","Setelah makan, minum obat.","ごはん:gohan:n,を:o:x,たべて:tabete:v,から:kara:x,くすり:kusuri:n,を:o:x,のみます。:nomimasu:v",[["Setelah mandi, tidur.","シャワー:shawā:n,を:o:x,あびて:abite:v,から:kara:x,ねます。:nemasu:v"],["Setelah pulang, belajar.","うち:uchi:n,へ:e:x,かえって:kaette:v,から:kara:x,べんきょうします。:benkyō shimasu:v"]]);
 AP(18,"Menyebut beberapa contoh kegiatan: ～たり ～たり します","<v>KK た</v><x>り</x> <v>KK た</v><x>り</x> <v>します</v>","Hari Minggu, belanja dan menonton film.","にちようび:nichiyōbi:n,は:wa:x,かいもの:kaimono:n,を:o:x,したり:shitari:v,えいが:eiga:n,を:o:x,みたり:mitari:v,します。:shimasu:v",[["Saat libur, tidur dan menonton TV.","やすみ:yasumi:n,は:wa:x,ねたり:netari:v,テレビ:terebi:n,を:o:x,みたり:mitari:v,します。:shimasu:v"],["Di kelas, menulis dan membaca.","きょうしつ:kyōshitsu:n,で:de:x,かいたり:kaitari:v,よんだり:yondari:v,します。:shimasu:v"]]);
 AP(20,"Mengutip ucapan: ～と いいます","<n>KB</n> <x>は</x> <x>kalimat biasa</x> <x>と</x> <v>いいます</v>","Guru bilang besok ada tes.","せんせい:sensei:n,は:wa:x,あした:ashita:n,テスト:tesuto:n,が:ga:x,ある:aru:v,と:to:x,いいました。:iimashita:v",[["Tanaka bilang dia sibuk.","たなかさん:Tanaka san:n,は:wa:x,いそがしい:isogashii:ai,と:to:x,いいました。:iimashita:v"],["Sebelum makan, katakan “itadakimasu”.","しょくじ:shokuji:n,の:no:x,まえ:mae:n,に:ni:x,いただきます:itadakimasu:x,と:to:x,いいます。:iimasu:v"]]);
+/*URUTAN-POLA: dasar dulu, tambahan kemudian. RO(indeks bab, urutan baru) menggeser pola, judul, contoh, dan latihan bersama.*/
+function RO(i,o){var pk=function(a){if(!a)return a;var r=[];for(var k=0;k<o.length;k++)r.push(a[o[k]]);return r};D[i][1]=pk(D[i][1]);TT[i]=pk(TT[i]);if(EX[i])EX[i]=pk(EX[i]);if(typeof AR!=='undefined'&&AR[i])AR[i]=pk(AR[i]);if(M[i])M[i]=pk(M[i])}
+RO(0,[0,1,3,2]);RO(1,[1,2,0]);RO(11,[0,1,3,2]);RO(18,[0,2,1]);
 D.forEach(function(l,i){l[0]='Bab '+(i+1)+' · '+MNT[i]});
 /*MN-EXP*/
 var EXP=[
