@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-06.13">
+<meta name="app-version" content="2026-12-06.16"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2069,6 +2069,28 @@ function hgame(pool,title,back,mode){
   };go();
 }
 
+/* ===== Notifikasi push: tetap sampai walau web ditutup (butuh push-server, lihat push-server/README.md) ===== */
+(function(){
+var PUSH_URL='',PUSH_KEY=''; /* isi dua nilai ini setelah deploy push-server */
+var tm=null;
+function cfg(){return !!(PUSH_URL&&PUSH_KEY)}
+function sup(){return location.protocol==='https:'&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function can(){return cfg()&&sup()}
+function on(){return !!(P.pr&&P.pr.push&&P.pr.push.on)}
+function u8(s){var p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,function(c){return c.charCodeAt(0)})}
+function reg(){return navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready})}
+function post(path,body){return fetch(PUSH_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true})}
+function run(){if(!can()||!on()||!window.PRG)return;navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(sub){if(!sub)return;var i=PRG.stInfo(),m=(P.pr.rem&&P.pr.rem.t)||'19:00',sw=r.active||navigator.serviceWorker.controller;if(sw)sw.postMessage({t:'st',s:i.s,left:i.left,goal:i.goal,day:i.day,hot:i.hot});return post('/sub',{sub:sub.toJSON(),off:-new Date().getTimezoneOffset(),hm:m,ok:i.hot?i.day:''})})}).catch(function(){})}
+function sync(){clearTimeout(tm);tm=setTimeout(run,1500)}
+function enable(){if(!cfg())return Promise.reject(new Error('cfg'));if(!sup())return Promise.reject(new Error('sup'));
+return Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('perm');return reg()}).then(function(r){return r.pushManager.getSubscription().then(function(s){return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PUSH_KEY)})})}).then(function(){P.pr.push={on:1};save();run()})}
+function disable(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(!s)return;return post('/unsub',{endpoint:s.endpoint}).catch(function(){}).then(function(){return s.unsubscribe()})}).catch(function(){}).then(function(){P.pr.push={on:0};save()})}
+function note(){if(!cfg())return 'Belum disambungkan ke server push. Lihat push-server/README.md.';if(!sup())return location.protocol!=='https:'?'Perlu dibuka lewat alamat https (hosting), bukan file lokal.':'Browser ini belum mendukung push. Di iPhone: Bagikan, Tambah ke Layar Utama, lalu buka dari ikon itu.';return on()?'Aktif. Dikirim sesuai jam pengingat di atas, hanya kalau streak belum nyala hari ini.':'Kirim pengingat sesuai jam di atas walau web ditutup, hanya kalau streak belum nyala.'}
+function err(x){var m=x&&x.message;return m==='perm'?'Izin notifikasi ditolak. Izinkan lewat pengaturan situs di browser, lalu coba lagi.':m==='cfg'||m==='sup'?note():'Gagal mengaktifkan: '+m}
+window.PUSHK={cfg:cfg,sup:sup,can:can,on:on,enable:enable,disable:disable,sync:sync,note:note,err:err};
+if(can()&&on())reg().then(run).catch(function(){});
+})();
+
 /* ===== Progres belajar: streak, XP, ulangan berjarak (SRS), lencana, tantangan, pengingat, cadangan ===== */
 (()=>{
 const DAY=864e5,INT=[0,1,2,4,8,16],VER=(document.querySelector('meta[name=app-version]')||{}).content||'';
@@ -2083,7 +2105,9 @@ const toast=(t,cls)=>{const e=document.createElement('div');e.className='pgt '+(
 const chime=()=>{if(!S().snd)return;try{const C=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(C.destination);const t=C.currentTime+i*.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.4)})}catch(e){}};
 const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const g=c.getContext('2d'),cols=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#a78bfa','#f472b6'];const ps=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*6|0]}));const t0=performance.now();(function f(t){g.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});if(t-t0<2600)requestAnimationFrame(f);else c.remove()})(t0)};
 const party=m=>{toast(m,'big');confetti();chime()};
-const pill=()=>{const e=document.getElementById('stk');if(!e)return;const n=streak();e.textContent='🔥 '+n;e.classList.toggle('hot',okDay(key()))};
+const stInfo=()=>{const p=S(),hot=okDay(key()),s=streak(),left=Math.max(0,p.goal-day().xp);return{hot,s,left,fz:p.fz,day:key(),goal:p.goal}};
+const stMsg=()=>{const i=stInfo();if(i.hot)return '🔥 Streak menyala: target hari ini sudah tercapai.';return i.s>0?'🔥 Streak '+i.s+' hari belum nyala hari ini. Tinggal '+i.left+' XP lagi!':'🔥 Streak belum nyala. Kumpulkan '+i.left+' XP hari ini untuk memulainya!'};
+const pill=()=>{const e=document.getElementById('stk');if(!e)return;const i=stInfo(),t=i.hot?'Streak menyala: target hari ini tercapai':'Streak belum nyala: tinggal '+i.left+' XP lagi untuk target hari ini';e.textContent='🔥 '+i.s+(i.hot?'':' · belum nyala');e.classList.toggle('hot',i.hot);e.title=t;e.setAttribute('aria-label',t);window.PUSHK&&PUSHK.sync()};
 
 /* lencana */
 const keysBasic=f=>(typeof BASIC!=='undefined'?BASIC:[]).map(c=>f(c.k));
@@ -2206,8 +2230,8 @@ function hari(){
   const mn=mnS(),mnOk=Object.keys(mn.ok).length,mnRuns=Object.values(mn.runs).reduce((x,y)=>x+y,0),mnNx=(()=>{for(let k=0;k<25;k++)if(!mn.ok[k])return k;return 0})();
   const cnt=[0,0,0,0];BASIC.forEach(c=>cnt[st(c.k)]++);const tot=BASIC.length;
   const dn=Math.min(100,Math.round(d.xp*100/p.goal)),lp=Math.round((p.xp-a)*100/(b-a));
-  A.innerHTML=`<div class="pg-top"><div class="pg-card pg-streak ${okDay(key())?'hot':''}"><div class="pg-fire">🔥</div><div><b class="pg-n">${s}</b><small>hari beruntun</small></div><div class="pg-side"><span title="Pembeku streak: menyelamatkan 1 hari yang terlewat">❄️ ${p.fz}</span><small>terbaik ${Math.max(s,p.best||0)}</small></div></div>
-  <div class="pg-card"><div class="pg-h"><b>🎯 Target hari ini</b><span>${Math.min(d.xp,p.goal)}/${p.goal} XP</span></div><div class="pbar"><i style="width:${dn}%"></i></div><small>${d.xp>=p.goal?'Selesai! Streak hari ini aman ✅':'Tinggal '+(p.goal-d.xp)+' XP lagi (jawab benar = 1 XP)'}</small>
+  A.innerHTML=`<div class="pg-top"><div class="pg-card pg-streak ${okDay(key())?'hot':''}"><div class="pg-fire">🔥</div><div><b class="pg-n">${s}</b><small>hari beruntun${okDay(key())?'':' · <b>belum nyala hari ini</b>'}</small></div><div class="pg-side"><span title="Pembeku streak: menyelamatkan 1 hari yang terlewat">❄️ ${p.fz}</span><small>terbaik ${Math.max(s,p.best||0)}</small></div></div>
+  <div class="pg-card"><div class="pg-h"><b>🎯 Target hari ini</b><span>${Math.min(d.xp,p.goal)}/${p.goal} XP</span></div><div class="pbar"><i style="width:${dn}%"></i></div><small>${d.xp>=p.goal?'Selesai! Streak hari ini aman ✅':'🔥 Streak belum nyala. Tinggal '+(p.goal-d.xp)+' XP lagi untuk menyalakannya (1 jawaban benar = 1 XP).'+(s>0?'<br>'+(p.fz>0?'Kalau hari ini terlewat, 1 ❄️ pembeku dipakai otomatis.':'Kalau hari ini terlewat, streak '+s+' hari putus.'):'')}</small>
   <div class="pg-h" style="margin-top:12px"><b>⭐ Level ${L1}</b><span>${p.xp} XP</span></div><div class="pbar lv"><i style="width:${lp}%"></i></div><small>${b-p.xp} XP menuju level ${L1+1}</small></div></div>
   ${mascHtml()}<h2 class="pg-t">Mulai belajar</h2><div class="grid pg-act">
    <button class="les pgb main" id="a-ch"><b>⏱️ Tantangan 5 menit</b><br><small>10 soal dari huruf yang paling lemah</small></button>
@@ -2222,7 +2246,10 @@ function hari(){
    <label>Target harian <select id="s-goal">${[20,30,50,80].map(x=>`<option ${x==p.goal?'selected':''} value="${x}">${x} XP</option>`).join('')}</select></label>
    <label><input type="checkbox" id="s-snd" ${p.snd?'checked':''}> Suara perayaan</label>
    <label><input type="checkbox" id="s-rem" ${p.rem.on?'checked':''}> Pengingat belajar jam <input type="time" id="s-rt" value="${p.rem.t}"></label>
-   <small>Pengingat hanya muncul selama halaman ini terbuka di browser.</small>
+   <small>Pengingat di atas hanya muncul selama halaman ini terbuka di browser.</small>
+   <button class="btn alt" id="s-ics" type="button">📅 Tambah pengingat harian ke Kalender HP</button>
+   <small>Notifikasinya dari aplikasi Kalender, jadi muncul walau web ditutup. Muncul tiap hari pada jam di atas, termasuk saat streak sudah nyala. Setelah mengubah jam, tekan tombol ini lagi.</small>
+   ${PUSHK.cfg()?`<label><input type="checkbox" id="s-push" ${PUSHK.on()?'checked':''} ${PUSHK.can()?'':'disabled'}> Notifikasi pintar (hanya kalau streak belum nyala)</label><small id="s-pushn">${PUSHK.note()}</small>`:''}
    <div class="row"><button class="btn alt" id="s-ex">⬇️ Simpan cadangan progres</button><button class="btn alt" id="s-im">⬆️ Pulihkan dari cadangan</button><input type="file" id="s-f" accept=".json,application/json" hidden></div>
    <small>Cadangan manual berupa file. ${VER?'Versi aplikasi: '+VER+'.':''} Dibuat oleh Altrax.</small>
    <h3 class="pg-t" style="margin:14px 0 6px">☁️ Sinkron cloud</h3>
@@ -2236,18 +2263,22 @@ function hari(){
   q('#a-ct').onclick=()=>document.querySelector('#nav button[data-t=chart]').click();
   q('#s-goal').onchange=e=>{p.goal=+e.target.value;if(day().xp>=p.goal)day().ok=1;save();hari();pill()};
   q('#s-snd').onchange=e=>{p.snd=e.target.checked?1:0;save();if(p.snd)chime()};
-  const rem=()=>{p.rem.on=q('#s-rem').checked?1:0;p.rem.t=q('#s-rt').value||'19:00';save();if(p.rem.on&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()};
+  const rem=()=>{p.rem.on=q('#s-rem').checked?1:0;p.rem.t=q('#s-rt').value||'19:00';save();try{PUSHK.sync()}catch(e){}if(p.rem.on&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()};
   q('#s-rem').onchange=rem;q('#s-rt').onchange=rem;
+  q('#s-ics').onclick=()=>{const t=(q('#s-rt').value||'19:00').split(':'),n=new Date(),z=x=>String(x).padStart(2,'0'),s=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+t[0],+t[1]);if(s<=n)s.setDate(s.getDate()+1);const f=(d,m)=>''+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'T'+z(d.getHours())+z(d.getMinutes())+'00',e=new Date(s.getTime()+9e5),u=/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kursus Kana//ID','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:kursus-kana-pengingat@altrax','DTSTAMP:'+n.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(s),'DTEND:'+f(e),'RRULE:FREQ=DAILY','SUMMARY:🔥 Jaga streak Kursus Kana','DESCRIPTION:Cek apakah api streak sudah nyala\\, lalu belajar sebentar.'+(u?'\\n'+u:''),...(u?['URL:'+u]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:🔥 Jaga streak Kursus Kana','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='kursus-kana-pengingat.ics';document.body.appendChild(a);a.click();a.remove();toast('📅 Buka file yang terunduh, lalu simpan ke Kalender')};
+  const sp=q('#s-push');if(sp)sp.onchange=async e=>{const c=e.target,n=q('#s-pushn');if(c.checked){try{await PUSHK.enable();n.textContent=PUSHK.note()}catch(x){c.checked=false;n.textContent=PUSHK.err(x)}}else{await PUSHK.disable();n.textContent=PUSHK.note()}};
   q('#s-ex').onclick=()=>{const bl=new Blob([JSON.stringify(P)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='progres-kursus-kana-'+key()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   q('#s-im').onclick=()=>q('#s-f').click();
   CS.bind(A,hari);A.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{P.sk=ST.indexOf(b.dataset.th);save();applyUI();toast('🎨 Tema dipakai')});
   q('#s-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;if(!confirm('Ganti semua progres di browser ini dengan isi cadangan?'))return;P=o;save();location.reload()}catch(x){toast('File cadangan tidak valid')}};r.readAsText(f)};
   if(p.best<s){p.best=s;save()}
 }
-window.hari=hari;window.PRG={mnPass:(i,nw)=>{if(nw)wkAdd('mn',1);stampSync(nw?{k:i}:null);mascEvo()},ans,addXP,st,tick,pill,streak,words:(n,pct)=>{const xp=Math.round(n*pct/100);if(xp>0)addXP(xp)},quizEnd:(s,n)=>{if(s>=8)addXP(3)},confetti,chime,toast};
+window.hari=hari;window.PRG={mnPass:(i,nw)=>{if(nw)wkAdd('mn',1);stampSync(nw?{k:i}:null);mascEvo()},ans,addXP,st,tick,pill,streak,words:(n,pct)=>{const xp=Math.round(n*pct/100);if(xp>0)addXP(xp)},quizEnd:(s,n)=>{if(s>=8)addXP(3)},confetti,chime,toast,stInfo,stMsg};
 
 /* pengingat belajar */
-setInterval(()=>{const p=S();if(!p.rem.on||okDay(key()))return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(hm<p.rem.t||p.rem.last===key())return;p.rem.last=key();save();const m='Belum belajar hari ini. Yuk jaga streak 🔥 '+streak()+' hari!';if('Notification' in window&&Notification.permission==='granted')try{new Notification('Kursus Kana',{body:m})}catch(e){}toast('⏰ '+m)},30000);
+setTimeout(()=>{const p=S(),i=stInfo(),now=Date.now();if(i.hot||!p.cnt||(p.nd&&now-p.nd<108e5))return;p.nd=now;save();toast(stMsg())},2500);
+setInterval(()=>{const p=S();if(okDay(key())||!p.cnt||new Date().getHours()<20||p.ne===key())return;p.ne=key();save();toast('⏰ '+stMsg()+' Hari hampir habis.')},60000);
+setInterval(()=>{const p=S();if(!p.rem.on||okDay(key()))return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(hm<p.rem.t||p.rem.last===key())return;p.rem.last=key();save();const m=stMsg();if('Notification' in window&&Notification.permission==='granted')try{new Notification('Kursus Kana',{body:m})}catch(e){}toast('⏰ '+m)},30000);
 
 /* cek versi baru (saat di-hosting) */
 const chk=async()=>{if(!/^https?:/.test(location.protocol)||!VER)return;try{const t=await (await fetch(location.href.split('#')[0],{cache:'no-store'})).text(),m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==VER&&!document.getElementById('upd')){const b=document.createElement('div');b.id='upd';b.className='pgt big upd';b.innerHTML='✨ Versi baru tersedia <button class="btn" onclick="location.reload()">Muat ulang</button>';document.body.appendChild(b)}}catch(e){}};
@@ -2258,7 +2289,7 @@ const _rv=resView;resView=function(A,title,p,n){try{PRG.words(n,p)}catch(e){}ret
 tick();pill();rwd();mascEvo();wkCheck();stampSync();
 })();
 (()=>{const e=document.getElementById('ft-v'),m=document.querySelector('meta[name=app-version]');if(e&&m)e.textContent=m.content;try{console.log('%cKursus Kana%c  · dibuat oleh Altrax · github.com/Altrax10','font-weight:800;font-size:14px;color:#7c6cff','color:#888')}catch(x){}})();
-document.getElementById('stk').onclick=()=>document.querySelector('#nav button[data-t=hari]').click();
+document.getElementById('stk').onclick=()=>{document.querySelector('#nav button[data-t=hari]').click();try{PRG.toast(PRG.stMsg())}catch(e){}};
 document.querySelector('#nav button[data-t=hari]').click();
 
 /*ULAS + RPG: pertempuran ulas, peta perjalanan, koin*/
@@ -2387,7 +2418,8 @@ host.innerHTML='<h2 class="pg-t">🗺️ Perjalanan Si Rubah</h2><div class="pg-
 host.querySelectorAll('g[data-i]').forEach(function(el){var pick=function(){render(+el.dataset.i,0)};el.onclick=pick;el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
 var go=host.querySelector('#rpgo');if(go)go.onclick=function(){open({city:sel})};var bb=host.querySelector('#rpbs');if(bb)bb.onclick=function(){open({city:sel,boss:1})};bindTabs(host);
 if(scr){var fn=host.querySelector('g[data-i="'+f+'"]');if(fn&&fn.scrollIntoView)try{fn.scrollIntoView({block:'center'})}catch(e){}}}
-function tabs(){var dq=DQ(),dn=dq.q.filter(function(q){return q.done}).length,T=[['map','🗺️ Peta'],['shop','🛍️ Toko'],['album','🃏 Album'],['quest','📜 '+dn+'/'+dq.q.length]];return '<div class="rptab" role="group" aria-label="Tampilan">'+T.map(function(t){return '<button class="btn'+(view==t[0]?'':' alt')+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
+function stBar(){try{var i=PRG.stInfo();if(i.hot)return '';return '<div class="pg-card" style="margin-top:8px"><small>🔥 Streak belum nyala hari ini. Tinggal '+i.left+' XP lagi (jawaban benar di pertempuran juga dihitung).</small></div>'}catch(e){return ''}}
+function tabs(){var dq=DQ(),dn=dq.q.filter(function(q){return q.done}).length,T=[['map','🗺️ Peta'],['shop','🛍️ Toko'],['album','🃏 Album'],['quest','📜 '+dn+'/'+dq.q.length]];return stBar()+'<div class="rptab" role="group" aria-label="Tampilan">'+T.map(function(t){return '<button class="btn'+(view==t[0]?'':' alt')+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
 function bindTabs(host){host.querySelectorAll('.rptab button').forEach(function(b){b.onclick=function(){view=b.dataset.v;render(selC,view=='map'?1:0)}})}
 function shop(host,won,n){var g=G(),h='<h2 class="pg-t">🛍️ Toko Perlengkapan</h2><div class="pg-card"><div class="pg-h"><b>'+foxS()+' 🪙 '+g.coin+'</b><span>⭐ Lv '+LV()+' · 🏯 '+won+'/'+n+'</span></div><small>Bonus aktif: +'+B().hp+' hati · +'+B().dmg+' damage · +'+B().coin+'% koin kemenangan</small></div>'+tabs();
 [['hat','Topi'],['kim','Kimono'],['aura','Aura']].forEach(function(sl){h+='<h3 class="pg-t" style="font-size:1rem">'+sl[1]+'</h3>';ITEMS.filter(function(x){return x.s==sl[0]}).forEach(function(x){var own=g.inv[x.id],eq=g.eq[x.s]===x.id,lb,dis='',al='';
