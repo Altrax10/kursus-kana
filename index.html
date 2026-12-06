@@ -644,6 +644,11 @@ summary{font-size:17px}.vo{font-size:18px}.nv button{font-size:17px;padding:10px
 .nt .nvo{padding:10px 12px;background:rgba(0,0,0,.16);border-radius:12px;margin:0 0 10px}
 .nt .nq{border-left-color:var(--an)}
 .nt .nw{margin:0 0 10px;border-left:5px solid var(--acc);padding:10px 14px;background:rgba(241,154,146,.12);border-radius:12px}
+
+/*CATATAN: contoh partikel ringkas (tanpa romaji/label, kalimat sudah ada di bagian 1)*/
+.nt .nptb .nex .w .r,.nt .nptb .nex .tg{display:none!important}
+.nt .nptb .nex .jw{font-size:26px}
+.nt .nptb .nex{padding:4px 0 6px}
 </style><div class="mnb"><header><div class="top"><h1>日本語<small>Minna No Nihongo</small></h1><div class="sw"><button id="pv" aria-label="Bab sebelumnya">‹</button><select id="bb"></select><button id="nx" aria-label="Bab berikutnya">›</button></div></div><div class="tg2"><label><input type="checkbox" id="y"><span>Romaji</span></label><label><input type="checkbox" id="z" checked><span>Label kata</span></label></div></header><main id="app"></main></div></template>
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
@@ -1263,12 +1268,12 @@ R.querySelectorAll('section[data-b]').forEach(function(sec){var i=+sec.dataset.b
 d.appendChild(el('summary',null,'📝 Catatan Bab '+(i+1)+' · untuk disalin ke buku'));
 d.appendChild(el('div','nh','BAB '+(i+1)+' · '+(h2?h2.textContent.split(' · ').slice(1).join(' · ')||h2.textContent:'')));
 d.appendChild(el('div','ns k1','1. POLA'));
-var exs=[],pts={},ptl=[];
+var exs=[],pts={},ptl=[],seen={};
 sec.querySelectorAll('.p:not(.pn)').forEach(function(p){var t=p.querySelector('.ti'),f=p.querySelector('.f2,.f');if(!t||!f)return;
 var b=el('div','np');b.appendChild(el('b',null,t.textContent));
 var fr=el('div','nfr');fr.appendChild(el('span','nlb','Rumus: '));Array.from(f.childNodes).forEach(function(c){fr.appendChild(c.cloneNode(true))});b.appendChild(fr);
 var kids=Array.from(p.children),first=true;
-if(p.querySelector('.jw')){kids.forEach(function(c,ix){if(!c.classList.contains('jw'))return;var pv=kids[ix-1],a=pv&&pv.classList.contains('id')?pv:null;b.appendChild(ex(c,a));if(a)exs.push({t:t.textContent,c:c,a:a,first:first});first=false;
+if(p.querySelector('.jw')){kids.forEach(function(c,ix){if(!c.classList.contains('jw'))return;var pv=kids[ix-1],a=pv&&pv.classList.contains('id')?pv:null;var key=Array.from(c.querySelectorAll('.w')).map(function(z){return z.firstChild?z.firstChild.textContent:''}).join('');if(!seen[key]){seen[key]=1;b.appendChild(ex(c,a))}if(a)exs.push({t:t.textContent,c:c,a:a,first:first});first=false;
 c.querySelectorAll('.w').forEach(function(w){var k=w.firstElementChild;if(!k||k.tagName!=='X')return;var u=k.textContent;if(PT.indexOf(u)<0||pts[u])return;pts[u]={w:w,c:c,a:a};ptl.push(u)})})}
 else{var e=p.querySelector('.e'),rr=p.querySelector('.r'),tt=p.querySelector('.t');if(e){var r=el('div','nex');r.appendChild(el('span','nlb','Contoh: '));var ej=el('span','nej');ej.innerHTML=e.innerHTML;r.appendChild(ej);if(rr){var rc=rr.cloneNode(true);rc.className='r nrr';r.appendChild(rc)}if(tt){r.appendChild(el('span','neq','='));r.appendChild(cl(tt,'nid'))}b.appendChild(r)}}
 d.appendChild(b)});
@@ -2562,5 +2567,101 @@ var n=document.getElementById('nav');
 n.addEventListener('focusin',show);
 n.addEventListener('click',function(){last=window.scrollY});
 })();
+</script>
+<style id="kkt-css">
+#kkt-b{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;border:1px solid var(--bd);background:var(--solid,var(--card));color:var(--tx);border-radius:999px;padding:10px 14px;font-weight:700;font-size:.95rem;line-height:1;box-shadow:var(--sh,0 4px 14px rgba(0,0,0,.25));cursor:pointer;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+#kkt-b.on{border-color:var(--ac);color:var(--ac)}
+#kkt-b.ring{animation:kktr .5s ease-in-out 6}
+@keyframes kktr{25%{transform:rotate(-8deg) scale(1.08)}75%{transform:rotate(8deg) scale(1.08)}}
+#kkt-p{position:fixed;left:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:45;width:min(330px,calc(100vw - 24px));box-sizing:border-box;background:var(--solid,var(--card));color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:12px 14px 14px;box-shadow:0 10px 34px rgba(0,0,0,.35);display:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#kkt-p.open{display:block}
+#kkt-p{max-height:calc(100vh - 90px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));max-height:calc(100dvh - 90px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+#kkt-p .kh{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+#kkt-p .kh b{flex:1;font-size:1rem}
+#kkt-p button{font:inherit;color:inherit;cursor:pointer}
+#kkt-p .kx{border:0;background:transparent;font-size:1.3rem;line-height:1;padding:2px 8px;color:var(--mu)}
+#kkt-p .kt{display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px;margin-bottom:12px}
+#kkt-p .kt button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 4px;font-weight:600;color:var(--mu)}
+#kkt-p .kt button.on{background:var(--ac);color:#fff}
+#kkt-p .kd{text-align:center;font-size:2.8rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.01em;margin:4px 0 12px}
+#kkt-p .kd small{font-size:1.3rem;color:var(--mu);font-weight:600}
+#kkt-p .kd.done{color:var(--ok,#22a06b)}
+#kkt-p .ka{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#kkt-p .ka button{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 16px;font-weight:700;min-width:84px}
+#kkt-p .ka button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+#kkt-p .ka button:disabled{opacity:.45;cursor:default}
+#kkt-p .kp{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+#kkt-p .kp button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.85rem}
+#kkt-p .kp button.on{border-color:var(--ac);color:var(--ac)}
+#kkt-p .kc{display:flex;gap:6px;justify-content:center;align-items:center;margin:0 0 12px;font-size:.85rem;color:var(--mu)}
+#kkt-p .kc input{width:64px;font:inherit;text-align:center;padding:6px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+#kkt-p .kc button{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 12px}
+#kkt-p .kl{margin:12px 0 0;padding:0;list-style:none;max-height:120px;overflow:auto;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--mu)}
+#kkt-p .kl li{display:flex;justify-content:space-between;padding:3px 4px;border-top:1px dashed var(--bd)}
+#kkt-p .kn{margin:10px 0 0;text-align:center;font-size:.78rem;color:var(--mu)}
+
+</style>
+<button id="kkt-b" type="button" aria-label="Buka stopwatch dan timer" aria-expanded="false">⏱<span id="kkt-m"></span></button>
+<div id="kkt-p" role="dialog" aria-label="Stopwatch dan timer">
+ <div class="kh"><b>⏱ Waktu belajar</b><button class="kx" type="button" id="kkt-x" aria-label="Tutup">×</button></div>
+ <div class="kt"><button type="button" data-m="sw">Stopwatch</button><button type="button" data-m="tm">Timer</button></div>
+ <div id="kkt-pre" class="kp"></div>
+ <div id="kkt-cu" class="kc"><span>Atur sendiri</span><input id="kkt-in" type="number" min="1" max="999" inputmode="numeric" value="10" aria-label="Menit"><span>menit</span><button type="button" id="kkt-set">Set</button></div>
+ <div class="kd" id="kkt-d">00:00</div>
+ <div class="ka"><button type="button" class="pri" id="kkt-go">Mulai</button><button type="button" id="kkt-lap">Lap</button><button type="button" id="kkt-rs">Reset</button></div>
+ <ul class="kl" id="kkt-l"></ul>
+ <p class="kn">Tetap berjalan walau panel ditutup atau halaman dimuat ulang.</p>
+
+</div>
+<script>
+(function(){
+var K='kk_timer_v1',S={mode:'sw',sw:{run:0,t0:0,acc:0,laps:[]},tm:{run:0,end:0,left:600000,total:600000,done:0}};
+try{var o=JSON.parse(localStorage.getItem(K));if(o&&o.sw&&o.tm)S=o}catch(e){}
+function $(i){return document.getElementById(i)}
+var B=$('kkt-b'),P=$('kkt-p'),D=$('kkt-d'),M=$('kkt-m'),G=$('kkt-go'),LP=$('kkt-lap'),RS=$('kkt-rs'),L=$('kkt-l'),PR=$('kkt-pre'),CU=$('kkt-cu'),IN=$('kkt-in'),AC=null,iv=null;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function pad(n){return n<10?'0'+n:''+n}
+function fmt(ms,cs){var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,r=(h?h+':'+pad(m):pad(m))+':'+pad(s);return cs?r+'<small>.'+pad(Math.floor(ms%1000/10))+'</small>':r}
+function swMs(){return S.sw.acc+(S.sw.run?Date.now()-S.sw.t0:0)}
+function tmMs(){return S.tm.run?Math.max(0,S.tm.end-Date.now()):S.tm.left}
+function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;[0,.35,.7].forEach(function(d){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.35,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.28);o.start(t+d);o.stop(t+d+.3)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.state==='suspended'&&AC.resume()}catch(e){}}
+function render(){
+ var sw=S.mode==='sw',ms=sw?swMs():tmMs(),run=sw?S.sw.run:S.tm.run;
+ D.innerHTML=fmt(ms,sw);D.className='kd'+(!sw&&S.tm.done?' done':'');
+ G.textContent=run?'Jeda':(sw?(S.sw.acc?'Lanjut':'Mulai'):(S.tm.done?'Ulangi':(S.tm.left<S.tm.total?'Lanjut':'Mulai')));
+ LP.style.display=sw?'':'none';LP.disabled=!(sw&&S.sw.run);
+ RS.disabled=sw?(!S.sw.run&&!S.sw.acc&&!S.sw.laps.length):(!S.tm.run&&S.tm.left===S.tm.total&&!S.tm.done);
+ PR.style.display=CU.style.display=sw?'none':'';
+ L.style.display=sw?'':'none';
+ var show=(S.sw.run||S.sw.acc)?swMs():0,t2=(S.tm.run||S.tm.left<S.tm.total||S.tm.done)?tmMs():-1;
+ var mini='';if(S.mode==='tm'&&t2>=0||S.tm.run&&!S.sw.run)mini=S.tm.done?'Selesai':fmt(tmMs());else if(S.sw.run||S.sw.acc)mini=fmt(show);else if(t2>=0)mini=fmt(t2);
+ M.innerHTML=mini?' '+mini:'';B.classList.toggle('on',!!(S.sw.run||S.tm.run));
+}
+function plain(ms){return fmt(ms,1).replace('<small>','').replace('</small>','')}
+function lapsRender(){L.innerHTML=S.sw.laps.slice().reverse().map(function(x,i){return '<li><span>Lap '+(S.sw.laps.length-i)+'</span><span>+'+plain(x.d)+'</span><span>'+plain(x.t)+'</span></li>'}).join('')}
+function ensure(){var need=S.sw.run||S.tm.run||P.classList.contains('open');if(need&&!iv)iv=setInterval(tick,100);else if(!need&&iv){clearInterval(iv);iv=null}}
+function tick(){
+ if(S.tm.run&&tmMs()<=0){S.tm.run=0;S.tm.left=0;S.tm.done=1;save();beep();B.classList.remove('ring');void B.offsetWidth;B.classList.add('ring');P.classList.add('open');S.mode='tm';tabs()}
+ render();ensure()
+}
+function tabs(){Array.prototype.forEach.call(P.querySelectorAll('.kt button'),function(b){b.classList.toggle('on',b.dataset.m===S.mode)})}
+function presets(){PR.innerHTML=[5,10,15,25,45].map(function(m){return '<button type="button" data-p="'+m+'"'+(S.tm.total===m*60000?' class="on"':'')+'>'+m+' mnt</button>'}).join('')}
+function setTotal(min){min=Math.max(1,Math.min(999,Math.round(min)||0));if(!min)return;S.tm={run:0,end:0,left:min*60000,total:min*60000,done:0};IN.value=min;presets();save();render()}
+G.onclick=function(){unlock();var n=Date.now();
+ if(S.mode==='sw'){if(S.sw.run){S.sw.acc+=n-S.sw.t0;S.sw.run=0}else{S.sw.t0=n;S.sw.run=1}}
+ else{if(S.tm.run){S.tm.left=Math.max(0,S.tm.end-n);S.tm.run=0}else{if(S.tm.done||S.tm.left<=0){S.tm.left=S.tm.total;S.tm.done=0}S.tm.end=n+S.tm.left;S.tm.run=1}}
+ save();render();ensure()};
+LP.onclick=function(){var t=swMs(),l=S.sw.laps,p=l.length?l[l.length-1].t:0;l.push({t:t,d:t-p});save();lapsRender()};
+RS.onclick=function(){if(S.mode==='sw'){S.sw={run:0,t0:0,acc:0,laps:[]};lapsRender()}else{S.tm.run=0;S.tm.left=S.tm.total;S.tm.done=0}save();render();ensure()};
+PR.onclick=function(e){var b=e.target.closest('button[data-p]');if(b)setTotal(+b.dataset.p)};
+$('kkt-set').onclick=function(){setTotal(+IN.value)};
+IN.onkeydown=function(e){if(e.key==='Enter')setTotal(+IN.value)};
+P.querySelector('.kt').onclick=function(e){var b=e.target.closest('button[data-m]');if(!b)return;S.mode=b.dataset.m;save();tabs();render()};
+function open(v){P.classList.toggle('open',v);B.setAttribute('aria-expanded',v?'true':'false');if(v){B.classList.remove('ring');tabs();presets();lapsRender();render()}ensure()}
+B.onclick=function(){open(!P.classList.contains('open'))};
+$('kkt-x').onclick=function(){open(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&P.classList.contains('open'))open(false)});
+IN.value=Math.round(S.tm.total/60000);presets();render();ensure();})();
 </script>
 </body></html>
