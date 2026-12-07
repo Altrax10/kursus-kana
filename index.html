@@ -26,7 +26,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-07.11"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-07.12"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -672,6 +672,7 @@ summary{font-size:17px}.vo{font-size:18px}.nv button{font-size:17px;padding:10px
 .nt .nptb .nex .w .r,.nt .nptb .nex .tg{display:none!important}
 .nt .nptb .nex .jw{font-size:26px}
 .nt .nptb .nex{padding:4px 0 6px}
+.qab{margin-top:12px;padding:10px 14px;border-left:5px solid var(--v);background:rgba(0,0,0,.16);border-radius:12px}.qab .qat{font-size:14px;font-weight:700;color:var(--v);margin-bottom:4px}.qab .id{margin:8px 0 2px}.pn td small{color:var(--chm);font-size:.85em}
 </style><div class="mnb"><header><div class="top"><h1>日本語<small>Minna No Nihongo</small></h1><div class="sw"><button id="pv" aria-label="Bab sebelumnya">‹</button><select id="bb"></select><button id="nx" aria-label="Bab berikutnya">›</button></div></div><div class="tg2"><label><input type="checkbox" id="y"><span>Romaji</span></label><label><input type="checkbox" id="z" checked><span>Label kata</span></label></div></header><main id="app"></main></div></template>
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
@@ -981,7 +982,7 @@ function RN2(p,t,e,a){a=a||[];var tk=[],m,re=new RegExp('<n>([^<]*)</n>','g');wh
 function WM(w){if(!on)return w;var c=w.filter(function(x){return x[2]=='n'}).length;if(c!=mp.length)return w;var k=0;return w.map(function(x){return x[2]=='n'?[x[0],x[1],mp[k++]]:x})}
 function AM(s){if(!on)return s;if(s.split('<n>').length-1!=mp.length)return s;var k=0;return s.replace(new RegExp('<n>([^<]*)</n>','g'),function(z,u){var q=mp[k++];return '<'+q+'>'+u+'</'+q+'>'})}
 var f=on?p.f.replace(new RegExp('<n>(KB[12])</n>','g'),function(z,u){var q='n'+u.slice(2);return '<'+q+'>'+u+'</'+q+'>'}):p.f;
-var s=RN({f:f,w:WM(p.w),a:AM(a[0]||p.a)},t);if(!e)return s;return s.slice(0,-6)+e.map(function(x,k){return '<div class="id ex">'+AM(a[k+1]||x[0])+'</div><div class="jw">'+WM(P(x[1])).map(function(w){return '<span class="w"><'+w[2]+'>'+w[0]+'</'+w[2]+'><span class="r">'+w[1]+'</span><span class="tg">'+LB(w[0],w[2])+'</span></span>'}).join('')+'</div>'}).join('')+'</div>'}
+var s=RN({f:f,w:WM(p.w),a:AM(a[0]||p.a)},t);var qm=QAH(p.w);if(qm)s=s.slice(0,-6)+qm+'</div>';if(!e)return s;return s.slice(0,-6)+e.map(function(x,k){return '<div class="id ex">'+AM(a[k+1]||x[0])+'</div><div class="jw">'+WM(P(x[1])).map(function(w){return '<span class="w"><'+w[2]+'>'+w[0]+'</'+w[2]+'><span class="r">'+w[1]+'</span><span class="tg">'+LB(w[0],w[2])+'</span></span>'}).join('')+'</div>'+QAH(P(x[1]))}).join('')+'</div>'}
 var AR=[[["<n>Saya</n> <x>adalah</x> <n>mahasiswa</n>.","<n>Tanaka</n> <x>adalah</x> <n>dokter</n>.","<n>Saya</n> <x>adalah</x> <n>orang Indonesia</n>."],["<n>Santos</n> <x>bukan</x> <n>guru</n>.","<n>Saya</n> <x>bukan</x> <n>dokter</n>.","<n>Yamada</n> <x>bukan</x> <n>mahasiswa</n>."],["<n>Miller</n> <x>juga</x> <n>karyawan</n>.","<n>Saya</n> <x>juga</x> <n>mahasiswa</n>.","<n>Tanaka</n> <x>juga</x> <n>guru</n>."],["<x>Apakah</x> <n>Anda</n> <n>mahasiswa</n>?","<x>Apakah</x> <n>Tanaka</n> <n>guru</n>?","<x>Apakah</x> <n>Anda</n> <n>karyawan</n>?"]],[["<x>Apakah</x> <n>ini</n> <n>pensil</n>? <x>Atau</x> <n>ballpoin</n>?","<x>Apakah</x> <n>itu</n> <n>majalah</n>? <x>Atau</x> <n>koran</n>?","<x>Apakah</x> <n>itu</n> <n>buku</n>? <x>Atau</x> <n>kamus</n>?"],["<n>Ini</n> <n>buku</n>.","<n>Itu</n> <n>kamus</n>.","<n>Itu</n> <n>mobil</n>."],["<n>Payung</n> <x>ini</x> <x>punya</x> <n>saya</n>.","<n>Buku</n> <x>itu</x> <x>punya</x> <n>Tanaka</n>.","<n>Tas</n> di sana <x>itu</x> <x>punya</x> <n>saya</n>."]],[["<n>Di sini</n> <x>adalah</x> <n>kantin</n>.","<n>Di situ</n> <x>adalah</x> <n>kantor</n>.","<n>Di sana</n> <x>adalah</x> <n>toilet</n>."],["<n>Telepon</n> <x>ada di</x> <n>sana</n>.","<n>Toilet</n> <x>ada di</x> <n>sana</n>.","<n>Kantin</n> <x>ada di</x> <n>sini</n>."]],[["<n>Tiap pagi</n> <v>bangun</v> <x>pada</x> <n>jam 6</n>.","<v>Bangun</v> <x>pada</x> <n>jam 7</n>.","<v>Tidur</v> <x>pada</x> <n>jam 11</n>."],["<v>Kerja</v> <x>dari</x> <n>jam 9</n> <x>sampai</x> <n>jam 5</n>.","<v>Belajar</v> <x>dari</x> <n>jam 1</n> <x>sampai</x> <n>jam 3</n>.","<v>Tidur</v> <x>dari</x> <n>jam 11</n> <x>sampai</x> <n>jam 6</n>."]]];
 TG['へ']='ke';TG['を']='objek';TG['で']='di/dengan';TG['と']='bersama';TG['いっしょに']='bersama';TG['もう']='sudah';TG['に']='pada/kepada';TG['が']='objek rasa';TG['の']='penghubung';TG['ですから']='karena';TG['な']='penghubung';
 var NC=[["Bab 5 · Pergi dan datang",[["Pergi ke suatu tempat","<n>KB-tempat</n> <x>へ</x> <v>KK</v><x>ます</x>","<v>Pergi</v> <x>ke</x> <n>sekolah</n>.","がっこう:gakkō:n,へ:e:x,いきます。:ikimasu:v",[["<v>Pulang</v> <x>ke</x> <n>rumah</n>.","うち:uchi:n,へ:e:x,かえります。:kaerimasu:v"],["<v>Datang</v> <x>ke</x> <n>Jepang</n>.","にほん:Nihon:n,へ:e:x,きます。:kimasu:v"]]],["Pergi naik kendaraan","<n>KB-kendaraan</n> <x>で</x> <v>KK</v><x>ます</x>","<v>Pergi</v> <x>naik</x> <n>kereta</n>.","でんしゃ:densha:n,で:de:x,いきます。:ikimasu:v",[["<v>Pulang</v> <x>naik</x> <n>bus</n>.","バス:basu:n,で:de:x,かえります。:kaerimasu:v"],["<v>Datang</v> <x>naik</x> <n>taksi</n>.","タクシー:takushī:n,で:de:x,きます。:kimasu:v"]]],["Pergi bersama seseorang","<n>KB-orang</n> <x>と</x> <v>KK</v><x>ます</x>","<v>Pulang</v> <x>bersama</x> <n>teman</n>.","ともだち:tomodachi:n,と:to:x,かえります。:kaerimasu:v",[["<v>Pergi</v> <x>bersama</x> <n>ibu</n>.","はは:haha:n,と:to:x,いきます。:ikimasu:v"],["<v>Datang</v> <x>bersama</x> <n>keluarga</n>.","かぞく:kazoku:n,と:to:x,きます。:kimasu:v"]]]]],["Bab 6 · Objek dan ajakan",[["Melakukan sesuatu pada benda (makan roti, baca buku)","<n>KB</n> <x>を</x> <v>KK</v><x>ます</x>","<v>Makan</v> <n>roti</n>.","パン:pan:n,を:o:x,たべます。:tabemasu:v",[["<v>Minum</v> <n>air</n>.","みず:mizu:n,を:o:x,のみます。:nomimasu:v"],["<v>Membaca</v> <n>buku</n>.","ほん:hon:n,を:o:x,よみます。:yomimasu:v"]]],["Melakukan sesuatu di suatu tempat","<n>KB1</n> <x>で</x> <n>KB2</n> <x>を</x> <v>KK</v><x>ます</x>","<x>Di</x> <n>stasiun</n> <v>beli</v> <n>koran</n>.","えき:eki:n,で:de:x,しんぶん:shinbun:n,を:o:x,かいます。:kaimasu:v",[["<x>Di</x> <n>kantin</n> <v>makan</v> <n>nasi</n>.","しょくどう:shokudō:n,で:de:x,ごはん:gohan:n,を:o:x,たべます。:tabemasu:v"],["<x>Di</x> <n>rumah</n> <v>menonton</v> <n>TV</n>.","うち:uchi:n,で:de:x,テレビ:terebi:n,を:o:x,みます。:mimasu:v"]]],["Mengajak: “mau ... bareng?”","<n>KB</n> <x>を</x> <v>KK</v><x>ませんか</x>","<x>Mau</x> <v>makan</v> <n>siang</n> <x>bersama</x>?","いっしょに:issho ni:x,ひるごはん:hirugohan:n,を:o:x,たべませんか。:tabemasen ka:v",[["<x>Mau</x> <v>minum</v> <n>teh</n> <x>bersama</x>?","いっしょに:issho ni:x,おちゃ:ocha:n,を:o:x,のみませんか。:nomimasen ka:v"],["<x>Mau</x> <v>nonton</v> <n>film</n> <x>bersama</x>?","いっしょに:issho ni:x,えいが:eiga:n,を:o:x,みませんか。:mimasen ka:v"]]]]],["Bab 7 · Alat, memberi, menerima",[["Melakukan sesuatu pakai alat","<n>KB-alat</n> <x>で</x> <v>KK</v><x>ます</x>","<v>Makan</v> <x>dengan</x> <n>sumpit</n>.","はし:hashi:n,で:de:x,たべます。:tabemasu:v",[["<v>Menulis</v> <x>dengan</x> <n>pensil</n>.","えんぴつ:enpitsu:n,で:de:x,かきます。:kakimasu:v"],["<v>Berbicara</v> <x>dengan</x> <n>bahasa Jepang</n>.","にほんご:nihongo:n,で:de:x,はなします。:hanashimasu:v"]]],["Memberi sesuatu ke seseorang","<n>KB1</n> <x>に</x> <n>KB2</n> <x>を</x> <v>あげます</v>","<x>Kepada</x> <n>teman</n> <v>memberi</v> <n>bunga</n>.","ともだち:tomodachi:n,に:ni:x,はな:hana:n,を:o:x,あげます。:agemasu:v",[["<x>Kepada</x> <n>ibu</n> <v>memberi</v> <n>hadiah</n>.","はは:haha:n,に:ni:x,プレゼント:purezento:n,を:o:x,あげます。:agemasu:v"],["<x>Kepada</x> <n>guru</n> <v>memberi</v> <n>buku</n>.","せんせい:sensei:n,に:ni:x,ほん:hon:n,を:o:x,あげます。:agemasu:v"]]],["Bilang sudah melakukan sesuatu","<x>もう</x> <n>KB</n> <x>を</x> <v>KK</v><x>ました</x>","<x>Sudah</x> <v>makan</v> <n>siang</n>.","もう:mō:x,ひるごはん:hirugohan:n,を:o:x,たべました。:tabemashita:v",[["<x>Sudah</x> <v>membeli</v> <n>koran</n>.","もう:mō:x,しんぶん:shinbun:n,を:o:x,かいました。:kaimashita:v"],["<x>Sudah</x> <v>minum</v> <n>teh</n>.","もう:mō:x,おちゃ:ocha:n,を:o:x,のみました。:nomimashita:v"]]]]]];
@@ -1276,6 +1277,151 @@ k:[`<b>～たら</b>: kalau kondisi terpenuhi, maka ... Kalimat sesudahnya bebas
 `Beda dengan ～と (Bab 23): ～と hanya untuk akibat otomatis; ～たら bebas dan bisa diikuti permintaan atau ajakan.`],
 w:`ふったら (bukan ふるたら). ～ても = bentuk て + も, bukan bentuk た.`}
 ];
+/*MN-QA: cara menjawab pertanyaan*/
+TG['はい']='ya';TG['いいえ']='tidak';TG['ええ']='ya';TG['ちがいます']='bukan';TG['そうです']='benar';TG['ちょっと']='agak';TG['すみません']='maaf';
+function ROM(s){s=String(s).replace(/は(?=[\s、。？?…！]|$)/g,'\u0001').replace(/へ(?=[\s、。？?…！]|$)/g,'\u0002').replace(/を/g,'\u0003');
+ var r=s.replace(/[\u3040-\u30ff\u0001-\u0003]+/g,function(z){return z.split(/([\u0001-\u0003])/).map(function(p){return p=='\u0001'?' wa ':p=='\u0002'?' e ':p=='\u0003'?' o ':(p&&(toRomaji(p)||p))}).join('')});
+ return r.replace(/[、。？！…「」・,.?!]/g,' ').replace(/\s+/g,' ').replace(/(desu|masen|mashita|masu|mashou)ka\b/g,'$1 ka').trim()}
+var ANS={};
+function PA(s){return s.split(',').map(function(w){var a=w.split(':');return [a[0],ROM(a[0]),a[1]]})}
+function QAH(w){var k=w.map(function(x){return x[0]}).join('').replace(/[。、？?\s]/g,''),a=ANS[k];if(!a)return '';return '<div class="qab"><div class="qat">💬 Cara menjawab</div>'+a.map(function(r){return '<div class="id">'+r[0]+'</div><div class="jw">'+PA(r[1]).map(function(w){return '<span class="w"><'+w[2]+'>'+w[0]+'</'+w[2]+'><span class="r">'+w[1]+'</span><span class="tg">'+LB(w[0],w[2])+'</span></span>'}).join('')+'</div>'}).join('')+'</div>'}
+ANS['あなたはがくせいですか']=[['Ya, saya mahasiswa.','はい、:x,わたし:n,は:x,がくせい:n,です。:x'],['Bukan, saya bukan mahasiswa.','いいえ、:x,わたし:n,は:x,がくせい:n,じゃ ありません。:x']];
+ANS['たなかさんはせんせいですか']=[['Ya, dia guru.','はい、:x,せんせい:n,です。:x'],['Bukan, dia bukan guru.','いいえ、:x,せんせい:n,じゃ ありません。:x']];
+ANS['あなたはかいしゃいんですか']=[['Ya, saya karyawan.','はい、:x,かいしゃいん:n,です。:x'],['Bukan. (jawaban singkat)','いいえ、:x,ちがいます。:x']];
+ANS['これはえんぴつですかボールペンですか']=[['Itu pensil. (pilih satu, tanpa はい/いいえ)','それ:n,は:x,えんぴつ:n,です。:x'],['Itu ballpoin.','それ:n,は:x,ボールペン:n,です。:x']];
+ANS['それはざっしですかしんぶんですか']=[['Ini majalah. (それ dijawab これ)','これ:n,は:x,ざっし:n,です。:x'],['Ini koran.','これ:n,は:x,しんぶん:n,です。:x']];
+ANS['あれはほんですかじしょですか']=[['Itu buku. (あれ tetap あれ)','あれ:n,は:x,ほん:n,です。:x'],['Itu kamus.','あれ:n,は:x,じしょ:n,です。:x']];
+ANS['エレベーターはどちらですか']=[['Lift ada di sebelah sana.','エレベーター:n,は:x,あちら:x,です。:x'],['Lift ada di sebelah sini.','エレベーター:n,は:x,こちら:x,です。:x']];
+ANS['いっしょにひるごはんをたべませんか']=[['Setuju: ya, ayo makan.','ええ、:x,たべましょう。:v'],['Menolak halus: maaf, agak sulit.','すみません、:x,ちょっと……:x']];
+ANS['いっしょにおちゃをのみませんか']=[['Setuju: ya, ayo minum.','ええ、:x,のみましょう。:v'],['Menolak halus: maaf, agak sulit.','すみません、:x,ちょっと……:x']];
+ANS['いっしょにえいがをみませんか']=[['Setuju: ya, ayo nonton.','ええ、:x,みましょう。:v'],['Menolak halus: maaf, agak sulit.','すみません、:x,ちょっと……:x']];
+ANS['バスとでんしゃとどちらがはやいですか']=[['Kereta lebih cepat. (jawab pakai ～のほうが)','でんしゃ:n,の:x,ほう:x,が:x,はやい:ai,です。:x']];
+ANS['コーヒーとおちゃとどちらがすきですか']=[['Saya lebih suka teh.','おちゃ:n,の:x,ほう:x,が:x,すき:an,です。:x']];
+ANS['すしとてんぷらとどちらがおいしいですか']=[['Tempura lebih enak.','てんぷら:n,の:x,ほう:x,が:x,おいしい:ai,です。:x']];
+ANS['クラスでだれがいちばんじょうずですか']=[['Tanaka yang paling pandai.','たなかさん:n,が:x,いちばん:x,じょうず:an,です。:x']];
+var QT={};
+QT[0]=[['あなたは がくせいですか。','Apakah Anda mahasiswa?',[['はい、がくせいです。','Ya, (saya) mahasiswa.'],['いいえ、がくせいじゃ ありません。','Bukan, saya bukan mahasiswa.']],'Jawab はい/いいえ, lalu ulangi inti jawabannya. わたし tidak perlu disebut lagi.'],
+['ミラーさんは かいしゃいんですか。','Apakah Miller karyawan?',[['はい、そうです。','Ya, benar.'],['いいえ、ちがいます。','Bukan.']],'そうです / ちがいます = jawaban singkat yang paling sering dipakai.'],
+['あの かたは だれですか。','Siapa orang itu?',[['あの かたは ミラーさんです。','Itu Pak Miller.']],'だれ dijawab langsung dengan nama atau profesinya.']];
+QT[1]=[['これは なんですか。','Ini apa? (benda dekat penanya)',[['それは ほんです。','Itu buku.']],'Penanya bilang これ, penjawab menyebutnya それ.'],
+['それは なんですか。','Itu apa? (benda dekat Anda)',[['これは じしょです。','Ini kamus.']],'Kebalikannya: それ dijawab これ.'],
+['あれは なんですか。','Itu apa? (jauh dari kita)',[['あれは とけいです。','Itu jam.']],'あれ tidak berubah.'],
+['これは ほんですか。','Apakah ini buku?',[['はい、そうです。','Ya, benar.'],['いいえ、ちがいます。ざっしです。','Bukan. Ini majalah.']]],
+['これは えんぴつですか、ボールペンですか。','Pensil atau ballpoin?',[['えんぴつです。','Pensil.'],['ボールペンです。','Ballpoin.']],'Pertanyaan pilihan A atau B: langsung sebut pilihannya, tanpa はい/いいえ.'],
+['この かさは だれのですか。','Payung ini punya siapa?',[['わたしのです。','Punya saya.'],['たなかさんのです。','Punya Tanaka.']]],
+['あなたの かさは どれですか。','Payung Anda yang mana?',[['これです。','Yang ini.'],['あれです。','Yang di sana itu.']]]];
+QT[2]=[['トイレは どこですか。','Toilet di mana?',[['トイレは あそこです。','Toilet ada di sana.']],'どこ dijawab dengan tempat: ここ / そこ / あそこ atau nama tempat.'],
+['エレベーターは どちらですか。','Lift di sebelah mana? (sopan)',[['あちらです。','Di sebelah sana.']],'どちら dijawab こちら / そちら / あちら.'],
+['ここは どこですか。','Ini di mana?',[['ここは しょくどうです。','Ini kantin.']]],
+['そこは しょくどうですか。','Apakah di situ kantin? (そこ = dekat penjawab)',[['はい、ここは しょくどうです。','Ya, di sini kantin.'],['いいえ、ここは じむしょです。','Bukan, di sini kantor.']],'Seperti Bab 2: そこ dijawab ここ.'],
+['おくには どちらですか。','Anda dari negara mana?',[['インドネシアです。','Indonesia.']]],
+['これは どこの くるまですか。','Ini mobil buatan mana?',[['にほんの くるまです。','Mobil Jepang.']]]];
+QT[3]=[['いま なんじですか。','Sekarang jam berapa?',[['ろくじです。','Jam 6.']],'なんじ dijawab angka + じ.'],
+['なんじに おきますか。','Bangun jam berapa?',[['ろくじに おきます。','Bangun jam 6.']],'Jam pasti tetap pakai に.'],
+['なんじから なんじまで はたらきますか。','Bekerja dari jam berapa sampai jam berapa?',[['くじから ごじまで はたらきます。','Dari jam 9 sampai jam 5.']]],
+['まいあさ おきますか。','Apakah bangun tiap pagi?',[['はい、おきます。','Ya, bangun.'],['いいえ、おきません。','Tidak, tidak bangun.']],'Pertanyaan kata kerja dijawab dengan kata kerja yang sama (ます / ません).']];
+QT[4]=[['どこへ いきますか。','Pergi ke mana?',[['がっこうへ いきます。','Pergi ke sekolah.']]],
+['なんで いきますか。','Pergi naik apa?',[['でんしゃで いきます。','Naik kereta.'],['あるいて いきます。','Berjalan kaki.']]],
+['だれと いきますか。','Pergi dengan siapa?',[['ともだちと いきます。','Dengan teman.'],['ひとりで いきます。','Sendirian.']]],
+['いつ きますか。','Kapan datang?',[['あした きます。','Besok.']]],
+['うちへ かえりますか。','Apakah pulang ke rumah?',[['はい、かえります。','Ya, pulang.'],['いいえ、かえりません。','Tidak pulang.']]]];
+QT[5]=[['なにを たべますか。','Makan apa?',[['パンを たべます。','Makan roti.']]],
+['どこで かいますか。','Beli di mana?',[['えきで かいます。','Beli di stasiun.']]],
+['なにを しますか。','Melakukan apa?',[['サッカーを します。','Main sepak bola.']]],
+['いっしょに ひるごはんを たべませんか。','Mau makan siang bersama?',[['ええ、たべましょう。','Ya, ayo makan.'],['すみません、ちょっと……','Maaf, agak sulit.']],'Setuju: ええ、V ましょう. Menolak halus: すみません、ちょっと……']];
+QT[6]=[['なんで たべますか。','Makan pakai apa?',[['はしで たべます。','Pakai sumpit.']]],
+['だれに あげますか。','Memberi kepada siapa?',[['ともだちに あげます。','Kepada teman.']]],
+['だれに もらいましたか。','Menerima dari siapa?',[['ともだちに もらいました。','Dari teman.']]],
+['もう ひるごはんを たべましたか。','Sudah makan siang?',[['はい、もう たべました。','Ya, sudah.'],['いいえ、まだです。','Belum.']],'“Belum” = まだです, bukan ません.'],
+['これは にほんごで なんですか。','Ini dalam bahasa Jepang apa?',[['ほんです。','Buku.']]]];
+QT[7]=[['この りょうりは どうですか。','Masakan ini bagaimana?',[['おいしいです。','Enak.'],['あまり おいしくないです。','Tidak terlalu enak.']]],
+['とうきょうは どんな まちですか。','Tokyo kota seperti apa?',[['にぎやかな まちです。','Kota yang ramai.']],'どんな N dijawab “sifat + N です”.'],
+['この まちは しずかですか。','Apakah kota ini tenang?',[['はい、しずかです。','Ya, tenang.'],['いいえ、しずかじゃ ありません。','Tidak, tidak tenang.']],'Kata sifat-na negatif: じゃ ありません.'],
+['この じしょは たかいですか。','Apakah kamus ini mahal?',[['はい、たかいです。','Ya, mahal.'],['いいえ、たかくないです。','Tidak, tidak mahal.']],'Kata sifat-i negatif: ～くないです.']];
+QT[8]=[['なにが すきですか。','Suka apa?',[['ねこが すきです。','Suka kucing.']]],
+['にほんごが じょうずですか。','Apakah pandai bahasa Jepang?',[['はい、じょうずです。','Ya, pandai.'],['いいえ、あまり じょうずじゃ ありません。','Tidak terlalu pandai.']]],
+['わかりますか。','Apakah mengerti?',[['はい、わかります。','Ya, mengerti.'],['いいえ、わかりません。','Tidak mengerti.']]],
+['どうして いきませんか。','Mengapa tidak pergi?',[['いそがしいですから。','Karena sibuk.'],['いそがしいからです。','Karena sibuk. (bentuk lain)']],'どうして dijawab dengan alasan + から.']];
+QT[9]=[['つくえの うえに なにが ありますか。','Di atas meja ada apa?',[['ほんが あります。','Ada buku.']]],
+['へやに だれが いますか。','Di kamar ada siapa?',[['たなかさんが います。','Ada Tanaka.']]],
+['トイレは どこに ありますか。','Toilet di mana?',[['あそこに あります。','Ada di sana.']]],
+['かばんの なかに さいふが ありますか。','Apakah ada dompet di dalam tas?',[['はい、あります。','Ya, ada.'],['いいえ、ありません。','Tidak ada.']]],
+['ねこが いますか。','Apakah ada kucing?',[['はい、います。','Ya, ada.'],['いいえ、いません。','Tidak ada.']],'Benda: あります/ありません. Orang & hewan: います/いません.']];
+QT[10]=[['りんごを いくつ かいましたか。','Beli berapa apel?',[['みっつ かいました。','Beli tiga.']],'Jawab dengan angka + penghitung, tanpa partikel.'],
+['がくせいは なんにん いますか。','Ada berapa mahasiswa?',[['ふたり います。','Ada dua orang.']]],
+['まいにち どのくらい べんきょうしますか。','Berapa lama belajar tiap hari?',[['さんじかんぐらい べんきょうします。','Kira-kira 3 jam.']]],
+['いっしゅうかんに なんかい いきますか。','Berapa kali pergi dalam seminggu?',[['にかい いきます。','Dua kali.']]],
+['なんじごろ ねますか。','Sekitar jam berapa tidur?',[['じゅういちじごろ ねます。','Sekitar jam 11.']]]];
+QT[11]=[['きのうは あつかったですか。','Apakah kemarin panas?',[['はい、あつかったです。','Ya, panas.'],['いいえ、あつくなかったです。','Tidak panas.']]],
+['きのうは ひまでしたか。','Apakah kemarin senggang?',[['はい、ひまでした。','Ya, senggang.'],['いいえ、ひまじゃ ありませんでした。','Tidak senggang.']]],
+['バスと でんしゃと どちらが はやいですか。','Bus dan kereta, mana yang lebih cepat?',[['でんしゃのほうが はやいです。','Kereta lebih cepat.']],'どちら dijawab ～のほうが ～です.'],
+['くだものの なかで なにが いちばん すきですか。','Di antara buah, apa yang paling disukai?',[['りんごが いちばん すきです。','Apel yang paling saya suka.']]]];
+QT[12]=[['なにが ほしいですか。','Ingin apa?',[['くるまが ほしいです。','Ingin mobil.']]],
+['なにを たべたいですか。','Ingin makan apa?',[['すしを たべたいです。','Ingin makan sushi.']]],
+['にほんへ いきたいですか。','Apakah ingin pergi ke Jepang?',[['はい、いきたいです。','Ya, ingin.'],['いいえ、いきたくないです。','Tidak ingin.']]],
+['デパートへ なにを しに いきますか。','Pergi ke toko untuk apa?',[['かいものに いきます。','Untuk belanja.']]]];
+QT[13]=[['いま なにを して いますか。','Sekarang sedang apa?',[['べんきょうして います。','Sedang belajar.']]],
+['にもつを もちましょうか。','Mau saya bawakan barangnya?',[['はい、おねがいします。','Ya, tolong.'],['いいえ、けっこうです。','Tidak usah, terima kasih.']],'Tawaran ～ましょうか dijawab おねがいします (terima) atau けっこうです (tolak).'],
+['ここに なまえを かいて ください。','Tolong tulis nama di sini. (permintaan)',[['はい、わかりました。','Baik, saya mengerti.']]]];
+QT[14]=[['ここで しゃしんを とっても いいですか。','Bolehkah memotret di sini?',[['はい、どうぞ。','Ya, silakan.'],['いいえ、いけません。','Tidak boleh.']],'Penolakan lebih halus: すみません、ちょっと……'],
+['しって いますか。','Apakah tahu?',[['はい、しって います。','Ya, tahu.'],['いいえ、しりません。','Tidak tahu.']],'“Tidak tahu” = しりません, bukan しっていません.'],
+['どこに すんで いますか。','Tinggal di mana?',[['とうきょうに すんで います。','Tinggal di Tokyo.']]]];
+QT[15]=[['あさ なにを しますか。','Pagi hari melakukan apa?',[['おきて、シャワーを あびて、でかけます。','Bangun, mandi, lalu berangkat.']]],
+['この へやは どうですか。','Kamar ini bagaimana?',[['ひろくて、あかるいです。','Luas dan terang.']]],
+['ごはんを たべてから なにを しますか。','Setelah makan melakukan apa?',[['くすりを のみます。','Minum obat.']]]];
+QT[16]=[['くすりを のまなければ なりませんか。','Apakah harus minum obat?',[['はい、のまなければ なりません。','Ya, harus.'],['いいえ、のまなくても いいです。','Tidak, tidak perlu.']]],
+['あした こなければ なりませんか。','Apakah besok harus datang?',[['いいえ、こなくても いいです。','Tidak, tidak perlu datang.']]],
+['ここで はしっても いいですか。','Bolehkah berlari di sini?',[['いいえ、はしらないで ください。','Tidak, tolong jangan berlari.']]]];
+QT[17]=[['ピアノを ひく ことが できますか。','Bisakah main piano?',[['はい、できます。','Ya, bisa.'],['いいえ、できません。','Tidak bisa.']]],
+['しゅみは なんですか。','Hobinya apa?',[['ほんを よむ ことです。','Membaca buku.']]],
+['ねる まえに なにを しますか。','Sebelum tidur melakukan apa?',[['ほんを よみます。','Membaca buku.']]]];
+QT[18]=[['ふじさんに のぼった ことが ありますか。','Pernahkah mendaki Gunung Fuji?',[['はい、あります。','Ya, pernah.'],['いいえ、ありません。','Belum pernah.']]],
+['にちようびは なにを しましたか。','Hari Minggu melakukan apa?',[['かいものを したり、えいがを みたり しました。','Belanja, nonton film, dan lain-lain.']]]];
+QT[19]=[['あした とうきょうへ いく？','Besok pergi ke Tokyo? (akrab)',[['うん、いく。','Ya, pergi.'],['ううん、いかない。','Tidak, tidak pergi.']]],
+['ごはん たべた？','Sudah makan? (akrab)',[['うん、たべた。','Ya, sudah.'],['ううん、まだ。','Belum.']]],
+['あした ひま？','Besok senggang? (akrab)',[['うん、ひま。','Ya, senggang.'],['ううん、いそがしい。','Tidak, sibuk.']]]];
+QT[20]=[['あした あめが ふると おもいますか。','Apakah menurutmu besok hujan?',[['はい、ふると おもいます。','Ya, saya kira hujan.'],['いいえ、ふらないと おもいます。','Tidak, saya kira tidak hujan.']]],
+['この えいがに ついて どう おもいますか。','Bagaimana pendapatmu tentang film ini?',[['おもしろいと おもいます。','Menurut saya menarik.']]],
+['せんせいは なんと いいましたか。','Guru bilang apa?',[['あした テストが あると いいました。','Katanya besok ada tes.']]]];
+QT[21]=[['どんな ほんですか。','Buku seperti apa?',[['わたしが かった ほんです。','Buku yang saya beli.']]],
+['あの ひとは だれですか。','Siapa orang itu?',[['ギターを ひいて いる ひとです。','Orang yang sedang bermain gitar.']]],
+['きのう いった ところは どこですか。','Tempat yang kemarin didatangi di mana?',[['きょうとです。','Kyoto.']]]];
+QT[22]=[['ひまな とき、なにを しますか。','Saat senggang melakukan apa?',[['えいがを みます。','Menonton film.']]],
+['ほんを かりる とき、なにが いりますか。','Saat meminjam buku, perlu apa?',[['カードが いります。','Perlu kartu.']]],
+['この ボタンを おすと、どう なりますか。','Kalau tombol ini ditekan, jadi bagaimana?',[['おつりが でます。','Kembalian keluar.']]]];
+QT[23]=[['だれに ほんを もらいましたか。','Menerima buku dari siapa?',[['ともだちに もらいました。','Dari teman.']]],
+['だれが おしえて くれましたか。','Siapa yang mengajari (saya)?',[['ともだちが おしえて くれました。','Teman yang mengajari.']]],
+['てつだいましょうか。','Mau saya bantu?',[['はい、おねがいします。','Ya, tolong.'],['いいえ、けっこうです。','Tidak usah, terima kasih.']]]];
+QT[24]=[['あした あめが ふったら、どう しますか。','Kalau besok hujan, bagaimana?',[['いきません。','Tidak pergi.']]],
+['おかねが あったら、なにを しますか。','Kalau punya uang, melakukan apa?',[['りょこうします。','Bepergian.']]],
+['あめが ふっても、いきますか。','Meskipun hujan, apakah pergi?',[['はい、いきます。','Ya, pergi.'],['いいえ、いきません。','Tidak pergi.']]]];
+var QK=['Pertanyaan ya/tidak dengan ですか dijawab はい (ya) atau いいえ (tidak/bukan), lalu ulangi intinya. Singkatnya: そうです / ちがいます.',
+'なん/だれの/どれ dijawab langsung dengan bendanya. これ ↔ それ bertukar saat dijawab. Pertanyaan “A atau B” dijawab dengan memilih satu, tanpa はい/いいえ.',
+'どこ dijawab dengan tempat, どちら dengan こちら/そちら/あちら. Jangan menjawab dengan これ/それ/あれ (itu untuk benda).',
+'なんじ dijawab dengan ～じ. Pertanyaan kata kerja dijawab kata kerjanya: はい、おきます / いいえ、おきません.',
+'どこへ → ～へ, なんで → ～で, だれと → ～と, いつ → kata waktu. Jawaban boleh singkat, tidak perlu mengulang seluruh kalimat.',
+'なにを → ～を V. ませんか dijawab ええ、V ましょう (setuju) atau すみません、ちょっと…… (menolak halus).',
+'もう～ましたか dijawab はい、もう～ました / いいえ、まだです. だれに dijawab ～に, なんで dijawab ～で.',
+'どうですか dijawab dengan kata sifat. どんな N ですか dijawab dengan “sifat + N です”.',
+'なにが すきですか dijawab ～が すきです. どうして dijawab ～からです / ～ですから.',
+'なにが/だれが dijawab N が あります/います. Ya/tidak: はい、あります/います atau いいえ、ありません/いません.',
+'いくつ/なんにん/なんかい/どのくらい dijawab dengan angka + penghitung, tanpa partikel.',
+'Kata sifat lampau: はい、～かったです / いいえ、～くなかったです. どちら dijawab ～のほうが ～です.',
+'ほしいですか / ～たいですか dijawab はい、～です / いいえ、～くないです. ～に いきます dijawab dengan tujuannya.',
+'なにを して いますか dijawab ～て います. Tawaran ～ましょうか dijawab はい、おねがいします / いいえ、けっこうです.',
+'～ても いいですか dijawab はい、いいですよ (boleh) atau いいえ、いけません (tidak boleh). しっていますか dijawab はい、しっています / いいえ、しりません.',
+'Pertanyaan “melakukan apa” boleh dijawab dengan rangkaian ～て. Kata sifat dijawab ～くて / ～で.',
+'～なければ なりませんか dijawab はい、～なければ なりません / いいえ、～なくても いいです.',
+'できますか dijawab はい、できます / いいえ、できません. しゅみは なんですか dijawab ～ことです.',
+'～ことが ありますか dijawab はい、あります / いいえ、ありません. Kegiatan lampau dijawab ～ました atau ～たり～たり しました.',
+'Ragam akrab: うん (ya) / ううん (tidak), lalu ulangi bentuk biasa: うん、いく / ううん、いかない.',
+'Pendapat dijawab ～と おもいます. Ya/tidak: はい、～と おもいます / いいえ、～ない と おもいます.',
+'どんな/だれ dijawab dengan klausa penerang + N, contoh: わたしが かった ほんです.',
+'とき: なにを しますか dijawab dengan kata kerja ます. Pertanyaan akibat (～と) dijawab dengan hasilnya.',
+'Pemberi ditanyakan dengan だれ: dijawab ～に もらいました / ～が くれました. Tawaran ～ましょうか dijawab はい、おねがいします / けっこうです.',
+'～たら: “kalau ... bagaimana?” dijawab dengan kata kerja ます. Pertanyaan ～ても dijawab はい、いきます / いいえ、いきません.'];
+function QTB(rows){return ['Cara menjawab pertanyaan',[['Pertanyaan','Jawaban']].concat(rows.map(function(r){return [r[0]+'⟦'+ROM(r[0])+'⟧<br>'+r[1],r[2].map(function(a){return a[0]+'⟦'+ROM(a[0])+'⟧ '+a[1]}).join('<br>')+(r[3]?'<br><small>💡 '+r[3]+'</small>':'')]}))]}
+Object.keys(QT).forEach(function(i){var e=EXP[+i];if(!e)return;e.t=(e.t||[]).concat([QTB(QT[i])]);e.k=(e.k||[]).concat(['<b>💬 Cara menjawab:</b> '+QK[+i]])});
 function RM(s){return String(s).replace(/⟦([^⟧]*)⟧/g,'<i class="rm">($1)</i>')}
 function PX(i){var e=EXP[i];if(!e)return '';var h='<div class="p pn"><div class="ti">📖 Penjelasan Bab '+(i+1)+'</div>';if(e.i)h+='<p class="pi">'+RM(e.i)+'</p>';(e.t||[]).forEach(function(t){h+='<div class="tw"><table><caption>'+t[0]+'</caption><thead><tr>'+t[1][0].map(function(c){return '<th>'+RM(c)+'</th>'}).join('')+'</tr></thead><tbody>'+t[1].slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+RM(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'});if(e.k)h+='<ul>'+e.k.map(function(k){return '<li>'+RM(k)+'</li>'}).join('')+'</ul>';if(e.w)h+='<div class="wr">⚠️ <b>Sering salah:</b> '+RM(e.w)+'</div>';return h+'</div>'}
 /*END-EXP*/
