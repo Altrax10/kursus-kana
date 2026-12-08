@@ -18,6 +18,7 @@ ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis
 - File ini satu index.html tanpa build; hindari library baru kecuali perlu dan catat alasannya di item.
 
 SUDAH SELESAI (rujukan, boleh dihapus)
+- Kursus ikut Chart + pengaman petunjuk (v.37): lk(arr) = daftar kartu menurut CH.h/CH.k (hiragana dari objek L asli, katakana dari kbMap()); tgl() mengosongkan #v-kursus agar dirender ulang. Petunjuk disimpan di P.hints (ikut cloud sync), cadangan di localStorage hira_hints_bk (ditulis di save(), dihapus bila petunjuk terakhir dihapus di setH); adopt() menggabungkan petunjuk lokal ke data cloud.
 - Soal kalimat hafalan (v.36, di nqui): sfind(w) mencari kalimat Minna (gen().CH(k).pats[].S, k<=bab kata) yang punya token = w.jp, di-cache di SFC; tipe isi = token kata dikosongkan (＿＿) + 4 pilihan, sus = susun token (3-7 token) lalu Cek; tanpa kalimat -> jatuh ke tipe ty. Setelah jawab, kalimat Jepang + artinya ditambahkan di #ulf.
 - Kuis hafalan bervariasi (v.35, IIFE ULAS+RPG, tepat sebelum next()): pickT(it,b) memilih tipe dari box SRS hanya untuk it.hf (b<2 tetap pilihan ganda lama); nqui(it,t) merender tipe baru: ty = ketik romaji/kana dari arti Indonesia, dk = dengar (say) lalu ketik romaji, pas = pasangkan 4 kata dengan artinya (benar bila salah <2). Jawaban dinilai nrm() (normalisasi romaji) dan dikirim lewat ans(it,ok,t,btn,[]) sehingga SRS/combo/Awakening tetap jalan. Tipe baru melewati skill otomatis per soal (belum tersambung).
 - Hafalan kosakata (v.34, IIFE ULAS+RPG, sebelum window.peta): view 'hafal' di tabs()/render(); hafal() = halaman (statistik, pilih bab, tombol kata baru dan Ulas hari ini), hafPre(ws,done) = fase Pelajari + Tes kilat sebelum pertempuran, hafSum() = ringkasan jadwal di layar menang, hfDue() = badge jatuh tempo. open({haf:[kata],nw:1,pre:[kata]}) -> build() mengisi q dan monster; next() memakai ty 'ja' lalu 'id'/'ls' untuk kata baru (it.hf). SRS memakai R().w[jp]={b,d,m} yang sama dengan Album; IV jadi [0,1,2,4,8,16,32,64], box maks 7.
@@ -44,6 +45,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-09.37: Kursus (daftar pelajaran + kartu) kini mengikuti toggle Hiragana/Katakana di Chart (hiragana saja, katakana saja, atau dua-duanya). Petunjuk Chart diamankan: cadangan lokal hira_hints_bk dipulihkan otomatis bila P.hints kosong, dan saat data cloud menimpa data lokal petunjuk lokal digabung lalu didorong ulang ke cloud.
 - 2026-12-09.36: Hafalan dapat soal kalimat dari pola Minna: Isi bagian kosong (kata yang dihafal dikosongkan dari kalimat contoh) dan Susun kalimat (ketuk kata sesuai urutan); kalau kata tidak ada di kalimat Minna otomatis jadi soal ketik.
 - 2026-12-09.35: Kuis hafalan bervariasi menurut box SRS: kata box 0-1 pilihan ganda (lama), box 2-3 Pasangkan kartu / Dengar lalu ketik / Ketik romaji, box 4+ Ketik romaji / Dengar lalu ketik. Tanpa kanji.
 - 2026-12-09.34: Tab baru 🧠 Hafalan di Peta: pelajari 5 kata baru (kartu), tes kilat, lalu lawan bos. Kata yang benar dijadwalkan ulang (1,2,4,8,16,32,64 hari) dan ditagih lewat tombol Ulas hari ini. Interval SRS diperpanjang (box maks 7).
@@ -71,7 +73,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-09.36"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-09.37"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -804,7 +806,8 @@ summary{font-size:17px}.vo{font-size:18px}.nv button{font-size:17px;padding:10px
 <script>
 const $=s=>document.querySelector(s);let app=$('#v-kursus');
 let P={};try{P=JSON.parse(localStorage.getItem('hira')||'{}')}catch(e){}
-const save=()=>{if(window.CS&&CS.frozen)return;try{if(window.CS&&CS.live)P._t=Date.now();localStorage.setItem('hira',JSON.stringify(P))}catch(e){}try{window.CS&&CS.dirty()}catch(e){}};
+try{const bk=JSON.parse(localStorage.getItem('hira_hints_bk')||'null');if(bk&&Object.keys(bk).length&&!Object.keys(P.hints||{}).length)P.hints=bk}catch(e){}
+const save=()=>{if(window.CS&&CS.frozen)return;try{if(window.CS&&CS.live)P._t=Date.now();localStorage.setItem('hira',JSON.stringify(P));if(P.hints&&Object.keys(P.hints).length)localStorage.setItem('hira_hints_bk',JSON.stringify(P.hints))}catch(e){}try{window.CS&&CS.dirty()}catch(e){}};
 
 /* ===== Sinkron cloud (Google Apps Script + Google Sheet) ===== */
 const CS=window.CS=(()=>{
@@ -815,7 +818,7 @@ const note=t=>{const e=document.createElement('div');e.className='pgt';e.innerHT
 const keep=()=>{try{cfg.last=o.last;localStorage.setItem(K,JSON.stringify(cfg))}catch(e){}};
 o.on=()=>!!(cfg.url&&cfg.code);
 const post=async(b,ms)=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||20000);try{const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code:cfg.code},b)),signal:c.signal});const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.err)||'Respons tidak valid');return j}finally{clearTimeout(tm)}};
-const adopt=j=>{let d;try{d=JSON.parse(j.data)}catch(e){note('Data cloud rusak');return false}o.frozen=1;clearTimeout(o.timer);d._t=j.t;localStorage.setItem('hira',JSON.stringify(d));o.last=Date.now();keep();location.reload();return true};
+const adopt=j=>{let d;try{d=JSON.parse(j.data)}catch(e){note('Data cloud rusak');return false}let mg=0;try{const lh=Object.assign({},JSON.parse(localStorage.getItem('hira_hints_bk')||'{}'),P.hints||{}),dh=d.hints||{};Object.keys(lh).forEach(k=>{if(!(k in dh)){dh[k]=lh[k];mg=1}});if(mg)d.hints=dh}catch(e){}o.frozen=1;clearTimeout(o.timer);d._t=mg?Date.now():j.t;localStorage.setItem('hira',JSON.stringify(d));o.last=Date.now();keep();location.reload();return true};
 const ban=()=>{if(document.getElementById('cs-b'))return;const b=document.createElement('div');b.id='cs-b';b.className='pgt big upd';b.innerHTML='☁️ Ada progres lebih baru dari perangkat lain <button class="btn" id="cs-u">Pakai</button>';document.body.appendChild(b);b.querySelector('#cs-u').onclick=async()=>{try{const j=await post({a:'get'});if(j.data)adopt(j)}catch(e){note('Gagal mengambil dari cloud')}}};
 o.push=async()=>{if(!o.on())return;if(o.busy){o.again=1;return}o.busy=1;o.pend=0;
  try{const j=await post({a:'put',t:P._t||0,data:JSON.stringify(P)});if(j.stale){o.st='stale';ban()}else{o.st='ok';o.last=Date.now();keep()}}
@@ -870,7 +873,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const byK=k=>ALL.find(c=>c.k===k)||anyK(k);let PK=null;
 const lst=c=>[c.h,...(c.a||[]),...(P.hints&&P.hints[c.k]?[P.hints[c.k]]:[])].filter(Boolean);
 const hint=c=>{const l=lst(c);return l.length?l[((P.hi&&P.hi[c.k])||0)%l.length]:''};
-function setH(k,v){const c=byK(k);P.hints=P.hints||{};P.hi=P.hi||{};if(v&&![c.h,...(c.a||[])].includes(v))P.hints[k]=v;else delete P.hints[k];P.hi[k]=Math.max(0,lst(c).indexOf(v));save();mark(k)}
+function setH(k,v){const c=byK(k);P.hints=P.hints||{};P.hi=P.hi||{};if(v&&![c.h,...(c.a||[])].includes(v))P.hints[k]=v;else delete P.hints[k];P.hi[k]=Math.max(0,lst(c).indexOf(v));save();if(!Object.keys(P.hints).length){try{localStorage.removeItem('hira_hints_bk')}catch(e){}}mark(k)}
 function nxt(k){const n=lst(byK(k)).length;if(n<2)return;P.hi=P.hi||{};P.hi[k]=((P.hi[k]||0)+1)%n;save()}
 function rfAll(){ALL.forEach(c=>nxt(c.k))}
 const EA=k=>`<button class="btn alt" onclick="event.stopPropagation();rfC('${k}')">🔄 Petunjuk lain</button> <button class="btn alt" onclick="event.stopPropagation();edC('${k}')">✎ Ubah</button> <button class="btn alt" onclick="event.stopPropagation();strokes('${k}')">✍️ Urutan tulis</button>`;
@@ -1672,15 +1675,16 @@ R.querySelectorAll('section').forEach(function(sc,i){var n=document.createElemen
 
 }
 
+function lk(arr){const out=[];arr.forEach(c=>{const kc=kbMap().get(toHira(c.k));if(CH.h)out.push(c);if(CH.k&&kc){if(!kc.h&&c.h)kc.h=toKata(c.h);out.push(kc)}});return out}
 function kursus(){
   const n=Object.keys(P.done||{}).length;
   app.innerHTML=`<p class="sub">Selesai: <b>${n}</b> dari ${L.length} pelajaran. Selesaikan kuis dengan skor 8/10 atau lebih untuk menandai pelajaran selesai.</p><div class="grid one">`+
-  L.map((l,i)=>{const d=(P.done||{})[i];return `<button class="les row ${d!=null?'done':''}" onclick="lesson(${i})"><div><small>Pelajaran ${i+1}</small><b>${l[0].split(' (')[0]}</b><small>${d!=null?'✓ skor terbaik '+d+'/10':'Belum selesai'}${(P.wd||{})[i]!=null?' · ✍️ menulis '+P.wd[i]+'%':''}</small></div><span class="k">${l[1].slice(0,5).map(c=>c.k).join('')}</span></button>`}).join('')+'</div>';
+  L.map((l,i)=>{const d=(P.done||{})[i];return `<button class="les row ${d!=null?'done':''}" onclick="lesson(${i})"><div><small>Pelajaran ${i+1}</small><b>${l[0].split(' (')[0]}</b><small>${d!=null?'✓ skor terbaik '+d+'/10':'Belum selesai'}${(P.wd||{})[i]!=null?' · ✍️ menulis '+P.wd[i]+'%':''}</small></div><span class="k">${CH.h&&CH.k?l[1].slice(0,3).map(c=>c.k+toKata(c.k)).join(''):l[1].slice(0,5).map(c=>CH.k?toKata(c.k):c.k).join('')}</span></button>`}).join('')+'</div>';
 }
 function lesson(i){
   const l=L[i];
   app.innerHTML=`<button class="btn alt" onclick="kursus()">← Semua pelajaran</button><h2>Pelajaran ${i+1}: ${l[0]}</h2><p class="sub">Klik kartu untuk mendengar pelafalan. Ucapkan setiap huruf keras-keras sambil menulisnya 5 kali di kertas.</p><div class="cards">`+
-  l[1].map(c=>`<div class="card" data-k="${c.k}" onclick="say('${c.k}')" style="cursor:pointer"><div class="big">${c.k}</div><div class="ro">${c.r}</div><div class="h">${esc(hint(c))}</div>${bi(c)}<div class="ea">${EA(c.k)}</div></div>`).join('')+
+  lk(l[1]).map(c=>`<div class="card" data-k="${c.k}" onclick="say('${c.k}')" style="cursor:pointer"><div class="big">${c.k}</div><div class="ro">${c.r}</div><div class="h">${esc(hint(c))}</div>${bi(c)}<div class="ea">${EA(c.k)}</div></div>`).join('')+
   `</div><button class="btn" onclick="startQuiz(${i})">Mulai kuis pelajaran</button> <button class="btn" onclick="startWriteQuiz(${i})">✍️ Kuis menulis</button> <button class="btn alt" onclick="rfAll();lesson(${i})">🔄 Petunjuk lain (semua)</button>`;
 }
 const VIS=['さち','ぬめ','ねれわ','はほ','るろ','いり','すむ','あお','まよ','きさ','けはほ','うら','らち','しつ','へく','たな','にこ','ゆぬ','やか','ふぷ','のめ'].map(x=>[...x]);
@@ -1881,7 +1885,7 @@ function drawChart(){
   $('#tbl').innerHTML=h+'</div>';
   const al=$('#allx');if(al)al.textContent=['dk','hk','yo','yd','yh'].every(x=>CH[x])?'Sembunyikan semua':'Tampilkan semua';
 }
-function tgl(k){if((k==='h'||k==='k')&&CH[k]&&!CH[k==='h'?'k':'h'])return;CH[k]=CH[k]?0:1;if(k==='h'||k==='k'){P.cs={h:CH.h,k:CH.k};save()}document.querySelectorAll('.ctb [data-v],.mo [data-v]').forEach(b=>{b.classList.toggle('on',!!CH[b.dataset.v]);b.setAttribute('aria-pressed',CH[b.dataset.v]?'true':'false')});drawChart()}
+function tgl(k){if((k==='h'||k==='k')&&CH[k]&&!CH[k==='h'?'k':'h'])return;CH[k]=CH[k]?0:1;if(k==='h'||k==='k'){P.cs={h:CH.h,k:CH.k};save();const kv=document.getElementById('v-kursus');if(kv&&kv.hidden)kv.innerHTML=''}document.querySelectorAll('.ctb [data-v],.mo [data-v]').forEach(b=>{b.classList.toggle('on',!!CH[b.dataset.v]);b.setAttribute('aria-pressed',CH[b.dataset.v]?'true':'false')});drawChart()}
 function allX(){const on=['dk','hk','yo','yd','yh'].every(x=>CH[x]);['dk','hk','yo','yd','yh'].forEach(x=>CH[x]=on?0:1);document.querySelectorAll('.ctb [data-v],.mo [data-v]').forEach(b=>b.classList.toggle('on',!!CH[b.dataset.v]));drawChart()}
 function chartV2(){
   const b=B.map(r=>r[1]),d1=L[8][1],d2=L[9][1],yo=L[10][1],y=(a,z)=>yo.slice(a,z);
