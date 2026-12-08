@@ -823,7 +823,7 @@ setTimeout(o.start,300);
 return o;
 })();
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const byK=k=>ALL.find(c=>c.k===k);let PK=null;
+const byK=k=>ALL.find(c=>c.k===k)||anyK(k);let PK=null;
 const lst=c=>[c.h,...(c.a||[]),...(P.hints&&P.hints[c.k]?[P.hints[c.k]]:[])].filter(Boolean);
 const hint=c=>{const l=lst(c);return l.length?l[((P.hi&&P.hi[c.k])||0)%l.length]:''};
 function setH(k,v){const c=byK(k);P.hints=P.hints||{};P.hi=P.hi||{};if(v&&![c.h,...(c.a||[])].includes(v))P.hints[k]=v;else delete P.hints[k];P.hi[k]=Math.max(0,lst(c).indexOf(v));save();mark(k)}
@@ -857,6 +857,13 @@ const G=[
 ];
 const L=[...B,...G],flat=a=>a.flatMap(x=>x[1]);
 const ALL=flat(L),BASIC=flat(B),DAK=L[8][1].concat(L[9][1]),YOON=L[10][1];
+/* Mode kuis mengikuti toggle chart (CH.h / CH.k): hiragana saja, katakana saja, atau campur. Snapshot hiragana diambil sebelum apa pun berubah. */
+const HB=new Map(ALL.map(c=>[c.k,{...c,a:c.a?c.a.slice():c.a}]));let KBM=null,BYK=null;
+function kbMap(){if(KBM)return KBM;KBM=new Map();HB.forEach((c,k)=>{const kk=toKata(c.k),x=KH[kk];KBM.set(k,{...c,k:kk,h:x?x[0]:toKata(c.h||''),a:x?x.slice(1):(c.a?c.a.map(toKata):c.a)})});return KBM}
+function anyK(k){if(!BYK){BYK=new Map();HB.forEach(c=>BYK.set(c.k,c));kbMap().forEach(c=>BYK.set(c.k,c))}return BYK.get(k)}
+function kp(arr){const seen=new Set(),out=[];(arr||[]).forEach(c=>{const hk=toHira(c.k);if(seen.has(hk))return;seen.add(hk);const h=HB.get(hk);if(!h){out.push(c);return}if(CH.h)out.push(h);if(CH.k)out.push(kbMap().get(hk))});return out}
+function kpOne(c){const hk=toHira(c.k),h=HB.get(hk);if(!h)return c;const k=kbMap().get(hk);return CH.h&&CH.k?(Math.random()<.5?h:k):CH.k?k:h}
+const kScr=k=>/[\u30a0-\u30ff]/.test(k)?'katakana':'hiragana';
 const RM={};BASIC.forEach(c=>RM[c.k]=c.r);const SM={ゃ:'ya',ゅ:'yu',ょ:'yo'};
 DAK.forEach(c=>{const n=c.k.normalize('NFD'),b=n[0],m=n[1]==='\u309A'?'゜ (lingkaran)':'゛ (dua titik)';c.h=(c.k==='ぢ'||c.k==='づ')?`${b} (${RM[b]}) + ${m} = ${c.r}. Dibaca sama dengan ${c.k==='ぢ'?'じ':'ず'}; jarang dipakai`:`${b} (${RM[b]}) + ${m} = ${c.r}. `+(m[0]==='゜'?'lingkaran = bunyi “p” meletup':'dua titik = bunyi bergetar (pegang tenggorokan)')});
 YOON.forEach(c=>{const b=c.k[0],z=c.k[1];c.h=`${b} (${(byK(b)||{}).r}) + ${z} kecil (${SM[z]}) = ${c.r}. Satu suku kata, bukan dua`});
@@ -1638,7 +1645,7 @@ const vw=r=>/[aiueo]$/.test(r)?r.slice(-1):'',cs=r=>r.replace(/[aiueo]$/,''),AMB
 function distract(t,scope,n){
   const bad=t.k==='を'?'o':t.k==='お'?'wo':'',seen=new Set([t.r]),out=[];
   const ph=l=>{l.filter(x=>x.r!==bad&&x.k!==t.k).map(x=>({x,s:(vis(x.k,t.k)?3:0)+(vw(x.r)===vw(t.r)?1.5:0)+(cs(x.r)===cs(t.r)?1.5:0)+Math.random()*2.5})).sort((a,b)=>b.s-a.s).forEach(({x})=>{if(out.length<n&&!seen.has(x.r)){seen.add(x.r);out.push(x)}})};
-  ph(scope);if(out.length<n)ph(ALL);return out}
+  ph(scope);if(out.length<n)ph(kp(ALL));return out}
 function startQuiz(i){quiz(L[i][1],`Kuis: ${L[i][0]}`,()=>lesson(i),s=>{if(s>=8){P.done=P.done||{};P.done[i]=Math.max(s,P.done[i]||0);save()}},flat(L.slice(0,i+1)),{prev:i>0?()=>lesson(i-1):null,next:i<L.length-1?()=>lesson(i+1):null})}
 function startWriteQuiz(i){charDrawGame(L[i][1],`Kuis menulis: ${L[i][0]}`,()=>lesson(i),p=>{P.wd=P.wd||{};P.wd[i]=Math.max(p,P.wd[i]||0);save()},{prev:i>0?()=>lesson(i-1):null,next:i<L.length-1?()=>lesson(i+1):null})}
 function fbBox(c,k){const w=k===c.k?null:byK(k),r=!w;
@@ -1708,7 +1715,7 @@ function heroHtml(){bossCss();const s=heroS(),g=window.RPG&&RPG.g?RPG.g():{coin:
 function heroBind(host,again){host.querySelectorAll('[data-hu]').forEach(b=>b.onclick=()=>{heroS().sel=b.dataset.hu;save();again()});host.querySelectorAll('[data-hb]').forEach(b=>b.onclick=()=>{const h=HEROES.find(x=>x.id===b.dataset.hb),g=RPG.g(),s=heroS();if(!h||s.own[h.id]||(g.coin||0)<h.p)return;g.coin-=h.p;s.own[h.id]=1;s.sel=h.id;save();try{PRG.toast('🎉 Hero baru: '+h.e+' '+h.n,'big');PRG.confetti()}catch(e){}again()})}
 window.BOSSUI={HL,heroArt,boss,bossUp,bossMiss,bossMissSync,bossSet,bossShow,bossRes,bossE,bossHp,bossCss,heroHtml,heroBind,heroCur,HEROES};
 function quiz(pool,title,back,fin,scope,nav){
-  scope=scope||ALL;const A=app;
+  scope=kp(scope||ALL);pool=kp(pool);const A=app;
   const ts=pool.length<=5?pool.flatMap(c=>[[c,0],[c,1]]):sh(pool).slice(0,10).map((c,i)=>[c,i%2]);
   const q=sh(ts.map(([c,d])=>({c,d:d&&AMB.has(c.r)?0:d}))).slice(0,10);let i=0,s=0;
   const ch=[],ops=[];/* ch[i] = jawaban terpilih, ops[i] = urutan opsi (tetap saat kembali) */
@@ -1718,7 +1725,7 @@ function quiz(pool,title,back,fin,scope,nav){
       A.querySelector('#pv').onclick=()=>{i=q.length-1;go()};A.querySelector('#ag').onclick=()=>quiz(pool,title,back,fin,scope,nav);A.querySelector('#bk').onclick=back;
       if(nav){const lp=A.querySelector('#lp'),ln=A.querySelector('#ln');if(nav.prev)lp.onclick=nav.prev;if(nav.next)ln.onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}return}
     const {c,d}=q[i],op=ops[i]||(ops[i]=sh([c,...distract(c,scope,3)])),last=i===q.length-1;
-    A.innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div>${boss(ansN(),q.length,title)}<div class="q"><small>${title} · ${i+1}/10 · skor ${s}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana hiragana untuk bunyi ini?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(o=>`<button data-k="${o.k}">${d?o.k:o.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row qn"><button class="btn alt" id="pvq"${i?'':' disabled'}>‹ Sebelumnya</button><button class="btn alt" id="bk">Keluar</button><button class="btn" id="nx" disabled>${last?'Selesai ›':'Lanjut ›'}</button></div>`;
+    A.innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div>${boss(ansN(),q.length,title)}<div class="q"><small>${title} · ${i+1}/10 · skor ${s}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana '+kScr(c.k)+' untuk bunyi ini?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(o=>`<button data-k="${o.k}">${d?o.k:o.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row qn"><button class="btn alt" id="pvq"${i?'':' disabled'}>‹ Sebelumnya</button><button class="btn alt" id="bk">Keluar</button><button class="btn" id="nx" disabled>${last?'Selesai ›':'Lanjut ›'}</button></div>`;
     A.querySelector('#bk').onclick=back;
     A.querySelector('#pvq').onclick=()=>{if(i){i--;go()}};
     A.querySelector('#nx').onclick=()=>{i++;go()};
@@ -1751,7 +1758,7 @@ function editH(k){const c=byK(k),d=$('#dt');d.innerHTML=`<div class="row" style=
 function mark(k){document.querySelectorAll('#v-chart .cell[data-k="'+k+'"]').forEach(e=>e.classList.toggle('cu',!!(P.hints&&P.hints[k])))}
 function saveH(k){setH(k,$('#ta').value.trim());pick(k,1)}
 function resetH(k){setH(k,'');pick(k,1)}
-let PG=null,CHD=null,NCOL=5,CH={h:1,k:1,dk:0,hk:0,yo:0,yd:0,yh:0};
+let PG=null,CHD=null,NCOL=5,CH={h:P.cs&&P.cs.h===0?0:1,k:P.cs&&P.cs.k===0?0:1,dk:0,hk:0,yo:0,yd:0,yh:0};if(!CH.h&&!CH.k)CH.h=1;
 const curK=g=>P.kata?toKata(g):toHira(g);
 function pickG(g){PG=g;pick(curK(g))}
 function chart(){
@@ -1793,7 +1800,7 @@ function drawChart(){
   $('#tbl').innerHTML=h+'</div>';
   const al=$('#allx');if(al)al.textContent=['dk','hk','yo','yd','yh'].every(x=>CH[x])?'Sembunyikan semua':'Tampilkan semua';
 }
-function tgl(k){if((k==='h'||k==='k')&&CH[k]&&!CH[k==='h'?'k':'h'])return;CH[k]=CH[k]?0:1;document.querySelectorAll('.ctb [data-v],.mo [data-v]').forEach(b=>{b.classList.toggle('on',!!CH[b.dataset.v]);b.setAttribute('aria-pressed',CH[b.dataset.v]?'true':'false')});drawChart()}
+function tgl(k){if((k==='h'||k==='k')&&CH[k]&&!CH[k==='h'?'k':'h'])return;CH[k]=CH[k]?0:1;if(k==='h'||k==='k'){P.cs={h:CH.h,k:CH.k};save()}document.querySelectorAll('.ctb [data-v],.mo [data-v]').forEach(b=>{b.classList.toggle('on',!!CH[b.dataset.v]);b.setAttribute('aria-pressed',CH[b.dataset.v]?'true':'false')});drawChart()}
 function allX(){const on=['dk','hk','yo','yd','yh'].every(x=>CH[x]);['dk','hk','yo','yd','yh'].forEach(x=>CH[x]=on?0:1);document.querySelectorAll('.ctb [data-v],.mo [data-v]').forEach(b=>b.classList.toggle('on',!!CH[b.dataset.v]));drawChart()}
 function chartV2(){
   const b=B.map(r=>r[1]),d1=L[8][1],d2=L[9][1],yo=L[10][1],y=(a,z)=>yo.slice(a,z);
@@ -1834,7 +1841,7 @@ function chartOld(){
 function latihan(){
   const T=[['Dasar',BASIC,'b','あ'],['Dakuten & handakuten',DAK,'d','が'],['Yōon',YOON,'y','きゃ'],['Semua huruf',ALL,'a','あ〜ん']];
   const tiles=(attr,tag)=>T.map(x=>`<button class="lt-tile${x[2]==='a'?' all':''}" ${attr}="${x[2]}" data-n="${x[0]}"><span class="lt-g">${x[3]}</span><b>${x[0]}</b><small>${tag}</small><span class="lt-n">${x[1].length} huruf</span></button>`).join('');
-  app.innerHTML=`<p class="lt-intro">Pilih cara belajar: pelajari urutan goresan, uji ingatan membaca, atau latihan menulis sendiri di layar.</p>
+  app.innerHTML=`<p class="lt-intro">Pilih cara belajar: pelajari urutan goresan, uji ingatan membaca, atau latihan menulis sendiri di layar.<br><small>Mode huruf kuis: <b>${CH.h&&CH.k?'Campur hiragana + katakana':CH.k?'Katakana saja':'Hiragana saja'}</b>. Ubah lewat tombol Hiragana/Katakana di tab Chart.</small></p>
   <button class="lt-feat" id="learn-write"><span class="lt-fi">✍️</span><span><b>Belajar menulis hiragana</b><small>Animasi urutan goresan, arah tarikan, dan suara pengucapan tiap huruf</small></span><span class="lt-go">Mulai ▶</span></button>
   <div class="lt-h"><i>🎯</i><div><b>Tebak huruf</b><small>Pilih jawaban yang benar. Jawaban benar menambah XP dan penguasaan huruf.</small></div></div>
   <div class="lt-grid">${tiles('data-s','Kuis pilihan ganda')}</div>
@@ -2142,7 +2149,7 @@ function applyUI(){const r=document.documentElement;P.sk=P.sk||0;P.fs=P.fs||0;de
 $('#th').onclick=()=>{do{P.sk=((P.sk||0)+1)%ST.length}while(!(window.RWOK?RWOK(ST[P.sk]):P.sk<5));save();applyUI()};$('#fs').onclick=()=>{P.fs=((P.fs||0)+1)%3;save();applyUI()};for(let i=0;i<9;i++){const e=document.createElement('i'),z=8+Math.random()*9;e.className='pt';e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;document.body.appendChild(e)}
 $('#pe').onclick=()=>{P.pe=P.pe?0:1;save();applyUI()};
 // Muat mode pilihan sebelum halaman kursus pertama kali dirender.
-if(P.kata)applyScriptMode();
+P.kata=0;/* mode huruf kini mengikuti toggle chart */
 
 const scriptLabelObserver=new MutationObserver(ms=>{
   if(!P.kata)return;
@@ -2412,14 +2419,14 @@ function soWatch(A,k){const r=A.querySelector('#hw-ref'),st=A.querySelector('.so
   new MutationObserver(()=>{if(!r.hidden){play=soUnder(st,k);if(rp)rp.hidden=!play}else{st.innerHTML='';play=null;if(rp)rp.hidden=true}}).observe(r,{attributes:true,attributeFilter:['hidden']})}
 function charDrawGame(chars,title,back,fin,nav){
   document.body.classList.add('kana-draw-active');
-  const A=app,base=chars.slice(),q=sh(base).slice(0,Math.min(KN,base.length)),n=q.length,TG=Math.max(1,n),miss=new Set();let c=0,x=0;
+  const A=app,base=kp(chars),q=sh(base).slice(0,Math.min(KN,base.length)),n=q.length,TG=Math.max(1,n),miss=new Set();let c=0,x=0;
   const go=()=>{
     if(!q.length){document.body.classList.remove('kana-draw-active');const pc=c+x?Math.round(c*100/(c+x)):0;fin&&fin(pc);resView(A,title,pc,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back,fin,nav),back,bossRes(TG,TG,title));
       if(nav){const r=document.createElement('div');r.className='row qn';r.style.cssText='justify-content:center;margin-top:12px';r.innerHTML=`<button class="btn alt" id="wlp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="wln"${nav.next?'':' disabled'}>${nav.next?'Pelajaran berikutnya ›':'Pelajaran terakhir'}</button>`;A.appendChild(r);if(nav.prev)r.querySelector('#wlp').onclick=nav.prev;if(nav.next)r.querySelector('#wln').onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}
       return}
     document.body.classList.add('kana-draw-active');
     const v=q[0];let strokes=[],drawing=false,current=null,shown=false;
-    A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title,n-q.length)}<div class="tc"><div class="tl">${title}</div><div class="tgw" style="font-size:2.2rem">${v.r}</div><div class="tl">Gambarkan huruf hiragana untuk bunyi di atas</div>
+    A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title,n-q.length)}<div class="tc"><div class="tl">${title}</div><div class="tgw" style="font-size:2.2rem">${v.r}</div><div class="tl">Gambarkan huruf ${kScr(v.k)} untuk bunyi di atas</div>
       <div class="hw-wrap"><div class="hw-top"><span>✍️ Kanvas latihan huruf</span><span id="hw-count">0 goresan</span></div><div class="hw-stage" id="hw-stage" tabindex="-1"><div class="so-ul"></div><canvas id="hw-pad" tabindex="0" aria-label="Kanvas menggambar satu huruf hiragana"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Undo</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${v.k}</div><div class="hw-note">${v.r} — contoh bentuk huruf yang benar</div></div><div class="hw-note">Tulis sendiri dari ingatan. Gunakan mouse atau jari pada touchscreen.</div></div>
       <div class="tmsg" id="msg"></div><div class="row hw-ctl" id="ctl" style="justify-content:center"><button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button></div><div id="fb"></div></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn alt" id="bk">Keluar</button></div></div>`;
     soWatch(A,v.k);const canvas=A.querySelector('#hw-pad'),ctx=canvas.getContext('2d'),msg=A.querySelector('#msg'),check=A.querySelector('#sb');
@@ -2584,12 +2591,12 @@ const dueList=()=>{const now=Date.now();return ALL.filter(c=>{const r=S().srs[c.
 /* soal latihan (tantangan / ulangan / balap) */
 function drill(o){
   const BU=window.BOSSUI,A=document.getElementById('v-hari'),p=S(),timed=!!o.secs,N=o.n||0,TGT=timed?Math.max(10,p.tw.best||0):Math.max(1,Math.ceil(N*.8));let i=0,s=0,w=0,left=o.secs||0,tm=null,fin=false;const miss=[];
-  const pick=()=>{const c=timed?o.pool[Math.random()*o.pool.length|0]:o.pool[i];let d=timed?(Math.random()<.5?0:1):i%2;if(d&&AMB.has(c.r))d=0;return{c,d}};
+  const pick=()=>{const c=kpOne(timed?o.pool[Math.random()*o.pool.length|0]:o.pool[i]);let d=timed?(Math.random()<.5?0:1):i%2;if(d&&AMB.has(c.r))d=0;return{c,d}};
   const end=()=>{if(fin)return;fin=true;clearInterval(tm);let xp=0,extra='';if(timed){if(s>(p.tw.best||0)){p.tw.best=s;if(s>0)extra='<p>🏆 Rekor baru!</p>'}wkTw(s);badges();save()}else if(i>=N){p.ch++;wkAdd('ch',1);xp=5;addXP(5)}
     const pct=s+w?Math.round(s*100/(s+w)):0;
     A.innerHTML=`<div class="q"><h2>${o.title}</h2><div class="big">${timed?s:s+'/'+N}</div>${timed?BU.bossRes(s,TGT,o.title):BU.bossRes(Math.max(1,N),Math.max(1,N),o.title)}<p>${timed?'jawaban benar dalam '+o.secs+' detik · akurasi '+pct+'%':'akurasi '+pct+'%'}${xp?' · +'+xp+' XP bonus':''}</p>${extra}${miss.length?'<div class="tans" style="text-align:left"><b>Perlu diulang</b><br>'+miss.map(c=>`<span style="color:var(--ac)">${c.k}</span> = ${c.r}`).join(' · ')+'</div>':'<div class="tans">Semua benar tanpa salah! 🎉</div>'}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="ag">Ulangi</button><button class="btn alt" id="bk">Kembali</button></div></div>`;
     A.querySelector('#ag').onclick=()=>drill(o.again?o.again():o);A.querySelector('#bk').onclick=hari;if(!timed&&s>=Math.ceil(N*.8)&&N)party('🎉 Tantangan selesai!');pill()};
-  const go=()=>{if(fin)return;if(!timed&&i>=N)return end();const {c,d}=pick(),op=sh([c,...distract(c,ALL,3)]);
+  const go=()=>{if(fin)return;if(!timed&&i>=N)return end();const {c,d}=pick(),op=sh([c,...distract(c,kp(ALL),3)]);
     A.innerHTML=`<div class="drill"><div class="bar"><i style="width:${timed?(1-left/o.secs)*100:i*100/N}%"></i></div><div class="tst"><div><small>${timed?'Waktu':'Soal'}</small><b id="dt1">${timed?left+'s':(i+1)+'/'+N}</b></div><div><small>Benar</small><b>${s}</b></div><div><small>Salah</small><b>${w}</b></div></div>${timed?BU.boss(s,TGT,o.title,'b'):BU.boss(i,Math.max(1,N),o.title)}<div class="q"><small>${o.title}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana hurufnya?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(x=>`<button data-k="${x.k}">${d?x.k:x.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row"><button class="btn alt" id="bk">Keluar</button></div></div>`;
     A.querySelector('#bk').onclick=()=>{fin=true;clearInterval(tm);hari()};
     A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(fin)return;A.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x===b)x.classList.add('pk');if(x.dataset.k===c.k)x.classList.add('ok')});b.parentNode.classList.add('dn');const r=b.dataset.k===c.k;say(c.k);ans(c.k,r,timed?1:2);
