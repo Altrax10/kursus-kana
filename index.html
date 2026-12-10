@@ -47,6 +47,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-10.60: Menu Minna: hover (mouse) atau tahan ~0,35 detik (sentuh) pada HURUF JEPANG menampilkan arti kata di tooltip #rmtip (blok ARTI-ROMAJI-START/END di minna(); Minna memakai shadow DOM, mouseover tidak andal sehingga memakai mousemove; listener memakai composedPath + getRootNode()===R dan CSS disuntik ke R). Chip kata (.w anak pertama) dan kosakata (.vo b) langsung; kata di teks lain (tabel Penjelasan Bab, kalimat, catatan) dibungkus <span class=jt> oleh MutationObserver lewat longest match dari bkd(). mnMean() memakai bkd()+bkseg(); kata tanpa data tampil 'Arti belum ada'. Romaji di tooltip hanya tampil bila toggle Romaji aktif (B.classList 'ro'); tooltip disembunyikan saat kursor keluar jendela.
 - 2026-12-10.59: Tabel di kartu '📖 Penjelasan Bab' (termasuk 'Cara menjawab pertanyaan'): kata Jepang di sel tabel diberi warna per jenis (n/v/x) dan arti Indonesia di sel yang sama diwarnai senada, lewat BKX() yang dipanggil di PX() sebelum RM(). Hanya sel td; paragraf dan daftar poin belum. Tombol melayang .bkfab dikecilkan agar tidak menutupi teks.
 - 2026-12-10.58: Kartu pola format lama (array p[0..4], bab 5 dst.) kini tampil seperti kartu baru: contoh dipecah per kata (chip warna + romaji + arti per kata, dari VO via bkseg) dan terjemahan Indonesia diwarnai senada (BKO() memakai tag <n><v><ai><an> di p[1] untuk warna kata isi; partikel x). Kata yang tidak ada di VO bertanda ?. Kartu catatan bab otomatis ikut karena memakai cabang .jw.
 - 2026-12-10.57: Contoh dari bukuku: kata di arti kalimat Indonesia diberi warna yang sama dengan kata Jepangnya (bkcol(), pakai arti dari VO + daftar kata Indonesia untuk partikel BKG); kata yang tidak cocok tetap tanpa warna.
@@ -97,7 +98,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-10.59"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-10.60"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1606,6 +1607,43 @@ VO.forEach(function(x){x.split(',').forEach(function(y){var a=y.split(':');if(a.
 Object.keys(BKD).forEach(function(k){var d=BKD[k];if(k.length>2&&/ます$/.test(k)&&/masu$/.test(d[0])){var st=k.slice(0,-2),rs=d[0].slice(0,-4);[['ました','mashita',' (lampau)'],['ません','masen',' (tidak)'],['ませんか','masen ka',' (mau ... tidak?)'],['ましょう','mashō',' (ayo ...)']].forEach(function(z){if(!BKD[st+z[0]])BKD[st+z[0]]=[rs+z[1],d[1]+z[2]]})}});
 G.forEach(function(g){BKD[g[0]]=[g[1],g[2]];GP[g[0]]=1});['これ','それ','あれ','わたし','あなた','さん','ください'].forEach(function(k){delete GP[k]});
 Object.keys(BKD).forEach(function(k){BKM=Math.max(BKM,k.length)});return BKD}
+/*ARTI-ROMAJI-START: hover (mouse) / tahan (sentuh) HURUF JEPANG di Minna (shadow DOM R) menampilkan arti kata; lookup lewat bkd(); kata di teks dibungkus <span class=jt> oleh MutationObserver*/
+function mnMean(jp){var d=bkd(),k=String(jp).replace(/[\s\u3000。、？?！!「」]/g,'');if(!k)return null;if(d[k])return {r:d[k][0],a:d[k][1]};
+var m=k.match(/^(.+)(さん)$/);if(m&&d[m[2]]&&!d[m[1]])return {r:'',a:'nama orang + '+d[m[2]][1]};
+var sg=bkseg(k),rs=[],as=[];for(var i=0;i<sg.length;i++){if(!sg[i].k)return null;var e=d[sg[i].w];rs.push(e[0]);as.push(e[1])}
+return sg.length>1?{r:rs.join(' '),a:as.join(' + ')}:null}
+(function(){
+var SEL='.jt,.w>:first-child,.vo b',SKIP='script,style,textarea,input,select,option,button,.jt,.w,.vo,.r,.r2,.rm,.tg',JR=/[\u3040-\u30ff\u4e00-\u9fff]/;
+var cs=document.createElement('style');cs.textContent='.jt,.w>:first-child,.vo b{cursor:help}.jt:hover,.w>:first-child:hover,.vo b:hover{background:rgba(255,255,255,.16);border-radius:4px}@media (pointer:coarse){.jt,.w>:first-child,.vo b{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}';R.appendChild(cs);
+var ap=R.querySelector('#app'),mo=null,raf=0;
+function wrapNode(tn,d){var t=tn.nodeValue;if(!JR.test(t))return;var out=document.createDocumentFragment(),i=0,buf='',lu=false,any=false;
+function flush(){if(buf){out.appendChild(document.createTextNode(buf));buf=''}}
+while(i<t.length){var c=t.charAt(i);if(!JR.test(c)){buf+=c;i++;lu=false;continue}
+var f=0;for(var n=Math.min(BKM,t.length-i);n>0;n--){if(d[t.substr(i,n)]){f=n;break}}
+if(f==1&&lu)f=0;
+if(f){flush();var sp=document.createElement('span');sp.className='jt';sp.textContent=t.substr(i,f);out.appendChild(sp);i+=f;lu=false;any=true}else{buf+=c;i++;lu=true}}
+if(!any)return;flush();tn.parentNode.replaceChild(out,tn)}
+function run(){raf=0;if(!ap)return;if(mo)mo.disconnect();try{var d=bkd(),w=document.createTreeWalker(ap,NodeFilter.SHOW_TEXT,null),l=[],n;while(n=w.nextNode())l.push(n);
+l.forEach(function(tn){var p=tn.parentElement;if(!p||p.closest(SKIP))return;wrapNode(tn,d)})}catch(e){}
+if(mo)mo.observe(ap,{childList:true,subtree:true})}
+function sched(){if(!raf)raf=requestAnimationFrame(run)}
+if(ap&&window.MutationObserver){mo=new MutationObserver(sched);run()}
+if(window.__rmTip)return;window.__rmTip=1;
+var st=document.createElement('style');st.textContent='#rmtip{position:fixed;z-index:99999;max-width:min(260px,86vw);background:#222;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 11px;font-size:15px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .12s}#rmtip.on{opacity:1}#rmtip small{display:block;opacity:.75;font-size:12px}';document.head.appendChild(st);
+var tip=document.createElement('div');tip.id='rmtip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+var hideT=0,lpT=0,lastTouch=0;
+function hit(e){var t=(e.composedPath&&e.composedPath()[0])||e.target;if(!t||!t.closest||t.getRootNode()!==R)return null;var x=t.closest(SEL);if(x)return x;var c=t.closest('.w');if(c&&c.firstElementChild&&c.firstElementChild.contains(t))return c.firstElementChild;return null}
+function show(r){var jp=r.textContent,m=mnMean(jp),h;if(!jp)return;
+if(m)h='<b>'+bke(m.a)+'</b><small>'+bke(jp.replace(/[。、]/g,''))+(m.r&&B.classList.contains('ro')?' · '+bke(m.r):'')+'</small>';else h='<b>Arti belum ada</b><small>'+bke(jp.replace(/[。、]/g,''))+'</small>';
+tip.innerHTML=h;tip.classList.add('on');var b=r.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,x=b.left+b.width/2-tw/2,y=b.top-th-8;
+x=Math.max(8,Math.min(x,innerWidth-tw-8));if(y<8)y=b.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hide(){tip.classList.remove('on');clearTimeout(hideT)}
+var cur=null;document.addEventListener('mousemove',function(e){if(Date.now()-lastTouch<800)return;var r=hit(e);if(r===cur)return;cur=r;if(r)show(r);else hide()},true);document.addEventListener('mouseleave',function(){cur=null;hide()});document.documentElement.addEventListener('mouseleave',function(){cur=null;hide()});window.addEventListener('blur',function(){cur=null;hide()});
+document.addEventListener('touchstart',function(e){lastTouch=Date.now();var r=hit(e);if(!r){hide();return}clearTimeout(lpT);lpT=setTimeout(function(){show(r);clearTimeout(hideT);hideT=setTimeout(hide,3000)},350)},{passive:true});
+['touchend','touchcancel','touchmove'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(lpT)},{passive:true})});
+document.addEventListener('contextmenu',function(e){if(hit(e))e.preventDefault()});
+document.addEventListener('scroll',function(){cur=null;hide()},true)})();
+/*ARTI-ROMAJI-END*/
 function bkseg(t){var d=bkd(),i=0,o=[],u='';t=String(t).replace(/[\s\u3000。、？?！!「」]/g,'');while(i<t.length){var f=0;for(var n=Math.min(BKM,t.length-i);n>0;n--){if(d[t.substr(i,n)]){f=n;break}}if(f){if(u){o.push({w:u});u=''}o.push({w:t.substr(i,f),k:1});i+=f}else{u+=t.charAt(i);i++}}if(u)o.push({w:u});return o}
 function bke(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var BKG={'です':['adalah','ialah'],'ですか':['apakah'],'か':['apakah'],'でした':['adalah'],'じゃありません':['bukan'],'ではありません':['bukan'],'も':['juga'],'の':['punya','milik'],'から':['dari'],'まで':['sampai'],'と':['dan','bersama'],'や':['dan'],'へ':['ke'],'に':['di','ke','pada'],'で':['di','dengan'],'より':['daripada'],'この':['ini'],'その':['itu'],'あの':['itu']};
