@@ -51,6 +51,9 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-13.81: Video Ryu Sensei mengecil di pojok kiri bawah saat halaman digulir (.vmini), ada tombol Tutup.
+- 2026-12-13.80: Menu Minna: video Ryu Sensei diputar langsung di aplikasi, dicocokkan otomatis per bab, bisa dipilih manual (blok VIDEO-RYU).
+- 2026-12-13.79: Menu Minna: tiap bab punya tombol video Ryu Sensei (pencarian YouTube per bab) dan playlist lengkap (blok VIDEO-RYU).
 - 2026-12-11.78: Item 13: 6 pet baru (Tanuki, Neko Maneki, Tsuru, Ryu, Tengu, Kodama) masing-masing 2 bentuk, SVG beranimasi, dibuka lewat hadiah latihan (PRW), kalimat khas tiap pet, galeri maskot per keluarga dengan syarat dan progres.
 - 2026-12-11.77: Item 12: pilih pet aktif (galeri: Pakai, ✓ Dipakai, Otomatis) dan nama per pet (S().pet, S().mnames, sinkron cloud, migrasi p.mname lama, merge di adopt()).
 - 2026-12-11.76: Hanya CATATAN-AI: item 13 pet baru kini 2 bentuk (disetujui pemilik), tabel syarat buka dan evolusi per pet ditulis. Tidak ada perubahan fitur.
@@ -120,7 +123,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-11.78"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-13.81"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1845,6 +1848,32 @@ function menu(card,i){var p=mnS(),c=CH(i),m=(i>0&&p.lm==2)?2:1;card.innerHTML=''
  bt('🗡️ Latihan '+(m==2?'Bab 1–'+(i+1):'Bab '+(i+1))+' di Peta (kroco)',function(){pgo(i,0,m)});
  bt('👑 Ujian Akhir Bab di Peta (bos)',function(){pgo(i,1)});card.appendChild(r)}
 var st2=E('style');st2.textContent='.mbr{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin:6px 0 12px;overflow:hidden}.mbr i{display:block;height:100%;background:var(--v)}.mbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mbt .op{margin:0}.lat .opl .op{display:block;text-align:left;border-radius:14px;margin:8px 0 0;padding:8px 14px}.sl{min-height:44px;border-bottom:1.5px dashed rgba(243,241,231,.5);padding:6px 0;font-size:20px;line-height:1.7}.sl.okk{color:var(--v)}.sl.nok{color:var(--acc)}.tin2{font:inherit;font-size:18px;padding:8px 12px;margin-top:10px;border-radius:10px;border:1.5px dashed rgba(243,241,231,.55);background:transparent;color:var(--ch);width:100%}.mlm{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.mlm .op{margin:0}.mlm .op.on{outline:2px solid var(--v);outline-offset:1px;font-weight:700}';R.appendChild(st2);
+/*VIDEO-RYU-START: video Ryu Sensei diputar di dalam aplikasi; daftar dari playlist (YouTube IFrame API), judul dari noembed.com, dicocokkan ke bab lewat angka di judul. Pilihan manual disimpan di P.mn.vid*/
+var VPL='PLhQ568NlkEK3ZGH0-nt7eCyynFsCLdBB5';
+function vBab(t,n){var m=/(?:bab|chapters?|lesson|pelajaran)\s*[#.]?\s*(\d{1,2})(?:\s*(?:[-–~]|sampai|s\/d)\s*(\d{1,2}))?/i.exec(t||'')||/第\s*(\d{1,2})\s*課/.exec(t||'');if(!m)return 0;var a=+m[1],b=+(m[2]||a);return n<a||n>b?0:(a==b?2:1)}
+var vApi;function vYT(){return vApi||(vApi=new Promise(function(ok,no){if(window.YT&&YT.Player)return ok();var old=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(old)old();ok()};var c=document.createElement('script');c.src='https://www.youtube.com/iframe_api';c.onerror=function(){vApi=null;c.remove();no()};document.head.appendChild(c)}))}
+function vTitles(ids,note){var T={};try{T=JSON.parse(localStorage.getItem('hira_vryu')||'{}')}catch(e){}var q=ids.filter(function(d){return!T[d]}),done=ids.length-q.length;
+ function next(){var d=q.shift();if(!d)return Promise.resolve();return fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+d).then(function(r){return r.json()}).then(function(j){if(j.title)T[d]=j.title}).catch(function(){}).then(function(){note('Mencocokkan judul video '+(++done)+'/'+ids.length+'…');return next()})}
+ return Promise.all([next(),next(),next(),next(),next(),next()]).then(function(){try{localStorage.setItem('hira_vryu',JSON.stringify(T))}catch(e){}return T})}
+R.querySelectorAll('section').forEach(function(sc,i){var card=E('div','p'),open=E('button','op','▶ Putar video Ryu Sensei Bab '+(i+1)),player;card.appendChild(open);var h=sc.querySelector('h2');sc.insertBefore(card,h?h.nextSibling:sc.firstChild);
+ open.onclick=function(){if(location.protocol==='file:'){card.appendChild(E('div','f','Video hanya bisa diputar dari versi online (GitHub Pages), bukan dari file lokal.'));open.disabled=true;return}
+  open.hidden=true;var wrap=E('div'),frame=E('div'),note=E('div','f','Memuat video…'),list=E('div','mbt'),sel2=E('select','tin2'),pin=E('button','op','📌 Jadikan video ini untuk Bab '+(i+1));wrap.className='vbox';wrap.appendChild(frame);var hold=E('div'),x=E('button','vx','✕ Tutup');hold.style.cssText='aspect-ratio:16/9;width:100%';hold.appendChild(wrap);wrap.appendChild(x);x.hidden=true;[hold,note,list,sel2,pin].forEach(function(n){card.appendChild(n)});
+  var out=false,shut=false;function mini(){var st=player&&player.getPlayerState?player.getPlayerState():-1,on=out&&!shut&&!!hold.offsetParent&&(st==1||st==2||st==3);wrap.classList.toggle('vmini',on);x.hidden=!on;card.classList.toggle('vfl',on)}
+  x.onclick=function(){shut=true;player.pauseVideo();mini()};
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){out=e[0].intersectionRatio<.35;if(!out)shut=false;mini()},{threshold:[0,.35,1]}).observe(hold);sel2.hidden=pin.hidden=true;sel2.setAttribute('aria-label','Pilih video dari playlist');
+  function say(t){note.textContent=t}
+  function fail(){say('Video gagal dimuat. Cek koneksi internet lalu coba lagi.');if(player&&player.destroy)player.destroy();player=null;[hold,list,sel2,pin].forEach(function(x){x.remove()});open.hidden=false;open.onclick=(function(f){return function(){note.remove();f()}})(start)}
+  function fill(ids,T){var p=mnS(),own=(p.vid||{})[i],m=own?[own]:ids.filter(function(d){return vBab(T[d],i+1)}).sort(function(a,b){return vBab(T[b],i+1)-vBab(T[a],i+1)});
+   function play(d,auto){player[auto?'loadVideoById':'cueVideoById'](d);sel2.value=d}
+   sel2.innerHTML='';ids.forEach(function(d,n){var o=E('option',null,(n+1)+'. '+(T[d]||d));o.value=d;sel2.appendChild(o)});sel2.onchange=function(){play(sel2.value,1)};sel2.hidden=pin.hidden=false;
+   list.innerHTML='';m.forEach(function(d){var b=E('button','op',T[d]||'Video pilihanmu');b.onclick=function(){play(d,1)};list.appendChild(b)});
+   if(m.length){play(m[0]);say(own?'Video pilihanmu untuk bab ini.':m.length+' video cocok untuk Bab '+(i+1)+'.')}else say('Belum ada judul yang cocok untuk Bab '+(i+1)+'. Pilih dari daftar, lalu tekan 📌.');
+   pin.onclick=function(){p.vid=p.vid||{};p.vid[i]=sel2.value;save();fill(ids,T)}}
+  vYT().then(function(){player=new YT.Player(frame,{width:'100%',height:'100%',playerVars:{listType:'playlist',list:VPL,playsinline:1,rel:0},events:{onStateChange:function(){mini()},onError:function(){say('Video ini tidak bisa diputar di sini. Pilih video lain.')},onReady:function(){var f=player.getIframe();f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';var n=0;(function wait(){var ids=player.getPlaylist();if(ids&&ids.length)return vTitles(ids,say).then(function(T){fill(ids,T)});if(++n>40)return fail();setTimeout(wait,250)})()}}})}).catch(fail)};
+ var start=open.onclick;
+ if(window.IntersectionObserver)new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!card.offsetParent&&player&&player.pauseVideo)player.pauseVideo()}).observe(card)});
+var vst=E('style');vst.textContent='.vbox{position:relative;aspect-ratio:16/9;width:100%}.vbox.vmini{position:fixed;left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(58vw,360px);z-index:35;box-shadow:0 6px 22px rgba(0,0,0,.6);background:#000}.vx{position:absolute;right:0;bottom:100%;min-height:32px;padding:0 12px;border:0;border-radius:10px 10px 0 0;background:#000;color:#fff;font:inherit;font-size:13px;cursor:pointer}.vfl{backdrop-filter:none!important;filter:none!important;transform:none!important;animation:none!important;overflow:visible!important;contain:none!important}';R.appendChild(vst);
+/*VIDEO-RYU-END*/
 R.querySelectorAll('section').forEach(function(sc,bi){var card=E('div','p lat');sc.appendChild(card);menu(card,bi)});
 window.minnaOpen=function(i){sel.value=i;show()};
 
