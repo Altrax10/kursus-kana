@@ -51,6 +51,8 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-13.96: Poles UI/UX modern: grid bento 2 kolom untuk bagian sekunder Home (otomatis melebar penuh saat dibuka), indikator 3 langkah di 'Lanjut belajar', grid 2x2 'Mulai belajar' di HP, target sentuh HP >= 44px untuk tombol bar atas dan menu, fokus ring untuk dropdown, serta dukungan penuh prefers-reduced-motion.
+- 2026-12-13.95: Home: hapus kartu mini 'Latihan harian' di bawah 'Mulai belajar' karena sudah digantikan oleh kartu 'Lanjut belajar'.
 - 2026-12-13.94: Home: kuis di 'Lanjut belajar' membedakan status belum/selesai seperti menu Harian (belum = tombol utama solid dan diurutkan paling atas/depan, selesai = tombol alt '✅ ... · selesai'), dan tombol HP disusun penuh satu baris agar mudah ditekan.
 - 2026-12-13.93: Home: kartu 'Lanjut belajar' memakai 3 kuis Latihan harian (Tebak semua huruf, Gambar semua huruf, Hafalan kata populer) sesuai progres hari ini.
 - 2026-12-13.92: Home: pindahkan dropdown 'Hadiah & gelar' ke kelompok dropdown bawah (setelah Lencana), di bawah Progres Minna.
@@ -136,7 +138,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-13.94"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-13.96"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -834,6 +836,15 @@ nav button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--glow)}
 #kmq{text-align:left;font-size:1rem;padding:13px 15px;line-height:1.4}
 ::placeholder{color:color-mix(in srgb,var(--mu) 78%,transparent);opacity:1}
 .tbb:hover{box-shadow:0 6px 18px -12px rgba(0,0,0,.7)}
+button,.btn,.tbb,.les,.card,.cell,.pg-det>summary{cursor:pointer;touch-action:manipulation}
+.btn,.tbb,.pgb,nav button,.pg-det>summary{transition:transform .14s ease,border-color .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
+.btn:active,.pgb:active,nav button:active{transform:scale(.985)}
+.pg-det>summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.tbb,.pgb,nav button,.pg-det>summary,.pg-det>summary::after{transition:none}
+  .btn:active,.pgb:active,nav button:active,.tbb:active,.tbb:hover{transform:none}
+}
 @media(min-width:701px){.btn.wide{max-width:620px;margin-left:auto;margin-right:auto;display:flex}}
 
 /* Kursus: kartu lebih rapat, judul dan kana tidak berebut ruang */
@@ -880,9 +891,14 @@ nav button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--glow)}
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;
   background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 62%),var(--card);
   border:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd));
-  border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh);margin:2px 0 12px;
+  border-radius:var(--r);padding:20px 22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--sh);
+  margin:2px 0 14px;
 }
-.focus-k{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}
+.focus-k{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}
+.focus-dots{display:inline-flex;gap:4px;align-items:center}
+.focus-dots i{display:block;width:14px;height:5px;border-radius:999px;background:color-mix(in srgb,var(--tx) 16%,transparent);transition:background .2s ease}
+.focus-dots i.on{background:var(--ok,#22c55e)}
 .focus h2{font-size:clamp(1.25rem,1rem + .8vw,1.7rem);margin:0 0 6px}
 .focus p{color:var(--mu);margin:0;font-size:.92rem;line-height:1.55;max-width:62ch}
 .focus-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -896,22 +912,31 @@ nav button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--glow)}
   .focus-actions .btn{min-width:0;width:100%}
   .focus-side{flex-direction:column;min-width:0}
   .focus-side .btn{width:100%;min-height:44px;padding:10px 12px;font-size:.9rem}
+  .pg-act{grid-template-columns:repeat(2,1fr);gap:8px}
+  .pgb{padding:12px}
 }
 
-.pg-det{margin:18px 0 0}
-.pg-det>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+/* bento grid untuk bagian sekunder Home */
+.pg-dets{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0;align-items:start}
+@media(min-width:820px){
+  .pg-dets{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  .pg-det[open]{grid-column:1 / -1}
+}
+.pg-det{margin:0}
+.pg-det>summary{list-style:none;display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;min-height:46px;padding:11px 14px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+.pg-det>summary:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
 .pg-det>summary::-webkit-details-marker{display:none}
 .pg-det>summary::after{content:"▾";margin-left:auto;color:var(--mu);transition:transform .2s}
 .pg-det[open]>summary::after{transform:rotate(180deg)}
 .pg-det>summary+.pg-card{margin-top:10px}
 .pg-det[open]>summary{margin-bottom:10px}
 
-/* HP: semua menu dan chip terlihat tanpa gulir tersembunyi */
+/* HP: semua menu dan chip terlihat tanpa gulir tersembunyi, target sentuh >=44px */
 @media(max-width:700px){
-  .tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;margin-top:8px}
-  .tbb{width:100%;justify-content:center;padding:5px 8px;min-height:30px;font-size:.76rem}
-  nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:18px}
-  nav button{min-height:38px;padding:7px 2px;font-size:.8rem}
+  .tb{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin-top:10px}
+  .tbb{width:100%;justify-content:center;padding:8px 10px;min-height:44px;font-size:.8rem}
+  nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border-radius:18px}
+  #nav button{min-height:44px;padding:8px 2px;font-size:.8rem}
 }
 h1 .g{white-space:nowrap}
 @media(max-width:480px){.hero .hd0{padding-right:46px}}
@@ -3075,12 +3100,10 @@ const pfSt=()=>{const d=S().days[key()];return (d&&d.pf)||{}};
 const PFH='2026-12-10',pfOk=k=>{const d=S().days[k],f=d&&d.pf;return !!(f&&f.t&&f.g&&(f.h||k<PFH))};
 const pfChain=()=>{let n=0,o=pfOk(key())?0:1;while(pfOk(key(-o))){n++;o++}return n};
 const pfBest=()=>{const p=S();return Math.max(p.pfBest||0,pfChain())};
-const pfLine=()=>{const c=pfChain(),b=pfBest();return `🔗 Rantai Latihan: <b>${c} hari</b>${pfOk(key())?' · hari ini sudah tersambung ✅':c>0?' · belum tersambung hari ini':''} · terbaik ${b}`};
 const pfMark=k=>{const d=day(),p=S();d.pf=d.pf||{};if(d.pf[k])return;d.pf[k]=1;const f=d.pf;
  if(f.t&&f.g&&f.h){try{const g=RPG.g(),hi=BOSSUI.heroCur().id;g.coin=(g.coin||0)+20;g.hx=g.hx||{};g.hx[hi]=(g.hx[hi]||0)+2;toast('🗺️ Kisah makin kuat! +20 🪙 · hero +2 poin kekuatan','big')}catch(e){}const c=pfChain();p.pfBest=Math.max(p.pfBest||0,c);party('🌟 Latihan harian selesai!<br>🔗 Rantai Latihan '+c+' hari · +10 XP');addXP(10)}
  else{const nm={t:'Tebak semua huruf',g:'Gambar semua huruf',h:'Hafalan'},lf=['t','g','h'].filter(x=>!f[x]).map(x=>nm[x]);toast('✅ '+nm[k]+' selesai! Sisa: '+lf.join(', ')+' untuk menyambung Rantai Latihan.','big')}
  save();pill()};
-const pfMini=()=>{const f=pfSt(),n=(f.t?1:0)+(f.g?1:0)+(f.h?1:0);return `<div class="pg-card pf"><div class="pg-h"><b>🌟 Latihan harian</b><span>${n}/3 hari ini</span></div><small>${pfLine()}</small><button class="btn${n==3?' alt':''}" id="pf-go" style="margin-top:8px;width:100%">${n==3?'✅ Selesai hari ini':'Buka Latihan harian'}</button></div>`};
 const harian=()=>{const A=$('#v-harian');if(!A)return;app=A;const f=pfSt(),n=(f.t?1:0)+(f.g?1:0)+(f.h?1:0),dots=[-6,-5,-4,-3,-2,-1,0].map(o=>pfOk(key(o))?'🔥':(o===0?'⬜':'▫️')).join(' '),dn=Object.keys(S().days).filter(k=>pfOk(k)).length,bt=(id,on,ic,tx)=>`<button class="btn${on?' alt':''}" id="${id}">${on?'✅':ic} ${tx}${on?' · selesai':''}</button>`;
 A.innerHTML=`<h2 class="pg-t">🌟 Latihan harian</h2><div class="pg-card pf"><div class="pg-h"><b>🔗 Rantai Latihan: ${pfChain()} hari</b><span>terbaik ${pfBest()}</span></div><div style="font-size:1.3rem;margin:8px 0;letter-spacing:2px">${dots}</div><small>Selesaikan 3 tugas di bawah dalam satu hari supaya rantai bertambah. Kalau satu hari terlewat, rantai mulai dari awal. Hadiah tiap hari lengkap: +20 🪙, +10 XP, dan hero makin kuat. Sudah ${dn} hari lengkap. Ini terpisah dari streak 🔥 utama.</small></div><div class="pg-card pf"><div class="pg-h"><b>Tugas hari ini</b><span>${n}/3</span></div><small><b>Tebak semua huruf</b> harus 10/10, <b>Gambar semua huruf</b> harus 100% benar, dan <b>Hafalan</b> cukup menangkan satu pertempuran.</small><div class="row" style="margin-top:8px;flex-wrap:wrap">${bt('pf-t',f.t,'🎯','Tebak semua huruf')}${bt('pf-g',f.g,'🖌️','Gambar semua huruf')}${bt('pf-h',f.h,'🧠','Hafalan kata populer')}</div></div><div id="hf-host"></div>`;
 const bk=()=>{app=A;window.harian()},pt=A.querySelector('#pf-t'),pg=A.querySelector('#pf-g'),ph=A.querySelector('#pf-h');pt.onclick=()=>{app=A;quiz(ALL,'Tebak: Semua huruf',bk,sc=>{if(sc>=10)PRG.perfect('t')},ALL)};pg.onclick=()=>{app=A;charDrawGame(ALL,'Gambar: Semua huruf',bk,pc=>{if(pc>=100)PRG.perfect('g')})};ph.onclick=()=>{const b=A.querySelector('#hfn');if(b)b.click()};
@@ -3313,7 +3336,7 @@ function hari(){
   ];
   const todo=pft.filter(x=>!x.on),done=pft.filter(x=>x.on),main=todo[0]||pft[0],sides=todo.length?[...todo.slice(1),...done]:pft.slice(1);
   const bt=(x,id)=>`<button class="btn${x.on?' alt pf-done':''}"${id?` id="${id}"`:''} data-pfq="${x.k}">${x.on?'✅':x.ic} ${x.tx}${x.on?' · selesai':''}</button>`;
-  A.innerHTML=`<div class="focus"><div><span class="focus-k">${todo.length?`Lanjut belajar · Harian ${pfN}/3`:'✅ Latihan harian selesai · 3/3'}</span><h2>${todo.length?main.tx:'Semua tugas hari ini beres!'}</h2><p>${todo.length?main.s:'Rantai Latihan hari ini aman ✅ Kamu tetap bisa mengulang kuis di bawah untuk XP tambahan.'}</p><div class="focus-actions">${bt(main,'f-go')}</div></div><div class="focus-side">${sides.map(x=>bt(x)).join('')}</div></div>
+  A.innerHTML=`<div class="focus"><div><span class="focus-k">${todo.length?`Lanjut belajar · Harian ${pfN}/3`:'✅ Latihan harian selesai · 3/3'} <span class="focus-dots" aria-hidden="true">${pft.map(x=>`<i class="${x.on?'on':''}"></i>`).join('')}</span></span><h2>${todo.length?main.tx:'Semua tugas hari ini beres!'}</h2><p>${todo.length?main.s:'Rantai Latihan hari ini aman ✅ Kamu tetap bisa mengulang kuis di bawah untuk XP tambahan.'}</p><div class="focus-actions">${bt(main,'f-go')}</div></div><div class="focus-side">${sides.map(x=>bt(x)).join('')}</div></div>
   <div class="pg-top"><div class="pg-card pg-streak ${okDay(key())?'hot':''}"><div class="pg-fire">🔥</div><div><b class="pg-n">${s}</b><small>hari beruntun${okDay(key())?'':' · <b>belum nyala hari ini</b>'}</small></div><div class="pg-side"><span title="Pembeku streak: menyelamatkan 1 hari yang terlewat">❄️ ${p.fz}</span><small>terbaik ${Math.max(s,p.best||0)}</small></div></div>
   <div class="pg-card"><div class="pg-h"><b>🎯 Target hari ini</b><span>${Math.min(d.xp,p.goal)}/${p.goal} XP</span></div><div class="pbar"><i style="width:${dn}%"></i></div><small>${d.xp>=p.goal?'Selesai! Streak hari ini aman ✅':'🔥 Streak belum nyala. Tinggal '+(p.goal-d.xp)+' XP lagi untuk menyalakannya (1 jawaban benar = 1 XP).'+(s>0?'<br>'+(p.fz>0?'Kalau hari ini terlewat, 1 ❄️ pembeku dipakai otomatis.':'Kalau hari ini terlewat, streak '+s+' hari putus.'):'')}</small>
   <div class="pg-h" style="margin-top:12px"><b>⭐ Level ${L1}</b><span>${p.xp} XP</span></div><div class="pbar lv"><i style="width:${lp}%"></i></div><small>${b-p.xp} XP menuju level ${L1+1}</small></div></div>
@@ -3322,8 +3345,8 @@ function hari(){
    <button class="les pgb" id="a-sr"><b>🔁 Ulangan hari ini</b><br><small>${due?due+' huruf jatuh tempo (ulangan berjarak)':'Belum ada yang jatuh tempo ✅'}</small></button>
    <button class="les pgb" id="a-tw"><b>⚡ Balap 60 detik</b><br><small>Rekor: ${p.tw.best||0} benar</small></button>
    <button class="les pgb" id="a-more"><b>🔤 Latihan huruf & 📚 kata</b><br><small>Tebak, gambar, dan kuis kata ada di Peta</small></button></div>
-  ${pfMini()}
   <h2 class="pg-t">Progres Minna</h2><div class="pg-card"><div class="pg-h"><b>📘 Minna No Nihongo</b><span>${mnOk}/25 bab lulus</span></div><div class="pbar"><i style="width:${mnOk*4}%"></i></div><div class="mng">${Array.from({length:25},(_,k)=>`<i class="${mn.ok[k]?'g':mn.runs[k]?'y':''}" title="Bab ${k+1}${mn.ok[k]?': lulus '+mn.ok[k]+'%':''}">${k+1}</i>`).join('')}</div><small>${mnRuns} ronde latihan · lulus = kalahkan bos kota (Ujian Akhir Bab di Peta) · hijau lulus, kuning sudah dilatih</small><button class="btn" id="a-mn" style="margin-top:10px">Lanjut: Bab ${mnNx+1} · ${MNT[mnNx]}</button></div>
+  <div class="pg-dets">
   ${adv?`<details class="pg-det"><summary>🗺️ Petualangan Kana</summary>${adv}</details>`:''}
   <details class="pg-det"><summary>📅 Misi minggu ini</summary>${wmHtml()}</details>
   <details class="pg-det"><summary>🎴 Koleksi stempel</summary>${stHtml()}</details><details class="pg-det"><summary>📊 Penguasaan huruf dasar</summary><div class="pg-card"><div class="mbar">${[3,2,1,0].map(i=>`<i class="s${i}" style="flex:${cnt[i]}" title="${['Belum dicoba','Masih lemah','Mulai hafal','Hafal'][i]}: ${cnt[i]}"></i>`).join('')}</div><div class="mleg"><span><i class="s3"></i>Hafal ${cnt[3]}</span><span><i class="s2"></i>Mulai hafal ${cnt[2]}</span><span><i class="s1"></i>Lemah ${cnt[1]}</span><span><i class="s0"></i>Belum dicoba ${cnt[0]}</span></div><small>${cnt[3]} dari ${tot} huruf sudah hafal. Warnanya juga tampil di tabel Chart.</small> <button class="btn alt" id="a-ct" style="margin-top:8px">Lihat di Chart</button></div></details>
@@ -3342,11 +3365,10 @@ function hari(){
    <div class="row"><button class="btn alt" id="s-ex">⬇️ Simpan cadangan progres</button><button class="btn alt" id="s-im">⬆️ Pulihkan dari cadangan</button><input type="file" id="s-f" accept=".json,application/json" hidden></div>
    <small>Cadangan manual berupa file. ${VER?'Versi aplikasi: '+VER+'.':''} Dibuat oleh Altrax.</small>
    <h3 class="pg-t" style="margin:14px 0 6px">☁️ Sinkron cloud</h3>
-   ${CS.ui()}</div></details>`;
+   ${CS.ui()}</div></details></div>`;
   const q=id=>A.querySelector(id);mascBind(A);
   {const bk=()=>{app=A;hari()},run=k=>{if(k==='t'){app=A;quiz(ALL,'Tebak: Semua huruf',bk,sc=>{if(sc>=10)PRG.perfect('t')},ALL)}else if(k==='g'){app=A;charDrawGame(ALL,'Gambar: Semua huruf',bk,pc=>{if(pc>=100)PRG.perfect('g')})}else{document.querySelector('#nav button[data-t=harian]').click();const b=document.querySelector('#v-harian #hfn');if(b)b.click()}};A.querySelectorAll('[data-pfq]').forEach(b=>b.onclick=()=>run(b.dataset.pfq))}
   {const af=q('#adv-f'),am=q('#adv-m');if(af)af.onclick=()=>{const f=RPG.front(),stt=RPG.stOf(f,f);RPG.open(RPG.bossReady(f)?{city:f,boss:1}:{city:f})};const ah=q('#adv-h');if(ah)ah.onclick=()=>window.petaTab('hero');if(am)am.onclick=()=>document.querySelector('#nav button[data-t=peta]').click()}
-  {const go=q('#pf-go');if(go)go.onclick=()=>document.querySelector('#nav button[data-t=harian]').click()}
   q('#a-ch').onclick=()=>drill({title:'Tantangan 5 menit',pool:weak(10),n:Math.min(10,weak(10).length),again:()=>({title:'Tantangan 5 menit',pool:weak(10),n:Math.min(10,weak(10).length)})});
   q('#a-sr').onclick=()=>{const l=dueList();if(!l.length){toast('Belum ada huruf yang jatuh tempo. Coba tantangan 5 menit.');return}const mk=()=>{const l2=sh(dueList()).slice(0,15);return{title:'Ulangan hari ini',pool:l2,n:l2.length,again:mk}};drill(mk())};
   q('#a-tw').onclick=()=>drill({title:'Balap 60 detik',pool:BASIC,secs:60});
