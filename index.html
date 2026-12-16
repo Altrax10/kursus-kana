@@ -9,6 +9,12 @@ Cara pakai: pemilik meminta AI lain "baca CATATAN-AI di index.html lalu lanjutka
 7. [RENCANA] Sambungkan skill hero otomatis ke tipe soal baru hafalan (ty, dk, pas, isi, sus, ant) | IIFE ULAS+RPG: nqui() melewati blok setTimeout skAuto milik next(); skill butuh tombol jawaban benar (rt) | langkah: (a) ekstrak blok skill di next() jadi fungsi yang menerima handler jawaban (b) panggil dari nqui | status: belum mulai
 6. [IDE, belum dipilih] Fase 2 bos (amuk di HP 50%, soal lebih cepat) | Item pasif hero (bonus kecil permanen).
 11. [CATATAN SERAH-TERIMA untuk item 8-10, bukan tugas] Fakta kode supaya AI lain tidak perlu menelusuri ulang: (1) tema aktif = P.sk (indeks ke ST), applyUI() menulis atribut data-style di elemen html; ST=['aurora','sakura','matcha','sage','papan','matsuri','emas','fuji','piksel','sumi'] (v.70), nama di STN; tombol #th kini membuka themeGallery() (tidak lagi memutar). (2) kunci tema: entri RW dengan th:'id-tema' (matsuri=s7 streak 7, fuji=l5 level 5, emas=s30 streak 30); RWOK(t) benar bila tema tidak ada di RW atau p.rw[id] sudah ada; popup hadiah (rwShow) punya tombol 'Pakai sekarang' memakai ST.indexOf. Tema baru = tambah ke ST, STN, dan RW (id baru, k:'s' atau 'l', at, th). (3) variabel yang dibaca tema: bg, card, solid, tx, mu, ac, ac2, bd, ok, no, onac, grad, glow, sh, r, blob, sun1, sun2, p1, p2 (sun1 dan sun2 dipakai gambar matahari di header); aurora/sakura/matcha/sage juga star, snow, petal di blok terpisah; papan menambah noise dan ff. (4) Papan Tulis adalah acuan karakter: blok CSS setelah komentar 'tema Papan Tulis' (bingkai kayu lewat body::after, garis putus-putus, tekstur noise, bayangan datar). Menu Minna memakai shadow DOM dengan variabel sendiri di :host (board, board2, pshadow, pborder, yel, yb, ctl, ch, chm, n, v, ai, an, acc, dst); Papan menimpanya lewat selektor #v-minna. Tema baru yang ingin mengubah tampilan Minna dan panel Tanya AI (.aip memakai variabel board) harus menimpa variabel itu juga, kalau tidak Minna tetap hijau papan bawaan. (5) di CSS masih ada sisa tema lama (minimal, washi, malam) yang tidak ada di ST; boleh dipakai ulang atau dihapus. (6) maskot (sejak v.78 ada 15 bentuk, lihat SUDAH SELESAI item 13): petRender(), array MS (15 fungsi SVG), MST (nama dan keterangan), stg(l) (l>=6 -> 2, l>=3 -> 1), mascEvo0() memunculkan popup saat evolusi. (7) pilihan tema dan nama maskot ikut sinkron cloud karena disimpan di P.
+13. [RENCANA] Bab 5: tanggal dan bulan (belum ada: ～がつ 1-12 dengan しがつ, しちがつ, くがつ; ～にち 1-31 dengan ついたち, ふつか ... はつか; なんがつ, なんにち; たんじょうび; どこ[へも]いきません sudah ada) | VO[4], kartu pola Bab 5 (index bab = 4) | langkah: (a) kosakata bulan dan tanggal (b) kartu "Bilang bulan" + tabel 12 bulan (c) kartu "Bilang tanggal" + tabel tanggal 1-10, 14, 20, 24 yang tidak beraturan (d) kartu ulang tahun: たんじょうびは いつですか (e) contoh + tanya-jawab | status: belum mulai
+15. [RENCANA] Pemeriksaan kecil yang perlu dicocokkan dengan buku dulu, baru ditambah bila memang kurang: Bab 6 なにも (tidak ... apa-apa; belum ketemu di teks), Bab 8 ～けど (arti tapi; yang ada baru が), Bab 11 ～だけ (hanya), Bab 14 pasangan kata kerja (つけます, けします, あけます, しめます, いそぎます dan sejenisnya; kosakata Bab 14 baru 24) | VO[bab], PEL[bab] | langkah: (a) cek buku (b) tambah kosakata atau kartu pola | status: belum mulai
+16. [RENCANA] Kosakata terlalu sedikit dibanding buku (sekitar 40-60 kata per bab). Jumlah sekarang: Bab 24 = 9, Bab 20 = 10, Bab 15 = 11, Bab 25 = 13, Bab 13 = 14, Bab 17 = 14, Bab 21 = 17, Bab 22 = 16 | VO[bab] (format 'kana:romaji:arti' dipisah koma, jangan pakai koma di dalam arti) | langkah: tambah kata per bab, mulai dari bab paling sedikit; kata ber-ます otomatis dapat bentuk ません, ました, ませんでした lewat kamus (BKD) | status: belum mulai
+17. [RENCANA] Contoh kalimat dan tanya-jawab tipis di Bab 14-25: tanpa tanya-jawab (PEL.q kosong) di Bab 16, 17, 22, 23, 25; contoh paling sedikit di Bab 22 (1), 17, 23, 25 (2 per bab), 14 dan 24 (4) | EX[bab][pola] (contoh), PEL[bab][pola].q (tanya-jawab) | langkah: tambah 2-3 contoh per pola dan satu q per pola, bab dengan contoh paling sedikit dulu | status: belum mulai
+18. [RENCANA] Tujuh kalimat contoh yang terjemahan Indonesianya masih polos karena kata Jepangnya tidak ada di kamus warna (Bab 7 Belum; Bab 9 Kenapa pergi main; Bab 11 Beli 3 buah; Bab 15 Dilarang merokok di sini; Bab 17 Tolong jangan berlari di sini; Bab 19 Belum pernah; Bab 21 Saya kira tidak) | IDC() / IDA() (sebelum QAH), kamus BKD (dari VO dan array G di bkd()) | langkah: tambah kata ke VO bab terkait supaya arti Indonesianya cocok dengan teks kalimat, atau tulis versi berwarna manual di AR[bab][pola] | status: belum mulai
+19. [RENCANA] Periksa Bab 7, 9, 10, 12, 18-21 terhadap buku (baru dicek lewat kata kunci, belum dibaca isinya satu per satu) | file ini | langkah: baca penjelasan tiap bab, catat bagian yang hilang sebagai item baru di daftar ini | status: belum mulai
 
 ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis)
 - SEBELUM mengerjakan fitur, library, aset, atau menginstal/mengubah apa pun, TULIS DULU rencananya di daftar bernomor di atas dengan format: "N. [RENCANA] apa yang dibuat | file/fungsi yang disentuh | langkah 1,2,3 | status: belum mulai".
@@ -18,6 +24,8 @@ ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis
 - File ini satu index.html tanpa build; hindari library baru kecuali perlu dan catat alasannya di item.
 
 SUDAH SELESAI (rujukan, boleh dihapus)
+- Minna Bab 1-3 dilengkapi (v.112): kode ada di blok '/*BAB123' tepat setelah IIFE Bab 4 (cari 'function add(i,N)'; add(i,N) menyejajarkan D, TT, EX, AR, M, PEL lalu menambah pola di AKHIR bab; K(...) sama dengan Bab 4). Bab 1 +4 pola: だれ/どなた, ～さい (tabel umur 1-10, 11, はたち), なんさい/おいくつ, はじめまして ～です. Bab 2 +3 pola (hasil pemeriksaan item 19 untuk Bab 2): なんですか (tabel kata tunjuk berubah saat dijawab), そうです/そうじゃ ありません/ちがいます, だれの ですか. Bab 3 +5 pola: どこの/なんの, いくら, bilangan 100-10.000 (tabel ratusan dan ribuan), ～を ください, ～かい/なんがい (tabel lantai 1-10; tambahan di luar item 12 karena kosakatanya satu bab di buku). Kosakata: VO[0] +45 kata (11 -> 56), VO[1] +22 (26 -> 48), VO[2] +39 (19 -> 58) (item 16 masih berlaku untuk bab lain). Tambahan teknis: (1) TGN (sebelum LBN) = label chip untuk kata tanya berkelas n (だれ, なんさい, いくら, ...) dipakai LB0; (2) di bkd() setelah VO.forEach ada daftar tersembunyi nama orang dan angka umur/harga (format [kana, romaji, arti]) khusus untuk mewarnai terjemahan Indonesia dan hover; tidak masuk daftar hafalan, tambah di situ bila contoh baru memakai angka atau nama yang belum ada di VO. Kamus arti memakai pemisah '/' sebagai sinonim saat mencocokkan teks Indonesia (contoh なんさい: 'umur berapa / berapa umur'). Catatan keakuratan: isi pola ditulis dari pengetahuan umum Minna no Nihongo, belum dicocokkan halaman per halaman dengan buku; bila ada selisih, koreksi di blok BAB123.
+- Minna Bab 4 dilengkapi dan dua perbaikan tampilan (v.111): (1) kosakata tiap bab kini tampil tepat setelah judul bab dan terbuka (VT() dipindah di perakitan bab: h2 + VT + PXW, details.vw diberi atribut open). (2) terjemahan Indonesia yang tadinya polos kini berwarna: IDC(a,t) (sebelum QAH) mewarnai teks lewat bkcol() memakai kamus bkd(); argumen t = array token [jp,romaji,kelas] (p.w, PA(...)) atau string Jepang; ada cadangan mencocokkan akar kata kerja ます / kata sifat-i untuk bentuk berkonjugasi; IDA(a,w) memanggil IDC hanya bila teks belum mengandung tag (jadi AR yang berwarna manual tidak ditimpa). Dipakai di RN(), RN2() (contoh), QAH() (Cara menjawab), QBX(), BONG() (baris Kalimat), dan 《jp|arti》 di PTW(). Sisa 8 kalimat polos ada di item 18. (3) Bab 4 punya 12 pola (tadinya 6) lewat dua blok IIFE tepat setelah komentar /*BUKU-END*/ (cari 'var K=function(t,f,a,w,ex,pe)'): K(judul, rumus f, kalimat a, token w 'jp:romaji:kelas,...', contoh ex, kartu pe) lalu PRE.concat(lama) atau lama.concat(POST) di D[3][1], TT[3], EX[3], AR[3], M[3], PEL[3] (semua array ini HARUS sejajar per pola; AR dan M diisi undefined / kosong). Urutan tampil Bab 4: jam, menit/はん/ごぜん/ごご, ～ようび, ～ます, ～ません, ～ました, ～ませんでした, に (lama), から まで (lama), N は から までです, と, ね. Satu kartu hanya boleh punya SATU tabel (pe.t = [judul, baris]); sel pakai <x>..</x>⟦romaji⟧ atau 〔kana〕 / 《jp|arti》. Label chip と diubah jadi 'dan / bersama' dan ね = 'ya / kan' (TG). Kosakata Bab 4: 20 -> 56 kata (VO[3]). Cara menguji tanpa HP: muat index.html di jsdom (runScripts dangerously, fetch dibuat reject), ambil document.getElementById('v-minna').shadowRoot, lalu cek elemen .id yang tidak punya tag n, v, ai, an, x, n1, n2. Contoh untuk bab lain: tiru blok Bab 4 itu.
 - Kartu pola Minna gaya Ryu Sensei, tahap 1 Bab 1-4 (v.101; Bab 5-8 di v.103, Bab 9-12 di v.104, Bab 13-16 di v.105, Bab 17-20 di v.106, Bab 21-25 di v.107 (semua bab selesai), cukup menambah PEL[bab][pola], rancangan: 2026-12-16-pola-ryu-sensei-design.md): di minna() ada data PEL[bab][pola] (setelah RO(), urutan = urutan tampil), PELX() menyusun kartu: judul, Apa ini?, Fungsinya, Cara pakai, Rumus (PEL.r, p.f TIDAK diubah), bongkaran BONG(), Contoh; RN2() menerima PEL sebagai argumen ke-5. Label kata biasa: LB() memanggil LB0() lalu memetakan lewat LBN hanya saat flag LBW=1 (RN2 menyalakan saat ada PEL, lalu mematikan). Tanya-jawab tambahan PEL.q lewat QBX() yang mendaftarkan ANS lalu memakai QAH(). REK(i) = Rekap Bab (details.rk, tertutup), PXW(i) membungkus PX(i) dalam details.pxo untuk bab ber-PEL. CSS di template #mn-t di bawah komentar POLA-RYU (.pel .pelh .pelt .bongkar .bgr .pelq .rk .pxo .tg.tl). Bab 5 ke atas tidak berubah (diuji: 23 pola identik dengan versi sebelumnya). Diuji dengan harness Node tanpa DOM; BELUM dilihat di layar HP, teks PEL masih draf yang perlu ditinjau pemilik. Untuk Bab 5 ke atas: tambah PEL[bab][pola] dan perluas penanda LBW bila label kata biasa ingin dipakai juga.
 - 5 tips mengingat kosakata (v.97, item 14, IIFE ULAS+RPG sebelum pwInit): data ANT (pasangan lawan kata) + CVS (contoh dialog per tema); vc(jp) = P.voc[jp] menyimpan {mn, fav} (ikut cloud karena di P); pwMn()/pwFav()/convN() hitungan untuk kartu tips; pwPriv/pwMnSet; hfTipCss() CSS sekali suntik. pickT menambah tipe 'ant' (20% peluang bila ada lawan kata), nqui merender tombol pilihan lawan kata dan menampilkan ⇄ saat feedback, ans menambah mnemonic + lawan kata di hasil benar/salah. learn() kini punya input mnemonic (disimpan saat blur/Enter), tombol ⭐ kata dekat hidupku, dan kotak lawan kata; test() menampilkan mnemonic/lawan kata saat cek. conv() = overlay 'Karang percakapan' per tema (tombol sisip kata, contoh dialog CVS, simpan di P.vocConv). hafal() menampilkan kartu 5 tips + tombol karang percakapan dan 'Latih kata pilihanku', chip kata menandai ⭐/🧠. Spaced repetition lama (IV 1-64 hari) tinggal dijelaskan di kartu tips. Diuji jsdom: overlay, simpan P.vocConv, kartu tips, render hafal.
 - Pet lebih interaktif (v.97, item 15, blok maskot): S().petBond + petBond/petBondLbl/petBondAdd; tap maskot = petPat (hati beterbangan, +1 ikatan, dibatasi 3,5 detik); petBurst() partikel emoji (mati saat reduce-motion); tombol gelembung baru: 🍙 Beri makan (sekali/hari, +3), 🎾 Main (+1, kalimat bergilir), 💡 Tips (5 tips hafalan bergilir lewat S().petTip), 📚 Ayo belajar (pindah ke Hari ini); ikatan tampil di gelembung dan halaman Maskot. window.petReact(ok) dipanggil dari ans(), hans(), dan ans() kuis utama: ✨ saat benar / 💧 saat salah, +1 ikatan tiap 8 jawaban benar (S().petGood). Diuji jsdom: gelembung, 4 tombol, beri makan, ikatan naik.
@@ -54,6 +62,8 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-16.112: Minna Bab 1-3 dilengkapi: Bab 1 +4 pola (だれ/どなた, ～さい, なんさい/おいくつ, perkenalan diri), Bab 2 +3 pola (なんですか, そうです, だれの), Bab 3 +5 pola (どこの/なんの, いくら, bilangan 100-10.000, ～を ください, ～かい); kosakata Bab 1-3 bertambah; label chip kata tanya; kamus tersembunyi nama dan angka untuk warna terjemahan. Item 12 dan 14 selesai, item 19 tinggal Bab 7, 9, 10, 12, 18-21.
+- 2026-12-16.111: Minna: kosakata tiap bab dipindah ke atas (terbuka); terjemahan Indonesia contoh kalimat diberi warna otomatis (IDC/IDA, 140 kalimat polos turun jadi 8); Bab 4 ditambah 6 pola baru (jam, menit, ～ようび, jam buka, と, ね) dan 4 pola bentuk ます/ません/ました/ませんでした, kosakata Bab 4 20 -> 56. Rencana bab lain ada di item 12-19 BELUM DIKERJAKAN.
 - 2026-12-16.110: Minna: tabel hafalan di kartu pola dirapikan. CSS tabel (.pn table/th/td/.tw/.rm) diperluas ke .pel .tw (sebelumnya tabel di kartu pola tampil polos tanpa garis). Contoh kalimat kini tiga baris (Jepang, romaji, arti) lewat penanda 《jp|arti》, pasangan sebelum -> sesudah memakai 〈jp〉 tanpa romaji, kata Jepang tidak dipotong di tengah kata. Kelas baru: .tex .texr .texa (jangan pakai .ex, sudah dipakai kartu contoh).
 - 2026-12-16.109: Minna: Cara pakai kini bisa memuat tabel perbandingan untuk dihafal (PEL.t = [judul, baris], sel pakai 〔kana〕 -> otomatis romaji + warna; dirender PTW() setelah tabel langkah). Tabel ada di 18 pola: ko-so-a-do (Bab 2.1, 2.4, 3.1, 3.3), bentuk kalimat dasar, kapan pakai に, kata kerja gerak, partikel, kata sifat na/i, ada/ada (あります/います), hitungan ひとつ, kata sifat-i lampau, bentuk て/ない/kamus/た/biasa, dan あげます/くれます/もらいます. Pola lain masih tabel langkah saja.
 - 2026-12-16.108: Minna: bagian Cara pakai di kartu pola kini berbentuk tabel langkah (kolom nomor + isi; baris Contoh "A menjadi B" ditampilkan A → B). Dibuat otomatis dari teks PEL.c lewat CPT() di PELX(), data tidak berubah.
@@ -155,7 +165,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-16.110"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-16.112"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1447,7 +1457,8 @@ var W=["Partikel は dibaca “wa”. Kalimat tanya cukup tambah か di akhir. K
 W[0]="Kalimat dasarnya: KB1 は KB2 です, artinya “KB1 itu KB2”. Untuk bertanya, tambah か di akhir. Sering salah: は ditulis は tapi dibaca “wa”.";W[1]="Ada 3 kata “ini/itu”: これ (dekat saya), それ (dekat kamu), あれ (jauh dari kita berdua). Sering salah: これ berdiri sendiri, sedangkan この harus langsung diikuti benda.";W[2]="ここ (di sini), そこ (di situ), あそこ (di sana) khusus untuk tempat. Sering salah: これ untuk benda, ここ untuk tempat.";W[3]="Kata kerja sopan berakhiran ます (sekarang/nanti), ません (tidak), ました (sudah). Sering salah: jam pakai に, tapi まいあさ, きょう, いま tidak pakai に.";
 var TT=[["Menyatakan “A adalah B”","Menyatakan “bukan”","Menyatakan “juga”"],["Menunjuk benda: “ini buku”","Menyatakan milik siapa: “... ini milik ...”"],["Kata tunjuk tempat: “di sini ...”","Kata tunjuk tempat: “... ada di sana”"],["Bilang jam berapa melakukan sesuatu","Bilang dari jam berapa sampai jam berapa"],["Pergi ke suatu tempat","Pergi naik kendaraan","Pergi bersama seseorang"],["Melakukan sesuatu pada benda (makan roti, baca buku)","Melakukan sesuatu di suatu tempat","Mengajak: “mau ... bareng?”"],["Melakukan sesuatu pakai alat","Memberi sesuatu ke seseorang"],["Bilang sesuatu itu bagaimana: kata sifat-na","Bilang sesuatu itu bagaimana: kata sifat-i","Kata sifat-na sebelum benda"],["Bilang suka atau pandai sesuatu","Bilang alasan: “karena ...”"],["Bilang ada benda di suatu tempat","Bilang orang atau hewan ada di mana"],["Menghitung jumlah benda"],["Bilang keadaan di masa lalu: kata sifat jadi lampau","Membandingkan: A lebih ... daripada B"],["Bilang ingin punya sesuatu (ほしい)","Bilang ingin melakukan sesuatu (～たい)"],["Minta tolong: “tolong ...”","Bilang sedang melakukan sesuatu"],["Minta izin: “boleh ...”","Bilang tidak boleh melakukan sesuatu"],["Menyambung beberapa kegiatan: ..., lalu ...","Menyambung dua kata sifat: ..., dan ..."],["Minta orang jangan melakukan sesuatu","Bilang harus melakukan sesuatu"],["Bilang bisa melakukan sesuatu","Bilang “sebelum ...”: ～まえに"],["Bilang pernah melakukan sesuatu","Bilang sesuatu berubah jadi ...: ～なります"],["Bicara akrab dengan kata kerja","Bicara akrab dengan kata sifat-na atau kata benda"],["Bilang pendapat: “menurut saya ...”"],["Menerangkan benda dengan kalimat: “buku yang saya beli”"],["Bilang “ketika ...”","Bilang “kalau ... pasti ...” (hasil yang pasti)"],["Bilang “seseorang memberi saya sesuatu”","Bilang menerima bantuan dari seseorang"],["Bilang “kalau ...”: ～たら","Bilang “meskipun ...”: ～ても"]];
 var TG={'は':'topik','も':'juga','です':'adalah','ですか':'tanya','じゃ ありません':'bukan','のです':'milik','この':'KT-depan','その':'KT-depan','あの':'KT-depan','に':'pada','から':'dari','まで':'sampai'};
-var LBW=0,LBN={'KB':'kata benda','KB1':'kata benda 1','KB2':'kata benda 2','KK':'kata kerja','KS-i':'kata sifat-i','KS-na':'kata sifat-na','KT':'kata tunjuk','KT-tempat':'kata tunjuk tempat','KT-depan':'kata tunjuk + benda'};function LB(j,c){var r=LB0(j,c);return LBW&&LBN[r]?LBN[r]:r}function LB0(j,c){var u=j.replace(/[。、]/g,'');if(c=='n1')return 'KB1';if(c=='n2')return 'KB2';if(c=='v')return 'KK';if(c=='an')return 'KS-na';if(c=='ai')return 'KS-i';if(c=='n'){if(/^(これ|それ|あれ)$/.test(u))return 'KT';if(/^(ここ|そこ|あそこ)$/.test(u))return 'KT-tempat';return 'KB'}return TG[u]||''}
+var TGN={'だれ':'tanya: siapa','どなた':'tanya: siapa (sopan)','なんさい':'tanya: umur','おいくつ':'tanya: umur (sopan)','いくら':'tanya: harga','なんがい':'tanya: lantai','なん':'tanya: apa','どこ':'tanya: mana','なんじ':'tanya: jam','なんようび':'tanya: hari'};
+var LBW=0,LBN={'KB':'kata benda','KB1':'kata benda 1','KB2':'kata benda 2','KK':'kata kerja','KS-i':'kata sifat-i','KS-na':'kata sifat-na','KT':'kata tunjuk','KT-tempat':'kata tunjuk tempat','KT-depan':'kata tunjuk + benda'};function LB(j,c){var r=LB0(j,c);return LBW&&LBN[r]?LBN[r]:r}function LB0(j,c){var u=j.replace(/[。、]/g,'');if(c=='n1')return 'KB1';if(c=='n2')return 'KB2';if(c=='v')return 'KK';if(c=='an')return 'KS-na';if(c=='ai')return 'KS-i';if(c=='n'){if(/^(これ|それ|あれ)$/.test(u))return 'KT';if(/^(ここ|そこ|あそこ)$/.test(u))return 'KT-tempat';return TGN[u]||'KB'}return TG[u]||''}
 function RN(p,t){return '<div class="p"><div class="ti">'+t+'</div><div class="f2">'+p.f+'</div><div class="id">'+IDA(p.a,p.w)+'</div><div class="jw">'+p.w.map(function(w){return '<span class="w"><'+w[2]+'>'+w[0]+'</'+w[2]+'><span class="r">'+w[1]+'</span><span class="tg">'+LB(w[0],w[2])+'</span></span>'}).join('')+'</div></div>'}
 D.splice(0,4,["Bab 1 · Perkenalan",[{f:"<n>KB1</n> <x>は</x> <n>KB2</n> <x>です</x>",a:"Saya mahasiswa.",w:[["わたし","watashi","n"],["は","wa","x"],["がくせい","gakusei","n"],["です。","desu","x"]]},{f:"<n>KB1</n> <x>は</x> <n>KB2</n> <x>じゃ ありません</x>",a:"Santos bukan guru.",w:[["サントスさん","Santosu san","n"],["は","wa","x"],["せんせい","sensei","n"],["じゃ ありません。","ja arimasen","x"]]},{f:"<n>KB1</n> <x>も</x> <n>KB2</n> <x>です</x>",a:"Miller juga karyawan.",w:[["ミラーさん","Mirā san","n"],["も","mo","x"],["かいしゃいん","kaishain","n"],["です。","desu","x"]]},{f:"<n>KB1</n> <x>は</x> <n>KB2</n> <x>ですか</x>",a:"Apakah Anda mahasiswa?",w:[["あなた","anata","n"],["は","wa","x"],["がくせい","gakusei","n"],["ですか。","desuka","x"]]}]],["Bab 2 · Benda dan penunjuk",[{f:"<n>KT</n> <x>は</x> <n>KB1</n> <x>ですか</x>、<n>KB2</n> <x>ですか</x>",a:"Apakah ini pensil? Atau ballpoin?",w:[["これ","kore","n"],["は","wa","x"],["えんぴつ","enpitsu","n"],["ですか、","desuka","x"],["ボールペン","bōrupen","n"],["ですか。","desuka","x"]]},{f:"<n>KT</n> <x>は</x> <n>KB</n> <x>です</x>",a:"Ini buku.",w:[["これ","kore","n"],["は","wa","x"],["ほん","hon","n"],["です。","desu","x"]]},{f:"<x>KT-depan</x> <n>KB1</n> <x>は</x> <n>KB2</n> <x>の です</x>",a:"Payung ini punya saya.",w:[["この","kono","x"],["かさ","kasa","n"],["は","wa","x"],["わたし","watashi","n"],["のです。","no desu","x"]]},{f:"<n>KT</n> <x>は</x> <n>KB</n> <x>の です</x>",a:"Ini punya saya.",w:[["これ","kore","n"],["は","wa","x"],["わたし","watashi","n"],["のです。","no desu","x"]]},{f:"<n>KT</n> <x>は</x> <n>KB1</n> <x>の</x> <n>KB2</n> <x>です</x>",a:"Ini payung saya.",w:[["これ","kore","n"],["は","wa","x"],["わたし","watashi","n"],["の","no","x"],["かさ","kasa","n"],["です。","desu","x"]]}]],["Bab 3 · Tempat",[{f:"<n>KT-tempat</n> <x>は</x> <n>KB</n> <x>です</x>",a:"Ini kantin. (Di sini adalah kantin.)",w:[["ここ","koko","n"],["は","wa","x"],["しょくどう","shokudō","n"],["です。","desu","x"]]},{f:"<n>KB</n> <x>は</x> <n>KT-tempat</n> <x>です</x>",a:"Telepon ada di sana.",w:[["でんわ","denwa","n"],["は","wa","x"],["あそこ","asoko","n"],["です。","desu","x"]]}]],["Bab 4 · Waktu dan verba dasar",[{f:"<n>KB-waktu</n> <x>に</x> <v>KK</v><x>ます</x>",a:"Tiap pagi bangun jam 6.",w:[["まいあさ","maiasa","n"],["ろくじ","rokuji","n"],["に","ni","x"],["おきます。","okimasu","v"]]},{f:"<n>KB1</n> <x>から</x> <n>KB2</n> <x>まで</x> <v>KK</v><x>ます</x>",a:"Kerja dari jam 9 sampai jam 5.",w:[["くじ","kuji","n"],["から","kara","x"],["ごじ","goji","n"],["まで","made","x"],["はたらきます。","hatarakimasu","v"]]}]]);
 TT[0]=["Kalimat positif: A adalah B","Kalimat negatif: A bukan B","Kalimat dengan も: A juga B","Kalimat tanya: apakah A adalah B?"];TT[1]=["Bertanya pilihan: ini A atau B?","Menunjuk benda: “ini buku”","Bilang benda ini punya siapa","Bilang “ini punya ...” tanpa menyebut bendanya","Bilang “ini punya ...” sambil menyebut bendanya"];
@@ -1466,10 +1477,10 @@ function AD(c,i){D[i]=[c[0],c[1].map(function(q){return {f:q[1],a:q[2],w:P(q[3])
 var NC2=[["Bab 8 · Kata sifat",[["Bilang sesuatu itu bagaimana: kata sifat-na","<n>KB</n> <x>は</x> <an>KS-na</an> <x>です</x>","<n>Kota</n> <x>ini</x> <an>tenang</an>.","この:kono:x,まち:machi:n,は:wa:x,しずか:shizuka:an,です。:desu:x",[["<n>Tokyo</n> <an>ramai</an>.","とうきょう:Tōkyō:n,は:wa:x,にぎやか:nigiyaka:an,です。:desu:x"],["<n>Ibu</n> <an>cantik</an>.","はは:haha:n,は:wa:x,きれい:kirei:an,です。:desu:x"]]],["Bilang sesuatu itu bagaimana: kata sifat-i","<n>KB</n> <x>は</x> <ai>KS-i</ai> <x>です</x>","<n>Masakan</n> <x>ini</x> <ai>enak</ai>.","この:kono:x,りょうり:ryōri:n,は:wa:x,おいしい:oishii:ai,です。:desu:x",[["<n>Gunung Fuji</n> <ai>tinggi</ai>.","ふじさん:Fujisan:n,は:wa:x,たかい:takai:ai,です。:desu:x"],["<n>Kamus</n> <x>ini</x> <ai>murah</ai>.","この:kono:x,じしょ:jisho:n,は:wa:x,やすい:yasui:ai,です。:desu:x"]]],["Kata sifat di depan benda (kota yang tenang)","<an>KS-na</an><x>な</x> <n>KB</n> / <ai>KS-i</ai> <n>KB</n>","<n>Kota</n> <x>yang</x> <an>tenang</an>.","しずか:shizuka:an,な:na:x,まち:machi:n,です。:desu:x",[["<n>Mobil</n> <x>yang</x> <ai>baru</ai>.","あたらしい:atarashii:ai,くるま:kuruma:n,です。:desu:x"],["<n>Orang</n> <x>yang</x> <an>baik hati</an>.","しんせつ:shinsetsu:an,な:na:x,ひと:hito:n,です。:desu:x"]]]]],["Bab 9 · Suka, bisa, alasan",[["Bilang suka atau pandai sesuatu","<n>KB1</n> <x>は</x> <n>KB2</n> <x>が</x> <an>KS-na</an><x>です</x>","<n>Saya</n> <an>suka</an> <n>kucing</n>.","わたし:watashi:n,は:wa:x,ねこ:neko:n,が:ga:x,すき:suki:an,です。:desu:x",[["<n>Saya</n> <an>pandai</an> <n>bahasa Jepang</n>.","わたし:watashi:n,は:wa:x,にほんご:nihongo:n,が:ga:x,じょうず:jōzu:an,です。:desu:x"],["<n>Tanaka</n> <an>suka</an> <n>musik</n>.","たなかさん:Tanaka san:n,は:wa:x,おんがく:ongaku:n,が:ga:x,すき:suki:an,です。:desu:x"]]],["Bilang alasan: “karena ...”","S1 <x>から</x>、S2","<x>Karena</x> <an>senggang</an>, <v>pergi main</v>.","ひま:hima:an,ですから、:desu kara:x,あそびに いきます。:asobi ni ikimasu:v",[["<x>Karena</x> <n>hujan</n>, <v>tidak pergi</v>.","あめ:ame:n,ですから、:desu kara:x,いきません。:ikimasen:v"],["<x>Karena</x> <ai>sibuk</ai>, <v>tidak pergi</v>.","いそがしい:isogashii:ai,ですから、:desu kara:x,いきません。:ikimasen:v"]]]]],["Bab 10 · Keberadaan",[["Bilang ada benda di suatu tempat","<n>KB-tempat</n> <x>に</x> <n>KB</n> <x>が</x> <v>あります</v>","<n>Di atas meja</n> <v>ada</v> <n>buku</n>.","つくえ:tsukue:n,の:no:x,うえ:ue:n,に:ni:x,ほん:hon:n,が:ga:x,あります。:arimasu:v",[["<n>Di dalam tas</n> <v>ada</v> <n>dompet</n>.","かばん:kaban:n,の:no:x,なか:naka:n,に:ni:x,さいふ:saifu:n,が:ga:x,あります。:arimasu:v"],["<n>Di sana</n> <v>ada</v> <n>toilet</n>.","あそこ:asoko:n,に:ni:x,トイレ:toire:n,が:ga:x,あります。:arimasu:v"]]],["Bilang orang atau hewan ada di mana","<n>KB</n> <x>は</x> <n>KB-tempat</n> <x>に</x> <v>います</v>","<n>Kucing</n> <v>ada</v> <x>di</x> <n>bawah kursi</n>.","ねこ:neko:n,は:wa:x,いす:isu:n,の:no:x,した:shita:n,に:ni:x,います。:imasu:v",[["<n>Ibu</n> <v>ada</v> <x>di</x> <n>dapur</n>.","はは:haha:n,は:wa:x,だいどころ:daidokoro:n,に:ni:x,います。:imasu:v"],["<n>Tanaka</n> <v>ada</v> <x>di</x> <n>kantor</n>.","たなかさん:Tanaka san:n,は:wa:x,じむしょ:jimusho:n,に:ni:x,います。:imasu:v"]]]]]];
 NC2.forEach(function(c,k){AD(c,7+k)});
 var VO=[
-"わたし:watashi:saya,あなた:anata:Anda,がくせい:gakusei:mahasiswa,せんせい:sensei:guru,かいしゃいん:kaishain:karyawan,いしゃ:isha:dokter,インドネシアじん:Indoneshia jin:orang Indonesia,さん:san:Pak/Bu (sapaan hormat),はい:hai:ya (sopan),いいえ:iie:tidak/bukan (sopan)",
-"ほん:hon:buku,えんぴつ:enpitsu:pensil,ボールペン:bōrupen:ballpoin,かさ:kasa:payung,じしょ:jisho:kamus,くるま:kuruma:mobil,これ:kore:ini (benda),それ:sore:itu (dekat lawan bicara),あれ:are:itu (jauh dari kita),どれ:dore:yang mana (benda),この:kono:ini (+ benda),その:sono:itu (+ benda),あの:ano:itu yang di sana (+ benda),どの:dono:yang mana (+ benda),ざっし:zasshi:majalah,しんぶん:shinbun:koran,かばん:kaban:tas,とけい:tokei:jam,なん:nan:apa,だれ:dare:siapa,ええ:ee:ya (agak santai),そうです:sō desu:benar/begitu,ちがいます:chigaimasu:bukan/salah,ひと:hito:orang,わたし:watashi:saya",
-"しょくどう:shokudō:kantin,でんわ:denwa:telepon,トイレ:toire:toilet,じむしょ:jimusho:kantor,ここ:koko:di sini,そこ:soko:di situ,あそこ:asoko:di sana,どこ:doko:di mana,こちら:kochira:sebelah sini (sopan),そちら:sochira:sebelah situ (sopan),あちら:achira:sebelah sana (sopan),どちら:dochira:yang mana/sebelah mana (sopan),エレベーター:erebētā:lift,おてあらい:otearai:kamar kecil,くに:kuni:negara,にほん:Nihon:Jepang,かいしゃ:kaisha:perusahaan,これ:kore:ini (benda)",
-"まいあさ:maiasa:tiap pagi,おきます:okimasu:bangun,ねます:nemasu:tidur,はたらきます:hatarakimasu:bekerja,べんきょうします:benkyō shimasu:belajar,ろくじ:rokuji:jam 6,しちじ:shichiji:jam 7,くじ:kuji:jam 9,ごじ:goji:jam 5,じゅういちじ:jūichiji:jam 11,いちじ:ichiji:jam 1,さんじ:sanji:jam 3,なんじ:nanji:jam berapa,いま:ima:sekarang,きょう:kyō:hari ini,あした:ashita:besok,きのう:kinō:kemarin,こんばん:konban:nanti malam,にちようび:nichiyōbi:hari Minggu,やすみ:yasumi:libur",
+"わたし:watashi:saya,あなた:anata:Anda,がくせい:gakusei:mahasiswa,せんせい:sensei:guru,かいしゃいん:kaishain:karyawan,いしゃ:isha:dokter,インドネシアじん:Indoneshia jin:orang Indonesia,さん:san:Pak/Bu (sapaan hormat),はい:hai:ya (sopan),いいえ:iie:tidak/bukan (sopan),わたしたち:watashitachi:kami / kita,みなさん:minasan:semuanya / hadirin,あのひと:ano hito:orang itu,あのかた:ano kata:orang itu (sopan),かた:kata:orang (sopan),だれ:dare:siapa,どなた:donata:siapa (sopan),さい:sai:tahun (satuan umur),なんさい:nansai:umur berapa / berapa umur,おいくつ:oikutsu:umur berapa (sopan) / berapa umur,いっさい:issai:1 tahun,にさい:nisai:2 tahun,さんさい:sansai:3 tahun,よんさい:yonsai:4 tahun,ごさい:gosai:5 tahun,ろくさい:rokusai:6 tahun,ななさい:nanasai:7 tahun,はっさい:hassai:8 tahun,きゅうさい:kyūsai:9 tahun,じゅっさい:jussai:10 tahun,はたち:hatachi:20 tahun,はじめまして:hajimemashite:salam kenal (pertama bertemu),どうぞ:dōzo:silakan / mohon,よろしく:yoroshiku:mohon bantuannya,おねがいします:onegai shimasu:mohon (sopan),しつれいですが:shitsurei desu ga:maaf (sebelum bertanya),きょうし:kyōshi:guru (untuk diri sendiri),しゃいん:shain:karyawan perusahaan,ぎんこういん:ginkōin:pegawai bank,けんきゅうしゃ:kenkyūsha:peneliti,エンジニア:enjinia:insinyur,だいがく:daigaku:universitas,びょういん:byōin:rumah sakit,でんき:denki:listrik,アメリカ:Amerika:Amerika,イギリス:Igirisu:Inggris,インド:Indo:India,インドネシア:Indoneshia:Indonesia,かんこく:Kankoku:Korea Selatan,タイ:Tai:Thailand,ちゅうごく:Chūgoku:Cina,ドイツ:Doitsu:Jerman,にほんじん:Nihonjin:orang Jepang,ブラジル:Burajiru:Brasil,フランス:Furansu:Prancis",
+"ほん:hon:buku,えんぴつ:enpitsu:pensil,ボールペン:bōrupen:ballpoin,かさ:kasa:payung,じしょ:jisho:kamus,くるま:kuruma:mobil,これ:kore:ini (benda),それ:sore:itu (dekat lawan bicara),あれ:are:itu (jauh dari kita),どれ:dore:yang mana (benda),この:kono:ini (+ benda),その:sono:itu (+ benda),あの:ano:itu yang di sana (+ benda),どの:dono:yang mana (+ benda),ざっし:zasshi:majalah,しんぶん:shinbun:koran,かばん:kaban:tas,とけい:tokei:jam,なん:nan:apa,だれ:dare:siapa,ええ:ee:ya (agak santai),そうです:sō desu:benar/begitu,ちがいます:chigaimasu:bukan/salah,ひと:hito:orang,わたし:watashi:saya,そうですか:sō desu ka:oh begitu / benarkah,だれの:dare no:milik siapa,ノート:nōto:buku catatan,てちょう:techō:agenda,めいし:meishi:kartu nama,カード:kādo:kartu,かぎ:kagi:kunci,テレビ:terebi:televisi,ラジオ:rajio:radio,カメラ:kamera:kamera,コンピューター:konpyūtā:komputer,じどうしゃ:jidōsha:mobil / kendaraan,つくえ:tsukue:meja,いす:isu:kursi,チョコレート:chokorēto:cokelat,コーヒー:kōhī:kopi,えいご:eigo:bahasa Inggris,にほんご:nihongo:bahasa Jepang,あのう:anō:permisi / anu,どうぞ:dōzo:silakan,どうも:dōmo:terima kasih / permisi,ありがとう ございます:arigatō gozaimasu:terima kasih (sopan)",
+"しょくどう:shokudō:kantin,でんわ:denwa:telepon,トイレ:toire:toilet,じむしょ:jimusho:kantor,ここ:koko:di sini,そこ:soko:di situ,あそこ:asoko:di sana,どこ:doko:di mana,こちら:kochira:sebelah sini (sopan),そちら:sochira:sebelah situ (sopan),あちら:achira:sebelah sana (sopan),どちら:dochira:yang mana/sebelah mana (sopan),エレベーター:erebētā:lift,おてあらい:otearai:kamar kecil,くに:kuni:negara,にほん:Nihon:Jepang,かいしゃ:kaisha:perusahaan,これ:kore:ini (benda),きょうしつ:kyōshitsu:ruang kelas,かいぎしつ:kaigishitsu:ruang rapat,うけつけ:uketsuke:resepsi,ロビー:robī:lobi,へや:heya:kamar / ruangan,かいだん:kaidan:tangga,エスカレーター:esukarētā:eskalator,うち:uchi:rumah,くつ:kutsu:sepatu,ネクタイ:nekutai:dasi,ワイン:wain:anggur,たばこ:tabako:rokok,うりば:uriba:counter penjualan,ちか:chika:lantai bawah tanah,なんがい:nangai:lantai berapa,いっかい:ikkai:lantai 1,にかい:nikai:lantai 2,さんがい:sangai:lantai 3,よんかい:yonkai:lantai 4,ごかい:gokai:lantai 5,ろっかい:rokkai:lantai 6,ななかい:nanakai:lantai 7,はっかい:hakkai:lantai 8,きゅうかい:kyūkai:lantai 9,じゅっかい:jukkai:lantai 10,えん:en:yen,いくら:ikura:berapa harga,ひゃく:hyaku:seratus,せん:sen:seribu,まん:man:sepuluh ribu,いちまん:ichiman:10.000,ください:kudasai:tolong beri,じゃ:ja:kalau begitu,いらっしゃいませ:irasshaimase:selamat datang (di toko),どこの:doko no:buatan mana / dari mana,なんの:nan no:tentang apa / jenis apa,イタリア:Itaria:Italia,スイス:Suisu:Swiss,にほんご:nihongo:bahasa Jepang",
+"まいあさ:maiasa:tiap pagi,おきます:okimasu:bangun,ねます:nemasu:tidur,はたらきます:hatarakimasu:bekerja,べんきょうします:benkyō shimasu:belajar,ろくじ:rokuji:jam 6,しちじ:shichiji:jam 7,くじ:kuji:jam 9,ごじ:goji:jam 5,じゅういちじ:jūichiji:jam 11,いちじ:ichiji:jam 1,さんじ:sanji:jam 3,なんじ:nanji:jam berapa,いま:ima:sekarang,きょう:kyō:hari ini,あした:ashita:besok,きのう:kinō:kemarin,こんばん:konban:nanti malam,にちようび:nichiyōbi:hari Minggu,やすみ:yasumi:libur,やすみます:yasumimasu:istirahat / libur,おわります:owarimasu:selesai,あさ:asa:pagi,ひる:hiru:siang,ばん:ban:malam,けさ:kesa:tadi pagi,まいばん:maiban:tiap malam,まいにち:mainichi:tiap hari,おととい:ototoi:kemarin lusa,あさって:asatte:lusa,ごぜん:gozen:pagi (sebelum jam 12),ごご:gogo:siang / sore (setelah jam 12),はん:han:setengah,げつようび:getsuyōbi:hari Senin,かようび:kayōbi:hari Selasa,すいようび:suiyōbi:hari Rabu,もくようび:mokuyōbi:hari Kamis,きんようび:kin'yōbi:hari Jumat,どようび:doyōbi:hari Sabtu,なんようび:nanyōbi:hari apa,にじ:niji:jam 2,よじ:yoji:jam 4,はちじ:hachiji:jam 8,じゅうじ:jūji:jam 10,じゅうにじ:jūniji:jam 12,じゅっぷん:juppun:10 menit,じゅうごふん:jūgofun:15 menit,ぎんこう:ginkō:bank,ゆうびんきょく:yūbinkyoku:kantor pos,としょかん:toshokan:perpustakaan,びじゅつかん:bijutsukan:museum seni,デパート:depāto:department store,ひるやすみ:hiruyasumi:istirahat siang,ばんごう:bangō:nomor,なんばん:nanban:nomor berapa,たいへん:taihen:repot / susah",
 "がっこう:gakkō:sekolah,うち:uchi:rumah,いきます:ikimasu:pergi,かえります:kaerimasu:pulang,きます:kimasu:datang,でんしゃ:densha:kereta,ともだち:tomodachi:teman,バス:basu:bus,タクシー:takushī:taksi,はは:haha:ibu (saya),かぞく:kazoku:keluarga,にほん:Nihon:Jepang,あるいて:aruite:berjalan kaki,ひとりで:hitori de:sendirian,どこ:doko:di mana,だれ:dare:siapa,いつ:itsu:kapan,なん:nan:apa",
 "パン:pan:roti,みず:mizu:air,しんぶん:shinbun:koran,たべます:tabemasu:makan,のみます:nomimasu:minum,よみます:yomimasu:membaca,かいます:kaimasu:membeli,ほん:hon:buku,えき:eki:stasiun,ごはん:gohan:nasi/makanan,ひるごはん:hirugohan:makan siang,うち:uchi:rumah,しょくどう:shokudō:kantin,テレビ:terebi:TV,みます:mimasu:melihat/menonton,いっしょに:issho ni:bersama,おちゃ:ocha:teh,えいが:eiga:film,します:shimasu:melakukan,サッカー:sakkā:sepak bola,べんきょう:benkyō:belajar,なに:nani:apa,ちょっと:chotto:sedikit/agak,すみません:sumimasen:maaf/permisi",
 "はし:hashi:sumpit,はな:hana:bunga,あげます:agemasu:memberi,かきます:kakimasu:menulis,もう:mō:sudah,えんぴつ:enpitsu:pensil,にほんご:nihongo:bahasa Jepang,はなします:hanashimasu:berbicara,ともだち:tomodachi:teman,プレゼント:purezento:hadiah,せんせい:sensei:guru,ほん:hon:buku,はは:haha:ibu (saya),もらいます:moraimasu:menerima,おしえます:oshiemasu:mengajar,かします:kashimasu:meminjamkan,かります:karimasu:meminjam,ならいます:naraimasu:mempelajari,まだ:mada:belum,たべます:tabemasu:makan,のみます:nomimasu:minum,かいます:kaimasu:membeli,しんぶん:shinbun:koran,おちゃ:ocha:teh,ひるごはん:hirugohan:makan siang",
@@ -2006,6 +2017,8 @@ function PX(i){var e=EXP[i];if(!e)return '';var h='<div class="p pn"><div class=
 var BKD=null,BKM=1,GP={};
 function bkd(){if(BKD)return BKD;BKD={};var G=[['は','wa','penanda topik'],['が','ga','penanda subjek / objek rasa'],['を','o','penanda objek'],['に','ni','pada / ke / kepada'],['で','de','di / dengan'],['へ','e','ke'],['と','to','dan / bersama'],['も','mo','juga'],['の','no','milik / penghubung'],['や','ya','dan (contoh)'],['から','kara','dari / karena'],['まで','made','sampai'],['より','yori','daripada'],['か','ka','tanya'],['ね','ne','ya / kan'],['よ','yo','lho'],['です','desu','adalah (sopan)'],['ですか','desu ka','apakah ...?'],['じゃありません','ja arimasen','bukan'],['ではありません','dewa arimasen','bukan'],['でした','deshita','adalah (lampau)'],['ます','masu','akhiran sopan'],['ません','masen','akhiran tidak'],['ました','mashita','akhiran lampau'],['ませんか','masen ka','mau ... tidak?'],['ましょう','mashō','ayo ...'],['さん','san','sapaan sopan'],['ください','kudasai','tolong'],['これ','kore','ini'],['それ','sore','itu'],['あれ','are','itu (jauh)'],['この','kono','ini (+benda)'],['その','sono','itu (+benda)'],['あの','ano','itu jauh (+benda)'],['わたし','watashi','saya'],['あなた','anata','Anda / kamu']];
 VO.forEach(function(x){x.split(',').forEach(function(y){var a=y.split(':');if(a.length>=3&&!BKD[a[0]])BKD[a[0]]=[a[1],a.slice(2).join(':')]})});
+/*KAMUS-TERSEMBUNYI (v.112): nama orang dan angka umur/harga yang dipakai contoh kalimat, hanya untuk mewarnai terjemahan Indonesia dan hover arti; tidak masuk daftar kosakata/hafalan. Format [kana,romaji,arti].*/
+[['たなかさん','Tanaka san','Tanaka'],['たなか','Tanaka','Tanaka'],['やまださん','Yamada san','Yamada'],['ミラーさん','Mirā san','Miller'],['ミラー','Mirā','Miller'],['サントスさん','Santosu san','Santos'],['サントス','Santosu','Santos'],['にじゅうごさい','nijūgosai','25 tahun'],['にじゅうはっさい','nijūhassai','28 tahun'],['よんじゅっさい','yonjussai','40 tahun'],['ごひゃくえん','gohyakuen','500 yen'],['はっぴゃくえん','happyakuen','800 yen'],['せんえん','sen en','1.000 yen'],['さんびゃくえん','sanbyaku en','300 yen'],['せんごひゃくえん','sen gohyaku en','1.500 yen'],['にせんごひゃくえん','nisen gohyaku en','2.500 yen'],['さんぜんはっぴゃくえん','sanzen happyaku en','3.800 yen'],['いちまんにせんえん','ichiman nisen en','12.000 yen']].forEach(function(a){if(!BKD[a[0]])BKD[a[0]]=[a[1],a[2]]});
 Object.keys(BKD).forEach(function(k){var d=BKD[k];if(k.length>2&&/ます$/.test(k)&&/masu$/.test(d[0])){var st=k.slice(0,-2),rs=d[0].slice(0,-4);[['ました','mashita',' (lampau)'],['ません','masen',' (tidak)'],['ませんか','masen ka',' (mau ... tidak?)'],['ましょう','mashō',' (ayo ...)']].forEach(function(z){if(!BKD[st+z[0]])BKD[st+z[0]]=[rs+z[1],d[1]+z[2]]})}});
 G.forEach(function(g){BKD[g[0]]=[g[1],g[2]];GP[g[0]]=1});['これ','それ','あれ','わたし','あなた','さん','ください'].forEach(function(k){delete GP[k]});
 Object.keys(BKD).forEach(function(k){BKM=Math.max(BKM,k.length)});return BKD}
@@ -2061,6 +2074,319 @@ function bkfix(tk){var o=[];for(var i=0;i<tk.length;i++){var w=tk[i];if(w.k&&w.w
 function bkjp(blk){var tks=[],o=blk.split(/([\s\u3000]+)/).map(function(ch){if(!ch||/^[\s\u3000]+$/.test(ch))return ch;var m=ch.match(/^([「（(]*)(.*?)([、。？！」）)]*)$/),core=m[2];if(!core)return bke(ch);var tk=bkfix(bkseg(core));tk.forEach(function(w){tks.push(w)});return bke(m[1])+tk.map(function(w){if(!w.k)return bke(w.w);w.c=GP[w.w]?'x':/(ます|ません|ました|ましょう|ませんか)$/.test(w.w)?'v':'n';return '<'+w.c+'>'+bke(w.w)+'</'+w.c+'>'}).join('')+bke(m[3])});return [o.join(''),tks]}
 function BKX(c){c=String(c);if(!/[\u3040-\u30ff]/.test(c))return c;var last=null;return c.split('<br>').map(function(ln){if(/</.test(ln.replace(/⟦[^⟧]*⟧/g,'')))return ln;if(!/[\u3040-\u30ff]/.test(ln))return last?bkcol(ln,last):ln;var m=ln.match(/^([^\u3040-\u30ff\u4e00-\u9fff～〜]*)((?:[\u3040-\u30ff\u4e00-\u9fff～〜ー、。？！「」]+[ \u3000]?)*[\u3040-\u30ff\u4e00-\u9fff～〜ー、。？！「」]+)\s*(⟦[^⟧]*⟧)?\s*(.*)$/);if(!m)return ln;var r=bkjp(m[2]);last=r[1];return bke(m[1])+r[0]+(m[3]||'')+(m[4]?' '+bkcol(m[4],r[1]):'')}).join('<br>')}
 /*BUKU-END*/
+(function(){
+var K=function(t,f,a,w,ex,pe){return {t:t,f:f,a:a,w:w,ex:ex,pe:pe}};
+var N=[
+K('Kata kerja sopan: ～ます (biasa atau akan)',
+ '<n>KB-waktu</n> <v>KK</v><x>ます</x>','Besok bekerja.','あした:ashita:n,はたらきます。:hatarakimasu:v',
+ [['Tiap pagi bangun.','まいあさ:maiasa:n,おきます。:okimasu:v'],['Hari ini belajar.','きょう:kyō:n,べんきょうします。:benkyō shimasu:v']],
+ {t:['Satu kata kerja, empat bentuk',[['Arti','～ます (biasa / akan)','～ません (tidak)','～ました (sudah)','～ませんでした (tidak, lampau)'],
+   ['bangun','おき<x>ます</x>','おき<x>ません</x>','おき<x>ました</x>','おき<x>ませんでした</x>'],
+   ['tidur','ね<x>ます</x>','ね<x>ません</x>','ね<x>ました</x>','ね<x>ませんでした</x>'],
+   ['bekerja','はたらき<x>ます</x>','はたらき<x>ません</x>','はたらき<x>ました</x>','はたらき<x>ませんでした</x>'],
+   ['belajar','べんきょう<x>します</x>','べんきょう<x>しません</x>','べんきょう<x>しました</x>','べんきょう<x>しませんでした</x>']]],
+  d:'Bentuk sopan kata kerja untuk kebiasaan atau hal yang akan dilakukan.',
+  f:'Bercerita tentang kegiatan sehari-hari atau rencana dengan bahasa yang sopan.',
+  c:'Taruh kata kerja di akhir kalimat dan akhiri dengan ます. Bentuknya sama, mau yang melakukan saya, kamu, atau dia. Artinya (biasa atau akan) dilihat dari kata waktunya, misalnya まいあさ (tiap pagi) atau あした (besok).',
+  r:'<n>kata waktu</n> <v>kata kerja</v><x>ます</x>',
+  b:[['Waktu','besok','あした'],['Kegiatan','bekerja','はたらきます']],
+  q:{j:'こんばん:n,べんきょうしますか。:v',a:'Apakah nanti malam belajar?',ans:[['Ya, belajar.','はい、:x,べんきょうします。:v']]}}),
+K('Bilang tidak melakukan: ～ません',
+ '<n>KB-waktu</n> <v>KK</v><x>ません</x>','Besok tidak bekerja.','あした:ashita:n,はたらきません。:hatarakimasen:v',
+ [['Hari Minggu tidak bekerja.','にちようび:nichiyōbi:n,は:wa:x,はたらきません。:hatarakimasen:v'],['Nanti malam tidak belajar.','こんばん:konban:n,べんきょうしません。:benkyō shimasen:v']],
+ {t:['ます jadi ません',[['Kata kerja','Biasa / akan','Tidak'],
+   ['bangun','おき<x>ます</x>','おき<x>ません</x>'],['tidur','ね<x>ます</x>','ね<x>ません</x>'],['bekerja','はたらき<x>ます</x>','はたらき<x>ません</x>'],['belajar','べんきょう<x>します</x>','べんきょう<x>しません</x>']]],
+  d:'Bentuk sopan kata kerja untuk bilang “tidak melakukan” (sekarang, biasanya, atau nanti).',
+  f:'Bilang kamu tidak melakukan sesuatu, atau menjawab “tidak” untuk pertanyaan kata kerja.',
+  c:'Contoh: おきます menjadi おきません. Pertanyaan ～ますか dijawab はい、～ます (ya) atau いいえ、～ません (tidak). Jawab dengan kata kerja yang sama, jangan cuma bilang いいえ.',
+  r:'<n>kata waktu</n> <v>kata kerja</v><x>ません</x>',
+  b:[['Waktu','besok','あした'],['Kegiatan (tidak)','tidak bekerja','はたらきません']],
+  q:{j:'あした:n,はたらきますか。:v',a:'Apakah besok bekerja?',ans:[['Tidak, tidak bekerja.','いいえ、:x,はたらきません。:v']]}}),
+K('Bilang sudah melakukan: ～ました',
+ '<n>KB-waktu</n> <v>KK</v><x>ました</x>','Kemarin bekerja.','きのう:kinō:n,はたらきました。:hatarakimashita:v',
+ [['Kemarin bangun jam 6.','きのう:kinō:n,ろくじ:rokuji:n,に:ni:x,おきました。:okimashita:v'],['Kemarin tidur jam 11.','きのう:kinō:n,じゅういちじ:jūichiji:n,に:ni:x,ねました。:nemashita:v']],
+ {t:['Kata waktu dan bentuk kata kerja',[['Kata waktu','Bentuk kata kerja','Contoh'],
+   ['まいあさ・こんばん・あした','<x>ます</x> atau <x>ません</x>','《あした はたらきます|besok bekerja》'],
+   ['きのう (kemarin)','<x>ました</x> atau <x>ませんでした</x>','《きのう はたらきました|kemarin bekerja》'],
+   ['きょう (hari ini)','tergantung: belum atau sudah','《きょう べんきょうしました|hari ini sudah belajar》']]],
+  d:'Bentuk sopan kata kerja untuk hal yang sudah terjadi (lampau).',
+  f:'Bercerita tentang kegiatan kemarin atau yang sudah selesai.',
+  c:'Contoh: おきます menjadi おきました. Pakai kata waktu lampau seperti きのう (kemarin). Jam tetap pakai に, misalnya ろくじに おきました.',
+  r:'<n>kata waktu</n> <v>kata kerja</v><x>ました</x>',
+  b:[['Waktu','kemarin','きのう'],['Kegiatan (sudah)','bekerja','はたらきました']],
+  q:{j:'きのう:n,はたらきましたか。:v',a:'Apakah kemarin bekerja?',ans:[['Ya, bekerja.','はい、:x,はたらきました。:v']]}}),
+K('Bilang tidak melakukan (lampau): ～ませんでした',
+ '<n>KB-waktu</n> <v>KK</v><x>ませんでした</x>','Kemarin tidak bekerja.','きのう:kinō:n,はたらきませんでした。:hatarakimasen deshita:v',
+ [['Kemarin tidak belajar.','きのう:kinō:n,べんきょうしませんでした。:benkyō shimasen deshita:v'],['Kemarin tidak bangun jam 6.','きのう:kinō:n,ろくじ:rokuji:n,に:ni:x,おきませんでした。:okimasen deshita:v']],
+ {t:['Sekarang dan lampau',[['','Ya (positif)','Tidak (negatif)'],
+   ['Biasa / akan','<x>ます</x>⟦masu⟧','<x>ません</x>⟦masen⟧'],
+   ['Lampau','<x>ました</x>⟦mashita⟧','<x>ませんでした</x>⟦masen deshita⟧']]],
+  d:'Bentuk sopan kata kerja untuk bilang “tidak melakukan” di masa lalu.',
+  f:'Bilang kemarin (atau sebelumnya) kamu tidak melakukan sesuatu.',
+  c:'Contoh: おきます menjadi おきませんでした. ませんでした itu satu paket, jangan dipotong jadi ません dan でした. Kata benda lain lampaunya memakai でした, misalnya きのうは やすみでした (kemarin libur).',
+  r:'<n>kata waktu</n> <v>kata kerja</v><x>ませんでした</x>',
+  b:[['Waktu','kemarin','きのう'],['Kegiatan (tidak)','tidak bekerja','はたらきませんでした']],
+  q:{j:'きのう:n,べんきょうしましたか。:v',a:'Apakah kemarin belajar?',ans:[['Tidak, tidak belajar.','いいえ、:x,べんきょうしませんでした。:v']]}})
+];
+D[3][1]=N.map(function(q){return {f:q.f,a:q.a,w:P(q.w)}}).concat(D[3][1]);
+TT[3]=N.map(function(q){return q.t}).concat(TT[3]);
+EX[3]=N.map(function(q){return q.ex}).concat(EX[3]||[]);
+if(AR[3])AR[3]=N.map(function(){return undefined}).concat(AR[3]);
+if(M[3])M[3]=N.map(function(){return ''}).concat(M[3]);
+PEL[3]=N.map(function(q){return q.pe}).concat(PEL[3]||[]);
+})();
+(function(){
+var K=function(t,f,a,w,ex,pe){return {t:t,f:f,a:a,w:w,ex:ex,pe:pe}};
+TG['と']='dan / bersama';TG['ね']='ya / kan';
+var PRE=[
+K('Bilang jam: angka + ～じ',
+ '<x>いま</x> <n>KB-jam</n><x>じ</x> <x>です</x>','Sekarang jam 7.','いま:ima:n,しちじ:shichiji:n,です。:desu:x',
+ [['Sekarang jam 9.','いま:ima:n,くじ:kuji:n,です。:desu:x'],['Sekarang jam 11.','いま:ima:n,じゅういちじ:jūichiji:n,です。:desu:x']],
+ {t:['Jam 1 sampai 12',[['Jam','Dibaca','Catatan'],
+   ['1','いちじ⟦ichiji⟧',''],['2','にじ⟦niji⟧',''],['3','さんじ⟦sanji⟧',''],
+   ['4','<x>よじ</x>⟦yoji⟧','bukan よんじ'],['5','ごじ⟦goji⟧',''],['6','ろくじ⟦rokuji⟧',''],
+   ['7','<x>しちじ</x>⟦shichiji⟧','bukan ななじ'],['8','はちじ⟦hachiji⟧',''],['9','<x>くじ</x>⟦kuji⟧','bukan きゅうじ'],
+   ['10','じゅうじ⟦jūji⟧',''],['11','じゅういちじ⟦jūichiji⟧',''],['12','じゅうにじ⟦jūniji⟧','']]],
+  d:'Cara menyebut jam: angka lalu じ.',
+  f:'Bilang atau menanyakan sekarang jam berapa.',
+  c:'Sebut angkanya, lalu tambahkan じ. Tiga jam punya bacaan khusus: jam 4 = よじ, jam 7 = しちじ, jam 9 = くじ. Untuk bertanya pakai なんじ: いま なんじですか。',
+  r:'<x>いま</x> <n>angka</n><x>じ</x> <x>です</x>',
+  b:[['Waktu','sekarang','いま'],['Jam','jam 7','しちじ'],['Penutup','adalah (sopan)','です']],
+  q:{j:'いま:n,なんじ:n,ですか。:x',a:'Sekarang jam berapa?',ans:[['Jam 7.','しちじ:n,です。:x']]}}),
+K('Bilang menit dan setengah: ～ふん・～ぷん, はん',
+ '<x>いま</x> <n>KB-jam</n> <n>KB-menit</n> <x>です</x>','Sekarang jam 5.30 (jam 5 lewat setengah).','いま:ima:n,ごじ:goji:n,はん:han:n,です。:desu:x',
+ [['Sekarang jam 6 lewat 10 menit.','いま:ima:n,ろくじ:rokuji:n,じゅっぷん:juppun:n,です。:desu:x'],['Sekarang jam 9 lewat 15 menit.','いま:ima:n,くじ:kuji:n,じゅうごふん:jūgofun:n,です。:desu:x'],['Sekarang jam 3 sore.','いま:ima:n,ごご:gogo:n,さんじ:sanji:n,です。:desu:x']],
+ {t:['Menit 1 sampai 10',[['Menit','Dibaca','Catatan'],
+   ['1','<x>いっぷん</x>⟦ippun⟧',''],['2','にふん⟦nifun⟧',''],['3','<x>さんぷん</x>⟦sanpun⟧',''],['4','<x>よんぷん</x>⟦yonpun⟧',''],
+   ['5','ごふん⟦gofun⟧',''],['6','<x>ろっぷん</x>⟦roppun⟧',''],['7','ななふん⟦nanafun⟧',''],['8','<x>はっぷん</x>⟦happun⟧',''],
+   ['9','きゅうふん⟦kyūfun⟧',''],['10','<x>じゅっぷん</x>⟦juppun⟧','15 menit = じゅうごふん, 30 menit = はん']]],
+  d:'Cara menyebut menit dan setengah jam setelah jam.',
+  f:'Bilang jam lengkap dengan menitnya.',
+  c:'Sebut jamnya dulu, lalu menitnya: ～ふん atau ～ぷん. Bacaannya berubah-ubah (ふん atau ぷん), jadi hafalkan dari tabel. Setengah jam disebut はん: ごじ はん = jam 5.30. ごぜん = pagi (sebelum jam 12), ごご = siang atau sore (setelah jam 12), taruh di depan jam.',
+  r:'<x>いま</x> <n>jam</n> <n>menit</n> <x>です</x>',
+  b:[['Waktu','sekarang','いま'],['Jam','jam 5','ごじ'],['Setengah','setengah','はん']],
+  q:{j:'いま:n,なんぷん:n,ですか。:x',a:'Sekarang menit berapa?',ans:[['Setengah (jam lewat 30 menit).','はん:n,です。:x']]}}),
+K('Hari dalam seminggu: ～ようび',
+ '<n>KB-waktu</n> <x>は</x> <n>KB-hari</n> <x>です</x>','Hari ini hari Selasa.','きょう:kyō:n,は:wa:x,かようび:kayōbi:n,です。:desu:x',
+ [['Besok hari Rabu.','あした:ashita:n,は:wa:x,すいようび:suiyōbi:n,です。:desu:x'],['Kemarin hari Senin.','きのう:kinō:n,は:wa:x,げつようび:getsuyōbi:n,でした。:deshita:x']],
+ {t:['Tujuh hari dan artinya',[['Hari','Dibaca','Asal katanya'],
+   ['Senin','げつようび⟦getsuyōbi⟧','げつ = bulan'],['Selasa','かようび⟦kayōbi⟧','か = api'],['Rabu','すいようび⟦suiyōbi⟧','すい = air'],
+   ['Kamis','もくようび⟦mokuyōbi⟧','もく = kayu'],['Jumat','きんようび⟦kinyōbi⟧','きん = emas'],['Sabtu','どようび⟦doyōbi⟧','ど = tanah'],['Minggu','にちようび⟦nichiyōbi⟧','にち = matahari']]],
+  d:'Nama tujuh hari. Semuanya berakhir ようび.',
+  f:'Bilang atau menanyakan hari apa.',
+  c:'Nama hari diambil dari bulan, api, air, kayu, emas, tanah, dan matahari (urutannya sama dengan Senin sampai Minggu). Untuk bertanya pakai なんようび: きょうは なんようびですか。 Kalau sudah lampau, です jadi でした: きのうは げつようびでした。',
+  r:'<n>kata waktu</n> <x>は</x> <n>hari</n><x>ようび</x> <x>です</x>',
+  b:[['Waktu','hari ini','きょう'],['Penanda topik','(penanda topik)','は'],['Hari','Selasa','かようび']],
+  q:{j:'きょう:n,は:x,なんようび:n,ですか。:x',a:'Hari ini hari apa?',ans:[['Hari Kamis.','もくようび:n,です。:x']]}})
+];
+var POST=[
+K('Bilang jam buka: N は ～から ～までです',
+ '<n>KB-tempat</n> <x>は</x> <n>KB-jam</n> <x>から</x> <n>KB-jam</n> <x>までです</x>','Bank buka dari jam 9 sampai jam 3.','ぎんこう:ginkō:n,は:wa:x,くじ:kuji:n,から:kara:x,さんじ:sanji:n,まで:made:x,です。:desu:x',
+ [['Kantor pos buka dari jam 9 sampai jam 5.','ゆうびんきょく:yūbinkyoku:n,は:wa:x,くじ:kuji:n,から:kara:x,ごじ:goji:n,まで:made:x,です。:desu:x'],['Department store buka dari jam 10 sampai jam 6.','デパート:depāto:n,は:wa:x,じゅうじ:jūji:n,から:kara:x,ろくじ:rokuji:n,まで:made:x,です。:desu:x']],
+ {t:['Kata tanya waktu',[['Tanya','Artinya','Contoh jawab'],
+   ['なんじ','jam berapa','ろくじです'],['なんじから なんじまで','dari jam berapa sampai jam berapa','くじから ごじまでです'],['なんようび','hari apa','もくようびです']]],
+  d:'Kalimat jam buka tanpa kata kerja: ditutup です.',
+  f:'Memberi tahu atau menanyakan jam buka bank, kantor pos, perpustakaan, toko, dan sejenisnya.',
+  c:'Sebut tempatnya, lalu dari jam berapa sampai jam berapa, tutup dengan です. Tidak ada kata kerja di sini. Tanya: ぎんこうは なんじから なんじまでですか。',
+  r:'<n>tempat</n> <x>は</x> <n>jam</n> <x>から</x> <n>jam</n> <x>までです</x>',
+  b:[['Tempat','bank','ぎんこう'],['Mulai','dari jam 9','くじ'],['Selesai','sampai jam 3','さんじ']],
+  q:{j:'ぎんこう:n,は:x,なんじ:n,から:x,なんじ:n,まで:x,ですか。:x',a:'Bank buka dari jam berapa sampai jam berapa?',ans:[['Dari jam 9 sampai jam 3.','くじ:n,から:x,さんじ:n,まで:x,です。:x']]}}),
+K('Menyambung dua benda: ～と (“dan”)',
+ '<n>KB1</n> <x>と</x> <n>KB2</n>','Libur hari Sabtu dan hari Minggu.','やすみ:yasumi:n,は:wa:x,どようび:doyōbi:n,と:to:x,にちようび:nichiyōbi:n,です。:desu:x',
+ [['Besok dan lusa libur.','あした:ashita:n,と:to:x,あさって:asatte:n,は:wa:x,やすみ:yasumi:n,です。:desu:x'],['Bank dan kantor pos libur hari Minggu.','ぎんこう:ginkō:n,と:to:x,ゆうびんきょく:yūbinkyoku:n,は:wa:x,にちようび:nichiyōbi:n,が:ga:x,やすみ:yasumi:n,です。:desu:x']],
+ {d:'Kata kecil yang menyambung dua kata benda, artinya “dan”.',
+  f:'Menyebut dua hal sekaligus, misalnya dua hari atau dua tempat.',
+  c:'Taruh と di antara dua kata benda: A と B. Hanya untuk kata benda, tidak untuk menyambung kalimat atau kata kerja. Nanti di Bab 5, と juga dipakai untuk “bersama” (ともだちと かえります).',
+  r:'<n>kata benda</n> <x>と</x> <n>kata benda</n>',
+  b:[['Benda 1','Sabtu','どようび'],['Penyambung','dan','と'],['Benda 2','Minggu','にちようび']]}),
+K('Minta setuju: ～ね',
+ '<n>kalimat</n><x>です</x><x>ね</x>','Repot ya.','たいへん:taihen:an,です:desu:x,ね。:ne:x',
+ [['Sekarang jam 7, ya.','いま:ima:n,しちじ:shichiji:n,です:desu:x,ね。:ne:x'],['Besok libur, ya.','あした:ashita:n,は:wa:x,やすみ:yasumi:n,です:desu:x,ね。:ne:x']],
+ {d:'Satu huruf kecil di akhir kalimat yang artinya “ya / kan”.',
+  f:'Minta teman bicara setuju, memastikan sesuatu, atau menunjukkan rasa simpati.',
+  c:'Taruh ね di paling belakang, setelah です atau ます. Naikkan nada sedikit kalau kamu memastikan sesuatu. Kalau mau bertanya sungguhan, tetap pakai か, bukan ね.',
+  r:'<n>kalimat</n> <x>ね</x>',
+  b:[['Keadaan','repot','たいへん'],['Penutup','adalah (sopan)','です'],['Minta setuju','ya / kan','ね']]})
+];
+D[3][1]=PRE.map(function(q){return {f:q.f,a:q.a,w:P(q.w)}}).concat(D[3][1],POST.map(function(q){return {f:q.f,a:q.a,w:P(q.w)}}));
+var nul=function(a){return a.map(function(){return undefined})},emp=function(a){return a.map(function(){return ''})};
+TT[3]=PRE.map(function(q){return q.t}).concat(TT[3],POST.map(function(q){return q.t}));
+EX[3]=PRE.map(function(q){return q.ex}).concat(EX[3]||[],POST.map(function(q){return q.ex}));
+if(AR[3])AR[3]=nul(PRE).concat(AR[3],nul(POST));
+if(M[3])M[3]=emp(PRE).concat(M[3],emp(POST));
+PEL[3]=PRE.map(function(q){return q.pe}).concat(PEL[3]||[],POST.map(function(q){return q.pe}));
+})();
+/*BAB123: Minna Bab 1-3 dilengkapi (v.112). Pola baru ditaruh SESUDAH pola lama lewat add(i,N): D[i][1], TT, EX, AR, M, PEL harus sejajar per pola.*/
+(function(){
+var K=function(t,f,a,w,ex,pe){return {t:t,f:f,a:a,w:w,ex:ex,pe:pe}};
+TG['じゃ']='kalau begitu';TG['ください']='tolong beri';TG['はじめまして']='salam kenal';TG['どうぞ']='mohon';TG['よろしく']='bantuan';TG['そうじゃ ありません']='bukan begitu';
+function add(i,N){
+var n0=D[i][1].length;
+if(AR[i])while(AR[i].length<n0)AR[i].push(undefined);
+if(M[i])while(M[i].length<n0)M[i].push('');
+D[i][1]=D[i][1].concat(N.map(function(q){return {f:q.f,a:q.a,w:P(q.w)}}));
+TT[i]=TT[i].concat(N.map(function(q){return q.t}));
+EX[i]=(EX[i]||[]).concat(N.map(function(q){return q.ex}));
+if(AR[i])AR[i]=AR[i].concat(N.map(function(){return undefined}));
+if(M[i])M[i]=M[i].concat(N.map(function(){return ''}));
+PEL[i]=(PEL[i]||[]).concat(N.map(function(q){return q.pe}));
+}
+/* ===== Bab 1 ===== */
+add(0,[
+K('Tanya orang: だれ / どなた',
+ '<x>あの</x> <n>KB-orang</n> <x>は</x> <n>だれ</n> <x>ですか</x>','Orang itu siapa?','あの:ano:x,ひと:hito:n,は:wa:x,だれ:dare:n,ですか。:desuka:x',
+ [['Orang itu siapa? (sopan)','あの:ano:x,かた:kata:n,は:wa:x,どなた:donata:n,ですか。:desuka:x'],['Orang itu Miller.','あの:ano:x,ひと:hito:n,は:wa:x,ミラーさん:Mirā san:n,です。:desu:x']],
+ {t:['Biasa dan sopan',[['Biasa','Sopan','Artinya'],
+   ['<x>だれ</x>⟦dare⟧','<x>どなた</x>⟦donata⟧','siapa'],
+   ['あの ひと⟦ano hito⟧','<x>あの かた</x>⟦ano kata⟧','orang itu'],
+   ['なんさい⟦nansai⟧','<x>おいくつ</x>⟦oikutsu⟧','umur berapa']]],
+  d:'Cara bertanya “siapa” untuk menanyakan orang.',
+  f:'Menanyakan siapa seseorang.',
+  c:'Taruh だれ di tempat nama orangnya. Urutan kalimat tidak berubah. Kalau orangnya lebih tua atau belum kamu kenal, pakai どなた dan あの かた yang lebih sopan. Jawab dengan menyebut namanya: あの ひとは ミラーさんです。 Nama orang lain diberi さん, tetapi nama sendiri tidak.',
+  r:'<x>あの</x> <n>orang</n> <x>は</x> <n>だれ / どなた</n> <x>ですか</x>',
+  b:[['Penunjuk','itu','あの'],['Orang','orang','ひと'],['Kata tanya','siapa','だれ']],
+  q:{j:'あの:x,かた:n,は:x,どなた:n,ですか。:x',a:'Orang itu siapa? (sopan)',ans:[['Itu Tanaka.','あの:x,かた:n,は:x,たなかさん:n,です。:x']]}}),
+K('Bilang umur: ～さい',
+ '<n>KB</n> <x>は</x> <n>KB-umur</n> <x>です</x>','Saya berumur 25 tahun.','わたし:watashi:n,は:wa:x,にじゅうごさい:nijūgosai:n,です。:desu:x',
+ [['Tanaka berumur 40 tahun.','たなかさん:Tanaka san:n,は:wa:x,よんじゅっさい:yonjussai:n,です。:desu:x'],['Miller berumur 28 tahun.','ミラーさん:Mirā san:n,は:wa:x,にじゅうはっさい:nijūhassai:n,です。:desu:x'],['Yamada berumur 20 tahun.','やまださん:Yamada san:n,は:wa:x,はたち:hatachi:n,です。:desu:x']],
+ {t:['Umur 1 sampai 10 dan 20 tahun',[['Umur','Dibaca','Catatan'],
+   ['1','<x>いっさい</x>⟦issai⟧','bunyi っ'],['2','にさい⟦nisai⟧',''],['3','さんさい⟦sansai⟧',''],['4','よんさい⟦yonsai⟧',''],
+   ['5','ごさい⟦gosai⟧',''],['6','ろくさい⟦rokusai⟧',''],['7','ななさい⟦nanasai⟧',''],['8','<x>はっさい</x>⟦hassai⟧','bunyi っ'],
+   ['9','きゅうさい⟦kyūsai⟧',''],['10','<x>じゅっさい</x>⟦jussai⟧','bunyi っ'],['11','じゅういっさい⟦jūissai⟧','puluhan + angka + さい'],
+   ['20','<x>はたち</x>⟦hatachi⟧','khusus, tanpa さい']]],
+  d:'Cara menyebut umur: angka lalu さい.',
+  f:'Memberi tahu umurmu atau umur orang lain.',
+  c:'Sebut angkanya, lalu tambahkan さい. Beberapa bunyi berubah: 1 tahun = いっさい, 8 tahun = はっさい, 10 tahun = じゅっさい. Khusus 20 tahun dibaca はたち dan tidak memakai さい. Tutup kalimat dengan です.',
+  r:'<n>orang</n> <x>は</x> <n>angka</n><x>さい</x> <x>です</x>',
+  b:[['Yang dibicarakan','saya','わたし'],['Umur','25 tahun','にじゅうごさい']],
+  q:{j:'たなかさん:n,は:x,なんさい:n,ですか。:x',a:'Berapa umur Tanaka?',ans:[['40 tahun.','よんじゅっさい:n,です。:x']]}}),
+K('Tanya umur: なんさい / おいくつ',
+ '<n>KB</n> <x>は</x> <n>なんさい</n> <x>ですか</x>','Berapa umur Miller?','ミラーさん:Mirā san:n,は:wa:x,なんさい:nansai:n,ですか。:desuka:x',
+ [['Berapa umur Yamada? (sopan)','やまださん:Yamada san:n,は:wa:x,おいくつ:oikutsu:n,ですか。:desuka:x'],['Berapa umur Anda?','あなた:anata:n,は:wa:x,なんさい:nansai:n,ですか。:desuka:x']],
+ {t:['Dua cara bertanya umur',[['Kata tanya','Dipakai untuk','Contoh jawab'],
+   ['<x>なんさい</x>⟦nansai⟧','teman sebaya, anak-anak','《にじゅうはっさいです。|Umurnya 28 tahun.》'],
+   ['<x>おいくつ</x>⟦oikutsu⟧','orang yang lebih tua atau baru dikenal (sopan)','《よんじゅっさいです。|Umurnya 40 tahun.》']]],
+  d:'Dua cara menanyakan umur seseorang.',
+  f:'Menanyakan berapa umur seseorang.',
+  c:'Taruh なんさい di tempat angka umur, lalu tambahkan か. おいくつ lebih sopan daripada なんさい, jadi pakai おいくつ untuk orang yang lebih tua atau yang baru kamu kenal. Jawab dengan angka, さい, dan です: にじゅうはっさいです。',
+  r:'<n>orang</n> <x>は</x> <n>なんさい / おいくつ</n> <x>ですか</x>',
+  b:[['Orang','Miller','ミラーさん'],['Kata tanya','umur berapa','なんさい']],
+  q:{j:'あなた:n,は:x,おいくつ:n,ですか。:x',a:'Berapa umur Anda? (sopan)',ans:[['Saya 20 tahun.','わたし:n,は:x,はたち:n,です。:x']]}}),
+K('Perkenalan diri: はじめまして ～です',
+ '<x>はじめまして</x> <n>わたし</n> <x>は</x> <n>KB-nama</n> <x>です</x> <x>どうぞ よろしく</x>','Salam kenal. Saya Miller. Mohon bantuannya.','はじめまして。:hajimemashite:x,わたし:watashi:n,は:wa:x,ミラー:Mirā:n,です。:desu:x,どうぞ:dōzo:x,よろしく。:yoroshiku:x',
+ [['Salam kenal. Saya Santos. Mohon bantuannya.','はじめまして。:hajimemashite:x,わたし:watashi:n,は:wa:x,サントス:Santosu:n,です。:desu:x,どうぞ:dōzo:x,よろしく。:yoroshiku:x'],['Saya Tanaka. Mohon bantuannya.','わたし:watashi:n,は:wa:x,たなか:Tanaka:n,です。:desu:x,どうぞ:dōzo:x,よろしく。:yoroshiku:x']],
+ {d:'Rangkaian kalimat tetap saat pertama kali berkenalan.',
+  f:'Memperkenalkan diri kepada orang yang baru kamu temui.',
+  c:'Mulai dengan はじめまして (salam kenal, hanya diucapkan saat pertama bertemu). Sebut namamu dengan わたしは ～です. Tutup dengan どうぞ よろしく, atau どうぞ よろしく おねがいします yang lebih sopan. Jangan tambahkan さん di belakang namamu sendiri.',
+  r:'<x>はじめまして</x> <n>わたし</n> <x>は</x> <n>nama</n> <x>です</x> <x>どうぞ よろしく</x>',
+  b:[['Salam','salam kenal','はじめまして'],['Nama','Miller','ミラー'],['Penutup','mohon bantuannya','よろしく']]})
+]);
+/* ===== Bab 2 ===== */
+add(1,[
+K('Tanya nama benda: ～は なんですか',
+ '<n>KT</n> <x>は</x> <n>なん</n> <x>ですか</x>','Ini apa?','これ:kore:n,は:wa:x,なん:nan:n,ですか。:desuka:x',
+ [['Itu apa?','それ:sore:n,は:wa:x,なん:nan:n,ですか。:desuka:x'],['Itu (di sana) apa?','あれ:are:n,は:wa:x,なん:nan:n,ですか。:desuka:x']],
+ {t:['Kata tunjuk berubah saat dijawab',[['Penanya bilang','Penjawab bilang','Sebabnya'],
+   ['<x>これ</x>⟦kore⟧','<x>それ</x>⟦sore⟧','benda dekat penanya'],
+   ['<x>それ</x>⟦sore⟧','<x>これ</x>⟦kore⟧','benda dekat penjawab'],
+   ['<x>あれ</x>⟦are⟧','<x>あれ</x>⟦are⟧','benda jauh dari keduanya']]],
+  d:'Cara bertanya “ini atau itu apa?”.',
+  f:'Menanyakan nama sebuah benda.',
+  c:'Taruh なん di tempat nama bendanya, lalu tambahkan か. Urutan kata tidak berubah. Ini bukan pertanyaan ya atau tidak, jadi jawab langsung dengan nama bendanya, tanpa はい atau いいえ. Kata tunjuk berubah saat menjawab: kalau ditanya それは なんですか, jawab これは ～です。',
+  r:'<n>kata tunjuk</n> <x>は</x> <n>なん</n> <x>ですか</x>',
+  b:[['Kata tunjuk','ini','これ'],['Kata tanya','apa','なん']],
+  q:{j:'それ:n,は:x,なん:n,ですか。:x',a:'Itu apa?',ans:[['Ini majalah.','これ:n,は:x,ざっし:n,です。:x']]}}),
+K('Jawab ya atau bukan: そうです / そうじゃ ありません',
+ '<x>はい、そうです</x> / <x>いいえ、そうじゃ ありません</x>','Ya, benar.','はい、:hai:x,そうです。:sō desu:x',
+ [['Bukan.','いいえ、:iie:x,そうじゃ ありません。:sō ja arimasen:x'],['Bukan, salah.','いいえ、:iie:x,ちがいます。:chigaimasu:x']],
+ {t:['Satu pertanyaan, dua jawaban',[['Pertanyaan','Ya','Tidak'],
+   ['《これは ほんですか。|Apakah ini buku?》','〔はい、そうです〕','〔いいえ、そうじゃ ありません〕'],
+   ['《それは かさですか。|Apakah itu payung?》','〔ええ、そうです〕','〔いいえ、ちがいます〕']]],
+  d:'Jawaban singkat untuk pertanyaan ya atau tidak.',
+  f:'Membenarkan atau menyangkal pertanyaan berakhiran ですか.',
+  c:'Kalau tebakan penanya benar, jawab はい、そうです (ya, benar). Kalau salah, jawab いいえ、そうじゃ ありません (bukan begitu) atau いいえ、ちがいます (salah). Dalam percakapan santai, はい boleh diganti ええ. Setelah いいえ, lanjutkan dengan jawaban yang benar: いいえ、ちがいます。これは ざっしです。',
+  r:'<x>はい、そうです</x> / <x>いいえ、そうじゃ ありません</x>',
+  b:[['Jawaban ya','ya','はい'],['Membenarkan','benar','そうです']],
+  q:{j:'それ:n,は:x,かさ:n,ですか。:x',a:'Apakah itu payung?',ans:[['Ya, benar.','はい、:x,そうです。:x'],['Bukan. Ini kamus.','いいえ、:x,そうじゃ ありません。:x,これ:n,は:x,じしょ:n,です。:x']]}}),
+K('Tanya pemilik: ～は だれの ですか',
+ '<n>KT</n> <x>は</x> <n>だれ</n><x>の</x> <n>KB</n> <x>ですか</x>','Ini payung siapa?','これ:kore:n,は:wa:x,だれ:dare:n,の:no:x,かさ:kasa:n,ですか。:desuka:x',
+ [['Tas itu milik siapa?','その:sono:x,かばん:kaban:n,は:wa:x,だれ:dare:n,の:no:x,ですか。:desuka:x'],['Itu buku siapa?','あれ:are:n,は:wa:x,だれ:dare:n,の:no:x,ほん:hon:n,ですか。:desuka:x']],
+ {d:'Cara bertanya benda ini milik siapa.',
+  f:'Menanyakan pemilik sebuah benda.',
+  c:'Taruh だれ di tempat nama pemilik, lalu tambahkan の. Bendanya boleh disebut (だれの かさ) atau dilewati (だれの). Jawab dengan の juga: わたしの かさです atau わたしのです。 Kata tunjuk berubah saat menjawab, sama seperti pada なんですか.',
+  r:'<n>kata tunjuk</n> <x>は</x> <n>だれ</n><x>の</x> <n>benda</n> <x>ですか</x>',
+  b:[['Kata tunjuk','ini','これ'],['Kata tanya','siapa','だれ'],['Penghubung','milik','の'],['Benda','payung','かさ']],
+  q:{j:'これ:n,は:x,だれ:n,の:x,かさ:n,ですか。:x',a:'Ini payung siapa?',ans:[['Itu payung saya.','それ:n,は:x,わたし:n,の:x,かさ:n,です。:x']]}})
+]);
+/* ===== Bab 3 ===== */
+add(2,[
+K('Tanya buatan mana atau jenis apa: どこの / なんの',
+ '<n>KT</n> <x>は</x> <n>どこ</n><x>の</x> <n>KB</n> <x>ですか</x>','Ini mobil buatan mana?','これ:kore:n,は:wa:x,どこ:doko:n,の:no:x,くるま:kuruma:n,ですか。:desuka:x',
+ [['Itu jam buatan mana?','それ:sore:n,は:wa:x,どこ:doko:n,の:no:x,とけい:tokei:n,ですか。:desuka:x'],['Itu buku apa? (tentang apa)','それ:sore:n,は:wa:x,なん:nan:n,の:no:x,ほん:hon:n,ですか。:desuka:x'],['Ini mobil Jepang.','これ:kore:n,は:wa:x,にほん:Nihon:n,の:no:x,くるま:kuruma:n,です。:desu:x']],
+ {t:['Tiga kata tanya dengan の',[['Kata tanya','Artinya','Contoh jawab'],
+   ['<x>どこの</x>⟦doko no⟧','buatan mana, dari negara atau perusahaan mana','《にほんの くるまです。|Mobil Jepang.》'],
+   ['<x>なんの</x>⟦nan no⟧','tentang apa, jenis apa','《にほんごの ほんです。|Buku bahasa Jepang.》'],
+   ['<x>だれの</x>⟦dare no⟧','milik siapa','《わたしのです。|Punya saya.》']]],
+  d:'Cara bertanya buatan mana atau jenis apa sebuah benda.',
+  f:'Menanyakan negara atau perusahaan pembuat, juga jenis atau isi suatu benda.',
+  c:'Taruh どこ atau なん di depan の, lalu sebut bendanya. どこの artinya “buatan mana” (negara atau perusahaan), なんの artinya “tentang apa” atau “jenis apa”. Jawab dengan nama negaranya lalu の lalu bendanya: にほんの くるま。',
+  r:'<n>kata tunjuk</n> <x>は</x> <n>どこ / なん</n><x>の</x> <n>benda</n> <x>ですか</x>',
+  b:[['Kata tunjuk','ini','これ'],['Kata tanya','mana','どこ'],['Penghubung','dari','の'],['Benda','mobil','くるま']],
+  q:{j:'これ:n,は:x,どこ:n,の:x,くるま:n,ですか。:x',a:'Ini mobil buatan mana?',ans:[['Mobil Jepang.','にほん:n,の:x,くるま:n,です。:x']]}}),
+K('Tanya harga: ～は いくらですか',
+ '<n>KB</n> <x>は</x> <n>いくら</n> <x>ですか</x>','Ini berapa harganya?','これ:kore:n,は:wa:x,いくら:ikura:n,ですか。:desuka:x',
+ [['Berapa harga sepatu itu?','その:sono:x,くつ:kutsu:n,は:wa:x,いくら:ikura:n,ですか。:desuka:x'],['Berapa harga dasi itu?','あの:ano:x,ネクタイ:nekutai:n,は:wa:x,いくら:ikura:n,ですか。:desuka:x'],['Ini 500 yen.','これ:kore:n,は:wa:x,ごひゃくえん:gohyakuen:n,です。:desu:x']],
+ {d:'Cara bertanya harga.',
+  f:'Menanyakan harga barang di toko.',
+  c:'Sebut barangnya, lalu pakai いくら sebagai kata tanya. Jawabannya angka diikuti えん (yen): これは ごひゃくえんです。 Urutan katanya sama dengan kalimat です biasa.',
+  r:'<n>barang</n> <x>は</x> <n>いくら</n> <x>ですか</x>',
+  b:[['Barang','ini','これ'],['Penanda topik','(penanda topik)','は'],['Kata tanya','berapa harga','いくら']],
+  q:{j:'これ:n,は:x,いくら:n,ですか。:x',a:'Ini berapa harganya?',ans:[['Itu 800 yen.','それ:n,は:x,はっぴゃくえん:n,です。:x']]}}),
+K('Bilang harga: bilangan 100 sampai 10.000',
+ '<n>KB</n> <x>は</x> <n>KB-harga</n> <x>です</x>','Ini 300 yen.','これ:kore:n,は:wa:x,さんびゃくえん:sanbyaku en:n,です。:desu:x',
+ [['Itu 1.500 yen.','それ:sore:n,は:wa:x,せんごひゃくえん:sen gohyaku en:n,です。:desu:x'],['Anggur itu 3.800 yen.','その:sono:x,ワイン:wain:n,は:wa:x,さんぜんはっぴゃくえん:sanzen happyaku en:n,です。:desu:x'],['Tas itu 12.000 yen.','あの:ano:x,かばん:kaban:n,は:wa:x,いちまんにせんえん:ichiman nisen en:n,です。:desu:x']],
+ {t:['Ratusan dan ribuan',[['Angka depan','～ひゃく (ratus)','～せん (ribu)'],
+   ['1','ひゃく⟦hyaku⟧','せん⟦sen⟧'],
+   ['2','にひゃく⟦nihyaku⟧','にせん⟦nisen⟧'],
+   ['3','<x>さんびゃく</x>⟦sanbyaku⟧','<x>さんぜん</x>⟦sanzen⟧'],
+   ['4','よんひゃく⟦yonhyaku⟧','よんせん⟦yonsen⟧'],
+   ['5','ごひゃく⟦gohyaku⟧','ごせん⟦gosen⟧'],
+   ['6','<x>ろっぴゃく</x>⟦roppyaku⟧','ろくせん⟦rokusen⟧'],
+   ['7','ななひゃく⟦nanahyaku⟧','ななせん⟦nanasen⟧'],
+   ['8','<x>はっぴゃく</x>⟦happyaku⟧','<x>はっせん</x>⟦hassen⟧'],
+   ['9','きゅうひゃく⟦kyūhyaku⟧','きゅうせん⟦kyūsen⟧'],
+   ['10.000','<x>いちまん</x>⟦ichiman⟧','selalu pakai いち']]],
+  d:'Cara menyebut uang dari ratusan sampai puluhan ribu yen.',
+  f:'Memberi tahu atau memahami harga barang.',
+  c:'Ratusan memakai ひゃく, ribuan memakai せん, dan puluhan ribu memakai まん. Angka 1 tidak disebut di depan ひゃく dan せん (100 = ひゃく, 1.000 = せん), tetapi 10.000 harus いちまん. Beberapa bunyi berubah: 300 = さんびゃく, 600 = ろっぴゃく, 800 = はっぴゃく, 3.000 = さんぜん, 8.000 = はっせん. Untuk angka gabungan, baca dari yang terbesar: 2.500 = にせん ごひゃく, 12.000 = いちまん にせん. Akhiri dengan えん (yen).',
+  r:'<n>barang</n> <x>は</x> <n>angka</n><x>えん</x> <x>です</x>',
+  b:[['Barang','ini','これ'],['Harga','300 yen','さんびゃくえん']],
+  q:{j:'この:x,ネクタイ:n,は:x,いくら:n,ですか。:x',a:'Berapa harga dasi ini?',ans:[['2.500 yen.','にせんごひゃくえん:n,です。:x']]}}),
+K('Minta barang: ～を ください',
+ '<n>KB</n> <x>を</x> <x>ください</x>','Tolong beri saya ini.','これ:kore:n,を:o:x,ください。:kudasai:x',
+ [['Tolong beri saya itu.','それ:sore:n,を:o:x,ください。:kudasai:x'],['Tolong beri saya anggur ini.','この:kono:x,ワイン:wain:n,を:o:x,ください。:kudasai:x'],['Kalau begitu, tolong beri saya ini.','じゃ、:ja:x,これ:kore:n,を:o:x,ください。:kudasai:x']],
+ {d:'Cara meminta barang dengan sopan.',
+  f:'Meminta barang saat berbelanja, biasanya setelah menanyakan harga.',
+  c:'Sebut barangnya, tambahkan を (dibaca “o”), lalu ください. Cocok dipakai sesudah tanya いくら: これは いくらですか。 じゃ、これを ください。 Kata じゃ di depan artinya “kalau begitu”. Partikel を akan dijelaskan lebih lengkap di Bab 6.',
+  r:'<n>barang</n> <x>を</x> <x>ください</x>',
+  b:[['Barang','ini','これ'],['Penanda objek','(penanda objek)','を'],['Permintaan','tolong beri','ください']],
+  q:{j:'これ:n,は:x,せんえん:n,です。:x',a:'Ini 1.000 yen.',ans:[['Kalau begitu, tolong beri saya ini.','じゃ、:x,これ:n,を:x,ください。:x']]}}),
+K('Bilang lantai: ～かい, なんがい',
+ '<n>KB-tempat</n> <x>は</x> <n>KB-lantai</n><x>かい</x> <x>です</x>','Kantin ada di lantai 1.','しょくどう:shokudō:n,は:wa:x,いっかい:ikkai:n,です。:desu:x',
+ [['Toilet ada di lantai 3.','トイレ:toire:n,は:wa:x,さんがい:sangai:n,です。:desu:x'],['Kantor ada di lantai 5.','じむしょ:jimusho:n,は:wa:x,ごかい:gokai:n,です。:desu:x'],['Counter penjualan ada di lantai berapa?','うりば:uriba:n,は:wa:x,なんがい:nangai:n,ですか。:desuka:x']],
+ {t:['Lantai 1 sampai 10',[['Lantai','Dibaca','Catatan'],
+   ['1','<x>いっかい</x>⟦ikkai⟧','bunyi っ'],['2','にかい⟦nikai⟧',''],['3','<x>さんがい</x>⟦sangai⟧','かい jadi がい'],['4','よんかい⟦yonkai⟧',''],
+   ['5','ごかい⟦gokai⟧',''],['6','<x>ろっかい</x>⟦rokkai⟧','bunyi っ'],['7','ななかい⟦nanakai⟧',''],['8','<x>はっかい</x>⟦hakkai⟧','bunyi っ'],
+   ['9','きゅうかい⟦kyūkai⟧',''],['10','<x>じゅっかい</x>⟦jukkai⟧','bunyi っ'],['berapa','<x>なんがい</x>⟦nangai⟧','kata tanya']]],
+  d:'Cara menyebut nomor lantai: angka lalu かい.',
+  f:'Memberi tahu atau menanyakan di lantai berapa sebuah tempat.',
+  c:'Sebut angkanya, lalu tambahkan かい. Bunyinya berubah pada lantai 1, 3, 6, 8, dan 10, jadi hafalkan dari tabel. Untuk bertanya pakai なんがい: うりばは なんがいですか。 Jawab dengan nomor lantai dan です.',
+  r:'<n>tempat</n> <x>は</x> <n>angka</n><x>かい</x> <x>です</x>',
+  b:[['Tempat','kantin','しょくどう'],['Lantai','lantai 1','いっかい']],
+  q:{j:'じむしょ:n,は:x,なんがい:n,ですか。:x',a:'Kantor ada di lantai berapa?',ans:[['Di lantai 5.','ごかい:n,です。:x']]}})
+]);
+})();
+
 var h='<div class="lg"><div class="kk"><n1>KB1</n1><n2>KB2</n2><span>kata benda</span><v>KK</v><span>kata kerja</span><ai>KS-i</ai><an>KS-na</an><span>kata sifat</span><x>merah</x><span>bagian tetap</span></div><div class="ks">KT = kata tunjuk (これ, それ, あれ), KT-tempat = ここ, そこ, あそこ. Label kecil di bawah kata menunjukkan perannya. Terjemahan Indonesia ikut diberi warna yang sama.</div></div>';
 D.forEach(function(l,i){h+='<section data-b="'+i+'"><h2>'+l[0]+'</h2>'+(VO[i]?VT(VO[i],i):'')+PXW(i);l[1].forEach(function(p,j){var pq=p.w?p:((PEL[i]||[])[j]?PEC(p):0);if(pq){h+=RN2(pq,TT[i][j],(EX[i]||[])[j],(AR[i]||[])[j],(PEL[i]||[])[j]);return}h+='<div class="p"><div class="ti">'+TT[i][j]+'</div><div class="f">'+F(p[0])+(p[4]?'':' <span class="m">→ '+M[i][j]+'</span>')+'</div>'+BKO(p)+(p[4]?'<div class="bd">'+p[4]+'</div>':'')+'</div>'});h+=REK(i)+BKH(i);h+='</section>';});
 R.getElementById('app').innerHTML=h;R.getElementById('app').addEventListener('click',async function(ev){var t=ev.target,b=t&&t.closest?t.closest('.bkb,.bkx'):null,d=b&&b.closest('.bk');if(!d)return;var i=+d.dataset.i,m=mnS(),key=''+i,L=(m.bk=m.bk||{},m.bk[key]=bkL(i));if(b.classList.contains('bkb')){var jt=d.querySelector('.bkj').value.trim(),at=d.querySelector('.bka').value.trim(),au=0;if(!jt&&!at)return;if(!jt){var hn=d.querySelector('.bkh'),ol=b.textContent;b.disabled=true;b.textContent='Menerjemahkan…';try{jt=await bkTr(at);au=1}catch(e){b.disabled=false;b.textContent=ol;hn.textContent='Gagal menerjemahkan (perlu internet). Coba lagi, atau isi kolom Jepang sendiri.';return}}L.push({j:jt,a:at,auto:au})}else{L.splice(+b.dataset.k,1)}if(!L.length)delete m.bk[key];save();d.outerHTML=BKH(i,1)});(function(){var f=document.createElement('button');f.className='bkfab';f.type='button';f.textContent='＋ Contoh buku';f.onclick=function(){var sec=Array.from(R.querySelectorAll('section')).filter(function(x){return !x.hidden})[0];if(!sec)return;var L=Array.from(sec.querySelectorAll('.bk')),d=L.filter(function(x){return x.getBoundingClientRect().bottom>90})[0]||L[0];if(!d)return;d.open=true;d.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){var a=d.querySelector('.bka');if(a)a.focus({preventScroll:true})},350)};B.appendChild(f)})();
