@@ -64,6 +64,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-19.116: Kuis Gambar huruf: jenis huruf lebih mudah dikenali. Lencana besar ひ HIRAGANA (biru, melengkung) atau カ KATAKANA (oranye, bersudut) di atas romaji, bingkai kartu dan kanvas ikut berwarna, label jenis huruf menempel di pojok kanvas, judul kanvas dan hasil jawaban menyebut jenis huruf. Di HP banner penjelasan lama disembunyikan agar kanvas tetap luas.
 - 2026-12-17.115: Minna Bab 6 +2 pola, Bab 8 +4 pola, Bab 11 +1 pola (だけ), kosakata Bab 14 ditambah; item 15 sebagian.
 - 2026-12-17.114: kosakata Bab 13, 15, 17, 20, 24, 25 ditambah (item 16 sebagian).
 - 2026-12-17.113: Minna Bab 5 +4 pola (bulan, tanggal, いつ dan kata waktu, ulang tahun), kosakata Bab 5 bertambah. Item 13 selesai.
@@ -170,7 +171,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-17.115"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-19.116"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -979,6 +980,35 @@ h1 .g{white-space:nowrap}
   .pg-streak small{font-size:.8rem;line-height:1.35;max-width:22ch}
   .pg-streak>div:nth-child(2){min-width:0}
   .pg-side{flex:none;white-space:nowrap}
+}
+</style>
+<style id="kana-script-clear">
+/* v.116: jenis huruf (hiragana/katakana) dibuat sangat jelas di kuis Gambar huruf: lencana besar, bingkai kartu + kanvas berwarna, label di kanvas. Biru = hiragana, oranye = katakana. */
+.sk-badge{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 8px;padding:8px 14px;border-radius:16px;border:3px solid;color:#fff;animation:skpop .45s ease-out}
+.sk-badge i{font-style:normal;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-size:2.1rem;line-height:1;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95)}
+.sk-badge span{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.sk-badge b{font-size:1.45rem;letter-spacing:.09em;line-height:1.1}
+.sk-badge small{font-size:.82rem;opacity:.95}
+.sk-badge.h{background:#2563eb;border-color:#1d4ed8}.sk-badge.h i{color:#1d4ed8}
+.sk-badge.k{background:#ea580c;border-color:#c2410c}.sk-badge.k i{color:#c2410c}
+.tc.sk-h{border:3px solid #3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.tc.sk-k{border:3px solid #f97316;box-shadow:0 0 0 4px rgba(249,115,22,.2)}
+.tc.sk-h .tgw{color:#2563eb}.tc.sk-k .tgw{color:#ea580c}
+.tc.sk-h .hw-stage{border:3px solid #3b82f6;background:linear-gradient(rgba(59,130,246,.09),rgba(59,130,246,.09)),var(--card)}
+.tc.sk-k .hw-stage{border:3px solid #f97316;background:linear-gradient(rgba(249,115,22,.1),rgba(249,115,22,.1)),var(--card)}
+.tc .hw-stage::before{content:attr(data-sk);position:absolute;top:6px;left:6px;z-index:3;pointer-events:none;font-weight:800;font-size:.78rem;letter-spacing:.08em;padding:3px 10px;border-radius:999px;color:#fff;font-family:"Noto Sans JP",system-ui,sans-serif}
+.tc.sk-h .hw-stage::before{background:#2563eb}.tc.sk-k .hw-stage::before{background:#ea580c}
+.sk-w{padding:1px 8px;border-radius:999px;color:#fff;letter-spacing:.06em}.sk-w.h{background:#2563eb}.sk-w.k{background:#ea580c}
+@keyframes skpop{0%{transform:scale(.8);opacity:.2}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sk-badge{animation:none}}
+html[data-rm="1"] .sk-badge{animation:none}
+@media (max-width:700px){
+ body.kana-draw-active .tg .scb{display:none!important}
+ body.kana-draw-active .tg .sk-badge{flex:0 0 auto;margin:2px 0;padding:5px 10px;gap:9px;border-width:2px}
+ body.kana-draw-active .tg .sk-badge i{font-size:1.5rem;width:2.2rem;height:2.2rem}
+ body.kana-draw-active .tg .sk-badge b{font-size:1.15rem}
+ body.kana-draw-active .tg .sk-badge small{font-size:.72rem}
+ body.kana-draw-active .tg>.tc.sk-h,body.kana-draw-active .tg>.tc.sk-k{border-width:3px!important}
 }
 </style>
 </head><body><!-- Kursus Kana · dibuat oleh Altrax · github.com/Altrax10 --><main>
@@ -3552,9 +3582,9 @@ function charDrawGame(chars,title,back,fin,nav){
       if(nav){const r=document.createElement('div');r.className='row qn';r.style.cssText='justify-content:center;margin-top:12px';r.innerHTML=`<button class="btn alt" id="wlp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="wln"${nav.next?'':' disabled'}>${nav.next?'Pelajaran berikutnya ›':'Pelajaran terakhir'}</button>`;A.appendChild(r);if(nav.prev)r.querySelector('#wlp').onclick=nav.prev;if(nav.next)r.querySelector('#wln').onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}
       return}
     document.body.classList.add('kana-draw-active');
-    const v=q[0];let strokes=[],drawing=false,current=null,shown=false;
-    A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title,n-q.length)}<div class="tc"><div class="tl">${title}</div><div class="tgw" style="font-size:2.2rem">${v.r}</div>${ambHint(v)}<div class="scb ${kScr(v.k)=='katakana'?'k':'h'}"><b>${kScr(v.k)=='katakana'?'カ KATAKANA':'ひ HIRAGANA'}</b><span>Gambar huruf <b>${kScr(v.k)}</b> untuk bunyi “${v.r}”. ${kScr(v.k)=='katakana'?'Katakana bentuknya bersudut dan tegas, dipakai untuk kata serapan dan nama asing, misalnya コーヒー (kopi).':'Hiragana bentuknya melengkung dan lembut, dipakai untuk kata asli Jepang dan akhiran kata, misalnya ありがとう.'}</span></div>
-      <div class="hw-wrap"><div class="hw-top"><span>✍️ Kanvas latihan huruf</span><span id="hw-count">0 goresan</span></div><div class="hw-stage" id="hw-stage" tabindex="-1"><div class="so-ul"></div><canvas id="hw-pad" tabindex="0" aria-label="Kanvas menggambar satu huruf ${kScr(v.k)}"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Undo</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${v.k}</div><div class="hw-note">${v.r} · ${kScr(v.k)} — contoh bentuk huruf yang benar</div></div><div class="hw-note">Tulis sendiri dari ingatan. Gunakan mouse atau jari pada touchscreen.</div></div>
+    const v=q[0],kt=kScr(v.k)=='katakana';let strokes=[],drawing=false,current=null,shown=false;
+    A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title,n-q.length)}<div class="tc sk-${kt?'k':'h'}"><div class="tl">${title}</div><div class="sk-badge ${kt?'k':'h'}" role="status" aria-live="polite"><i>${kt?'カ':'ひ'}</i><span><b>${kt?'KATAKANA':'HIRAGANA'}</b><small>${kt?'bersudut &amp; tegas':'melengkung &amp; lembut'}</small></span></div><div class="tgw" style="font-size:2.2rem">${v.r}</div>${ambHint(v)}<div class="scb ${kScr(v.k)=='katakana'?'k':'h'}"><b>${kScr(v.k)=='katakana'?'カ KATAKANA':'ひ HIRAGANA'}</b><span>Gambar huruf <b>${kScr(v.k)}</b> untuk bunyi “${v.r}”. ${kScr(v.k)=='katakana'?'Katakana bentuknya bersudut dan tegas, dipakai untuk kata serapan dan nama asing, misalnya コーヒー (kopi).':'Hiragana bentuknya melengkung dan lembut, dipakai untuk kata asli Jepang dan akhiran kata, misalnya ありがとう.'}</span></div>
+      <div class="hw-wrap"><div class="hw-top"><span>✍️ Gambar <b class="sk-w ${kt?'k':'h'}">${kt?'KATAKANA':'HIRAGANA'}</b></span><span id="hw-count">0 goresan</span></div><div class="hw-stage" id="hw-stage" tabindex="-1" data-sk="${kt?'カ KATAKANA':'ひ HIRAGANA'}"><div class="so-ul"></div><canvas id="hw-pad" tabindex="0" aria-label="Kanvas menggambar satu huruf ${kScr(v.k)}"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Undo</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${v.k}</div><div class="hw-note">${v.r} · ${kScr(v.k)} — contoh bentuk huruf yang benar</div></div><div class="hw-note">Tulis sendiri dari ingatan. Gunakan mouse atau jari pada touchscreen.</div></div>
       <div class="tmsg" id="msg"></div><div class="row hw-ctl" id="ctl" style="justify-content:center"><button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button></div><div id="fb"></div></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn alt" id="bk">Keluar</button></div></div>`;
     soWatch(A,v.k);const canvas=A.querySelector('#hw-pad'),ctx=canvas.getContext('2d'),msg=A.querySelector('#msg'),check=A.querySelector('#sb');
     A.querySelector('#bk').onclick=()=>{document.body.classList.remove('kana-draw-active');back()};
@@ -3568,7 +3598,7 @@ function charDrawGame(chars,title,back,fin,nav){
     A.querySelector('#hw-undo').onclick=()=>{strokes.pop();redraw();check.disabled=!strokes.length;A.querySelector('#hw-count').textContent=strokes.length+' goresan'};
     A.querySelector('#hw-show').onclick=()=>{shown=!shown;A.querySelector('#hw-ref').hidden=!shown;A.querySelector('#hw-show').textContent=shown?'🙈 Sembunyikan contoh':'👁 Lihat contoh'};
     const scrollToNext=()=>{const nx=A.querySelector('#nx');if(!nx)return;requestAnimationFrame(()=>{try{nx.scrollIntoView({block:'center',behavior:bossRM()?'auto':'smooth'})}catch(e){}})};
-    const finish=ok=>{document.body.classList.remove('kana-draw-active');if(ok){c++;q.shift()}else{x++;miss.add(v.k);q.shift()}A.querySelector('#ctl').style.display='none';msg.textContent=ok?'Bagus! Hero sedang menyerang!':'Monster menyerang balik!';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r}</b></div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;say(v.k);A.querySelector('#nx').onclick=go;if(ok)bossUp(A,n-q.length,TG,null,scrollToNext);else bossMissSync(A,n-q.length,TG,scrollToNext)};
+    const finish=ok=>{document.body.classList.remove('kana-draw-active');if(ok){c++;q.shift()}else{x++;miss.add(v.k);q.shift()}A.querySelector('#ctl').style.display='none';msg.textContent=ok?'Bagus! Hero sedang menyerang!':'Monster menyerang balik!';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r} · ${kt?'katakana':'hiragana'}</b></div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;say(v.k);A.querySelector('#nx').onclick=go;if(ok)bossUp(A,n-q.length,TG,null,scrollToNext);else bossMissSync(A,n-q.length,TG,scrollToNext)};
     check.onclick=()=>{if(!strokes.length)return;shown=true;A.querySelector('#hw-ref').hidden=false;A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.textContent='Bandingkan tulisanmu dengan contoh. Jika sudah sesuai, tekan “Sudah benar” untuk melihat hero menyerang monster.';A.querySelector('#ctl').innerHTML='<button class="btn" id="yes">✅ Sudah benar</button><button class="btn alt" id="no">↻ Belum benar</button>';A.querySelector('#yes').onclick=()=>finish(true);A.querySelector('#no').onclick=()=>{x++;miss.add(v.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button>';const b=A.querySelector('#sb');b.disabled=true;b.onclick=check.onclick;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Coba gambar ulang huruf ini.'}};
     A.querySelector('#gv').onclick=()=>finish(false);requestAnimationFrame(()=>{setup();try{canvas.focus({preventScroll:true})}catch(e){}});
   };go();
