@@ -44,6 +44,18 @@ Cara pakai: pemilik meminta AI lain "baca CATATAN-AI di index.html lalu lanjutka
    Catatan: jumlah butir Grammar Notes Bab 23 dan 25 sebesar 5 menurut daftar isi buku, tetapi hanya empat butir yang tercatat di sini; cek buku.
 23. [RENCANA] Kosakata sesuai daftar buku (nomor 5 dari saran pemilik, v.128 baru separuh) | VO[bab], kamus tersembunyi di bkd() (Bab 4 dan 5 sudah memakai pola ini) | langkah: (a) pemilik mengirim daftar kosakata tiap bab dari buku (daftar buku tidak tersedia bagi AI, jangan menebak) (b) kata di VO yang tidak ada di buku dipindah ke daftar tersembunyi bkd() supaya hafalan tidak membengkak tetapi terjemahan tetap berwarna | status: v.128 hanya melipat tampilan: kata yang tidak muncul di pola/contoh bab masuk 'Kata lainnya' (IIFE RINGKAS, dekat R.getElementById('y').onchange); VO dan pool hafalan belum berubah
 19. [RENCANA] Periksa Bab 7, 9, 10, 12, 18-21 terhadap buku (baru dicek lewat kata kunci, belum dibaca isinya satu per satu) | file ini | langkah: baca penjelasan tiap bab, catat bagian yang hilang sebagai item baru di daftar ini | status: belum mulai
+24. [RENCANA, SEBAGIAN SELESAI v.130: jenis B, C, D sudah dikerjakan (lihat SUDAH SELESAI); sisa A, E, F, G, H, I dan pelengkap menunggu pilihan pemilik] Kuis Minna lebih kreatif dan tidak monoton (permintaan pemilik 2026-12-21). Masalah: soal Minna sekarang hampir semuanya pilihan ganda 4 opsi yang menanyakan POLA saja (mk(i,h,o) dan mx(i) memakai qPo = pola mana, qAr = arti, qCl = rumpang partikel, qSu = susun/pilih, qJ = kalimat yang benar, qKo = kosakata, qLT = soal tambahan per bab). Contoh yang diinginkan pemilik: soal BEDA BENTUK seperti Bab 4, yaitu ます / ません / ました / ませんでした (kapan tidak, kapan lampau, kapan lampau negatif). Acuan kode: qPo..qLT di sekitar fungsi mk(i,h,o) (cari 'function qPo'), format soal {k:'mc',st:soal,sb:subjudul,o:[opsi],a:jawaban,ex:penjelasan}; soal masuk Peta lewat gen()/it.hq (cek dulu tipe k selain 'mc' yang didukung di jalur Peta, baris sekitar 'x.k==\'mc\'', sebelum memilih tipe baru); jawaban dikirim lewat ans()/hans() supaya SRS, combo, dan Awakening tetap jalan. Pilihan jenis soal (urut dari yang paling cocok dengan permintaan pemilik):
+ (A) KONTRAS BENTUK, pilot Bab 4: tampil terjemahan Indonesia plus kata keterangan waktu (きのう, まいにち, いま, あした, もう), pilih bentuk kata kerja yang tepat. Contoh: 'Kemarin saya tidak belajar' dengan opsi べんきょうします / べんきょうしません / べんきょうしました / べんきょうしませんでした. Pengecoh dibuat PERANGKAP: kalimat sama persis, hanya beda satu bentuk. Varian: kata keterangan waktu disembunyikan, pemilik menebak bentuk dari terjemahan saja; atau satu kalimat Jepang ditampilkan, pilih terjemahan yang tepat (sekarang/lampau, positif/negatif).
+ (B) KONTRAS BAB LAIN (satu set tiap bab, data KT[bab] = daftar {id, kalimat Jepang, terjemahan, opsi, jawaban, alasan}): Bab 5 いきます / きます / かえります dengan へ; Bab 6 を vs で vs に (makan apa, di mana, dengan siapa); Bab 7 で (alat) vs に (penerima) dan あげます / もらいます; Bab 8 kata sifat -i vs -na (おおきい / きれいな) dan ～くないです vs ～じゃ ありません; Bab 9 すき / じょうず memakai が; Bab 10 あります (benda) vs います (orang atau hewan); Bab 11 kata bantu bilangan; Bab 12 lampau kata sifat dan benda (でした, かったです) serta より / いちばん. Bab 1-3 dan 13-25 menyusul setelah polanya cocok dengan buku (item 22).
+ (C) CARI YANG SALAH: satu kalimat berisi satu kesalahan (partikel atau bentuk kata kerja), pemilik menunjuk bagian yang salah, lalu kalimat benar ditampilkan. Mudah dibuat dari kalimat EX yang sudah ada dengan menukar satu partikel atau bentuk (daftar penukar: PT dan BAD yang sudah dipakai qJ).
+ (D) DIALOG NYAMBUNG: pertanyaan dari PEL.q tampil sebagai balon obrolan, pilih jawaban yang sesuai. Contoh: 'きのう テレビを みましたか' dijawab 'いいえ、みませんでした'. Melatih pasangan tanya-jawab, bukan hanya pola.
+ (E) BACA JADWAL: tabel kecil (emoji jam, hari, kegiatan; contoh jadwal Tanaka-san) lalu 3 pernyataan Jepang dinilai Benar/Salah. Cocok untuk Bab 4 (jam, ～から～まで) dan Bab 5 (hari, tanggal), memakai data Angka.
+ (F) DENGAR DAN PILIH: suara (say()) memutar kalimat, pemilik memilih artinya atau memilih apakah itu ませんか vs ました. Melatih telinga untuk bentuk yang mirip (ません dan ました, ませんでした).
+ (G) MESIN KONJUGASI: kata dasar (たべます) plus label tujuan ('lampau negatif'), pemilik menyusun dari chip potongan (たべ + ません + でした) atau mengetik; kata ber-ます sudah otomatis punya 4 bentuk lewat kamus BKD.
+ (H) SUSUN KALIMAT bertanda per bab: sambungkan tipe 'ord' yang sudah ada di hnext() (chip bernomor) ke soal Minna, potongan sesuai pola bab.
+ (I) DUA RUMPANG sekaligus (partikel dan bentuk dalam satu kalimat) dan CERITA MINI 3-4 kalimat dengan 2 rumpang, untuk soal bos supaya terasa beda dari kroco.
+ Pelengkap umum (berlaku untuk semua tipe): (1) penjelasan 'kenapa' otomatis saat salah, mengambil dari tabel perbedaan di tab Penjelasan (contoh: ません = tidak, sekarang/kebiasaan; ませんでした = tidak, lampau), plus tombol 'Latih bentuk ini lagi'; (2) catat kesalahan per jenis (mis. P.mn.err[bab][jenis]) lalu soal berikutnya condong ke jenis yang sering salah (peta kelemahan, ikut cloud lewat P); (3) campur tipe dalam satu pertarungan dan jangan menaruh dua soal tipe sama berurutan; (4) bos memakai tipe lebih sulit (pengecoh perangkap, tanpa kata keterangan waktu), kroco tipe ringan.
+ Usulan urutan kerja bila disetujui: (a) pemilik memilih huruf tipe di atas (mis. A, D, F) (b) pilot Bab 4 untuk tipe A saja: data KT[3], generator qKn(i) di dekat qPo, masuk ke T di mk() dan mx() (c) uji jsdom: tiap soal punya tepat 1 jawaban benar, opsi unik, jawaban ada di opsi (d) perluas ke Bab 5-12 satu bab per giliran (e) tipe berikutnya satu per satu | status: B, C, D selesai (v.130). Sisa belum mulai. Catatan: A (kontras bentuk Bab 4) belum punya set KT[3]; kontras ます / ません / ました / ませんでした Bab 4 saat ini hanya ada sebagai soal dialog DL[3] (5 soal) dan 1 soal di KT[4] dan KT[5].
 
 ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis)
 - SEBELUM mengerjakan fitur, library, aset, atau menginstal/mengubah apa pun, TULIS DULU rencananya di daftar bernomor di atas dengan format: "N. [RENCANA] apa yang dibuat | file/fungsi yang disentuh | langkah 1,2,3 | status: belum mulai".
@@ -53,6 +65,7 @@ ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis
 - File ini satu index.html tanpa build; hindari library baru kecuali perlu dan catat alasannya di item.
 
 SUDAH SELESAI (rujukan, boleh dihapus)
+- Item 24 B, C, D (v.130): tiga jenis soal Minna baru, semuanya k:'mc' sehingga jalur Peta (hnext, hqv, hans) tidak berubah. Kode ada di blok '/*KUIS-BCD' tepat sebelum function mx (cari 'function mk0'). mk() lama diganti nama jadi mk0(); mk() baru = shf(mk0(i,h,o) + qNew(i,h)), jadi semua pemanggil (hardQ, rushQ, bos) otomatis ikut. Per pemanggilan qNew: mode keras (h) memberi maks 4 soal B + 4 soal D + 3 soal C, mode biasa 3 + 2 + 2. (B) KT[bab-1] = daftar baris 'soal berlubang ＿＿ // terjemahan|benar|pengecoh1|pengecoh2|pengecoh3 (boleh kosong)|penjelasan'; ada untuk Bab 5-12 (6-7 soal tiap bab); qKT() mengubah baris jadi soal; terjemahan tampil sebagai petunjuk 'Artinya'. (D) DL[bab-1] = format sama, tetapi soal berupa 'A: ... // instruksi peran|jawaban benar|...'; ada untuk Bab 1-12 (4-5 soal tiap bab); qDL() menaruh instruksi di label dengan awalan emoji balon. (C) qFx(s,i,h) membuat kalimat dari kalimat contoh bab (CH(i).pats[].S) dengan menukar SATU partikel; tabel penukar aman SW (partikel asli -> daftar pengganti) sengaja sempit: tanpa の dan と sebagai pengganti, は dan が tidak diganti dengan から, を dan で tidak saling ditukar, karena hasilnya bisa tetap benar (contoh を / で pada にほんご を はなします). Tabel PF = fungsi partikel untuk penjelasan. Syarat C: 3 sampai 7 kata, tidak ada kata kembar, pengganti belum ada di kalimat; bab dengan kalimat gandeng ('ここで' menempel) tidak ikut karena partikelnya tidak berdiri sendiri. Diuji jsdom (0 galat; 25 bab x 2 mode x 20 putaran: semua soal punya jawaban di pilihan dan pilihan unik; format KT dan DL 6 kolom). window.MNGEN kini juga memuat KT, DL, qKT, qDL, qFx. Menambah soal: tambah baris string ke KT[bab-1] atau DL[bab-1]; pastikan tepat 6 kolom dipisah '|' dan tanda ' // ' ada di kolom pertama; jangan pakai tanda '|' atau dua tanda hubung berurutan di dalam teks.
 - Pemendekan tampilan Minna (v.128, saran 1-5 pemilik): (1) Mode Ringkas = kotak centang #rg di header Minna, disimpan di P.mn.rg (ikut cloud); saat aktif kartu pola membuka tab Contoh, menampilkan 1 contoh (2 bila rumus ada garis miring), menyembunyikan legenda label (.lg), Ringkasan bab, Rekap, dan Catatan; tab lain tetap bisa dibuka. (2) Contoh per pola dibatasi 2, sisanya di tombol .exmore 'Contoh lainnya (n)'; kelas .exr (di luar batas Ringkas) dan .exm (di luar batas 2) diberi lewat IIFE RINGKAS; window.MNRGLAB(panel) memperbarui label tombol. (3) Baris 'Fungsi' di kepala kartu dihapus, isinya pindah ke tab Penjelasan sebagai 'Dipakai untuk' di bawah 'Apa ini?'; bila pola punya tabel hafalan (PEL.t) langkah bernomor dilipat di 'Langkah rinci' di bawah tabel. (4) Tab Bongkar dihapus; bongkaran jadi <details class="bgd"> 'Bongkar kalimat pertama' tepat di bawah contoh pertama (BGI() di PELX). (5) Kosakata: lihat item 23. Fungsi PELX/PKINIT diubah; data PEL tidak berubah.
 - Item 21 (v.119-120): samakan pola bab yang kebanyakan dengan buku. Acuan: tabel 'Sentence Patterns Minna no Nihongo and IRODORI' (yg.jpf.go.jp, PDF 2021-10-27), butir berlabel 第N課 tanpa 【会話】 dan 新出語彙; angka dari ekstraksi teks, selisih sekitar 1. Fungsi: window.MNCUT(i,n) (lepas n pola terakhir) dan window.MNDEL(i,[idx]) (lepas pola di indeks 0-based) di blok BAB123; keduanya dipanggil SESUDAH semua MNADD bab itu. Hasil: Bab 1 = 6 (lepas indeks 4 dan 7: だれ/どなた, はじめまして; blok BAB123 setelah cut(2,2)), Bab 2 = 6 (lepas 5 dan 6: なんですか, そうです), Bab 5 = 5 (lepas 3 dan 4: ～がつ, ～にち; akhir blok /*BAB5), Bab 8 = 4 (cut 3 terakhir: どうですか/どんな, とても/あまり, ～が; akhir blok /*BAB6-14; kata sifat-na dan -i tetap dua kartu padahal satu butir di buku). Memulihkan: hapus baris del/MNDEL/MNCUT bersangkutan. Data tersimpan aman karena kuncinya per bab.
 - Item 20 (v.118): pemangkasan isi bab Minna. Bab 3 8 -> 6 pola (cut(2,2) di akhir blok '/*BAB123': ～を ください dan ～かい/なんがい dilepas, kodenya masih ada; hapus baris cut(2,2) untuk memulihkan). Bab 5 kosakata 70 -> 43: 12 nama bulan + 15 tanggal khusus (ついたち...にじゅうよっか) dipindah ke daftar KAMUS-TERSEMBUNYI di bkd() (tetap berwarna di terjemahan dan hover arti, tidak lagi masuk hafalan; tabelnya ada di kartu pola Bab 5 dan menu Angka). Bab 4 tidak diubah (sudah 6 pola sejak v.117). Cadangan sebelum pangkas: index_sebelum-pangkas.html. Bab 1, 2, 5 (pola), 8 belum dipangkas karena polanya masih sesuai urutan buku; bab 14-25 justru masih tipis (lihat item 16, 17).
@@ -98,6 +111,8 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-21.130: Kuis Minna lebih bervariasi (item 24 jenis B, C, D): B = kontras bentuk Bab 5-12 (partikel, ます / ません / ました / ませんでした), C = 'Cari yang salah' (satu partikel ditukar, ketuk bagian yang salah) di semua bab, D = 'Dialog nyambung' Bab 1-12 (pilih jawaban yang sesuai instruksi, termasuk ます / ません / ました / ませんでした di Bab 4). Muncul di kroco, bos, dan latihan Peta lewat mk().
+- 2026-12-21.129: Hanya CATATAN-AI: item 24 baru, ide dan rencana kuis Minna yang lebih kreatif (kontras bentuk ます / ません / ました / ませんでした, cari yang salah, dialog, baca jadwal, dengar, mesin konjugasi, umpan balik adaptif). Dicatat saja, belum dikerjakan. Tidak ada perubahan fitur atau isi bab.
 - 2026-12-21.128: Mode Ringkas (kotak centang di header Minna), contoh per pola dibatasi 2 dengan tombol 'Contoh lainnya', Fungsi digabung ke Penjelasan, Bongkar dipindah jadi lipatan di bawah contoh pertama (tab Bongkar dihapus), kosakata bab dilipat jadi inti dan 'Kata lainnya'. Item 22 (Bab 12-25) ditunda, dicatat di CATATAN-AI; item 23 baru untuk kosakata sesuai buku.
 - 2026-12-21.127: Urutan tab kartu pola Minna jadi Penjelasan, Bongkar, Contoh, Tanya-jawab; tab bawaan = Penjelasan (PELX).
 - 2026-12-21.126: Redesain tampilan menu Minna jadi minimalis modern dan compact: token --m-* adaptif ke semua tema (override token papan lama di .mnb/.aip), header 2 baris, kartu pola diberi nomor + warna per pola dan isi dibagi 4 tab (Contoh, Bongkar, Penjelasan, Tanya-jawab; PELX), baris chip daftar pola per bab (PKNAV, klik = loncat ke kartu), huruf dan jarak dikecilkan, kosakata/ringkasan/rekap/catatan jadi kartu tipis. Perbaikan sampingan: Catatan Bab kini mengambil contoh dari tab Contoh (sebelumnya kosong untuk kartu ber-PEL). Data bab, pola, dan logika kuis tidak berubah.
@@ -217,7 +232,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-21.128"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-21.130"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3156,11 +3171,123 @@ function nr(s){return s.toLowerCase().replace(/ā/g,'a').replace(/ī/g,'i').repl
 function qKo(v,i,h){var all=[];for(var k=0;k<=up(i);k++)all=all.concat(CH(k).vo);var typ=h&&Math.random()<.5;if(typ)return {k:'typ',st:v.jp,sb:'Ketik romaji kata ini (arti: '+v.id+')',a:v.ro,ex:v.jp+' = '+v.id};
  var rev=Math.random()<.5,sj={},si={},d=[];shf(all.filter(function(x){return x.jp!=v.jp&&x.id!=v.id})).forEach(function(x){if(d.length<(h?4:3)&&!sj[x.jp]&&!si[x.id]){sj[x.jp]=1;si[x.id]=1;d.push(x)}});var o=[rev?v.jp:v.id].concat(d.map(function(x){return rev?x.jp:x.id}));return {k:'mc',st:rev?v.id:v.jp,sb:rev?'Kata Jepangnya?':'Artinya?',o:shf(o),a:o[0],ex:v.jp+' ('+v.ro+') = '+v.id}}
 function qLT(r){var a=r.split('|'),pt=a[0].split(' // ');return {k:'mc',st:pt[0],sb:pt[1]||'',o:shf([a[1],a[2],a[3]]),a:a[1],ex:a[4]||''}}
-function mk(i,h,o){var c=CH(i),it=[],T=h?[qCl,qSu,qJ,qPo]:[qPo,qAr,qCl,qSu];c.pats.forEach(function(p){T.forEach(function(f){it.push(f(rnd(p.S),i,h))})});
+function mk0(i,h,o){var c=CH(i),it=[],T=h?[qCl,qSu,qJ,qPo]:[qPo,qAr,qCl,qSu];c.pats.forEach(function(p){T.forEach(function(f){it.push(f(rnd(p.S),i,h))})});
  if(h){shf(c.vo).slice(0,6).forEach(function(v){it.push(qKo(v,i,1))});for(var r=0;r<5&&i>0&&!o;r++){var k=Math.floor(Math.random()*i);it.push(rnd([qCl,qAr,qSu])(rnd(rnd(CH(k).pats).S),k,1))}}
  else{shf(c.vo).slice(0,10).forEach(function(v){it.push(qKo(v,i,0))});(LT[i]||[]).forEach(function(r){it.push(qLT(r))})}return shf(it)}
+/*KUIS-BCD v.129: B = kontras bab (KT), C = cari yang salah (qFx), D = dialog nyambung (DL). Format baris: 'soal // terjemahan atau instruksi|benar|pengecoh1|pengecoh2|pengecoh3|penjelasan' (pengecoh3 boleh kosong). Indeks = bab-1.*/
+var KT=[],DL=[];
+KT[4]=["わたし は あした きょうと ＿＿ いきます。 // Besok saya pergi ke Kyoto.|へ|で|を|と|へ = arah tujuan. で menandai alat atau tempat melakukan aksi.",
+"でんしゃ ＿＿ かいしゃ へ いきます。 // Pergi ke kantor naik kereta.|で|へ|を|と|Kendaraan memakai で. へ sudah dipakai untuk tujuan (かいしゃ へ).",
+"ともだち ＿＿ いっしょに がっこう へ いきます。 // Pergi ke sekolah bersama teman.|と|で|を||と = bersama orang. で = alat atau tempat.",
+"ひとり ＿＿ かえります。 // Pulang sendirian.|で|と|を||ひとりで = sendirian (partikel で, bukan と).",
+"ともだち が ここ へ ＿＿。 // Teman datang ke sini.|きました|いきました|かえりました||ここ へ = ke tempat pembicara berada, jadi きます. いきます = menjauh, かえります = pulang.",
+"たんじょうび は ＿＿ ですか。 // Kapan ulang tahunmu?|いつ|どこ|だれ||いつ = kapan. どこ = di mana. だれ = siapa.",
+"きのう ともだち と がっこう へ ＿＿。 // Kemarin pergi ke sekolah bersama teman.|いきました|いきます|いきません|いきませんでした|きのう = lampau dan positif, jadi ～ました. ～ます sekarang atau akan, ～ません tidak (sekarang), ～ませんでした tidak (lampau)."];
+KT[5]=["えき ＿＿ しんぶん を かいます。 // Membeli koran di stasiun.|で|を|に|と|Tempat melakukan aksi memakai で. に tidak dipakai untuk tempat aksi.",
+"わたし は ジュース ＿＿ のみます。 // Saya minum jus.|を|で|に|と|を menandai objek yang dikenai kata kerja.",
+"ともだち ＿＿ ひるごはん を たべます。 // Makan siang bersama teman.|と|で|を||と = bersama. で = tempat atau alat.",
+"なに ＿＿ しますか。 // Kamu melakukan apa?|を|で|に|が|Objek dari します memakai を: なに を しますか。",
+"どこ ＿＿ ほん を かいましたか。 // Beli buku di mana?|で|を|へ|と|どこ + で = di mana melakukan aksi.",
+"きのう なにも ＿＿。 // Kemarin saya tidak makan apa-apa.|たべませんでした|たべません|たべました|たべます|なにも dipasangkan dengan negatif. きのう = lampau, jadi ～ませんでした. ～ません = tidak (sekarang atau kebiasaan).",
+"いっしょに ひるごはん を ＿＿。 // Ayo kita makan siang bersama!|たべましょう|たべます|たべません||～ましょう = ajakan “mari”. ～ます hanya pernyataan biasa."];
+KT[6]=["はし ＿＿ ごはん を たべます。 // Makan nasi dengan sumpit.|で|に|と|を|で = alat atau cara.",
+"にほんご ＿＿ レポート を かきます。 // Menulis laporan dalam bahasa Jepang.|で|に|を||で = bahasa atau alat (にほんご で).",
+"ともだち ＿＿ はな を あげます。 // Memberi bunga kepada teman.|に|で|を|と|あげます: penerima ditandai に. と = bersama.",
+"きむらさん ＿＿ ほん を もらいました。 // Saya menerima buku dari Kimura.|に|で|を||もらいます: pemberi ditandai に (dari).",
+"せんせい に にほんご を ＿＿。 // Saya belajar bahasa Jepang dari guru.|ならいます|おしえます|あげます||ならいます = belajar dari. おしえます = mengajar.",
+"ともだち に ほん を ＿＿。 // Saya meminjam buku dari teman.|かります|かします|あげます||かります = meminjam (dari). かします = meminjamkan.",
+"A: もう ひるごはん を たべましたか。 B: いいえ、まだ ＿＿。 // Belum.|です|ません|ました|ませんでした|Jawaban “belum” untuk もう～ましたか adalah いいえ、まだ です。"];
+KT[7]=["きれい＿＿ はな です。 // Bunga yang cantik.|な|い|の|で|きれい adalah kata sifat -na: ～な + nomina.",
+"やす＿＿ くるま です。 // Mobil yang murah.|い|な|の|く|やすい adalah kata sifat -i: langsung sebelum nomina, tanpa な.",
+"この じしょ は ＿＿。 // Kamus ini tidak mahal.|たかくないです|たかいくないです|たかじゃ ありません|たかいじゃ ありません|Kata sifat -i negatif: い diganti くないです. じゃ ありません untuk kata sifat -na dan nomina.",
+"この まち は ＿＿。 // Kota ini tidak tenang.|しずかじゃ ありません|しずかくないです|しずかな じゃ ありません|しずか ありません|Kata sifat -na negatif: じゃ ありません (tanpa な). くないです untuk kata sifat -i.",
+"この りょうり は ＿＿ おいしくないです。 // Masakan ini tidak terlalu enak.|あまり|とても|たくさん||あまり + negatif = tidak begitu. とても + positif = sangat.",
+"この カメラ は ちいさい です＿＿、いい です。 // Kamera ini kecil tetapi bagus.|が|から|と|を|が = tetapi. から = karena."];
+KT[8]=["わたし は スポーツ ＿＿ すき です。 // Saya suka olahraga.|が|を|に|で|すき ditulis dengan が, bukan を.",
+"ミラーさん は りょうり が ＿＿ です。 // Miller pandai memasak.|じょうず|へた|ひま||じょうず = pandai. へた = tidak pandai.",
+"ひらがな が ＿＿。 // Saya mengerti hiragana.|わかります|わかりません|あります||わかります = mengerti. わかりません = tidak mengerti.",
+"あした ひま です＿＿、あそび に いきます。 // Karena besok senggang, saya pergi bermain.|から|が|と|まで|から setelah alasan = karena. が = tetapi.",
+"＿＿ スポーツ が すき ですか。 // Kamu suka olahraga seperti apa?|どんな|どう|どれ|どこ|どんな + nomina = “yang seperti apa”. どう tidak langsung diikuti nomina.",
+"にほんご が ＿＿ わかります。 // Saya mengerti bahasa Jepang dengan baik.|よく|ぜんぜん|あまり||ぜんぜん dan あまり dipakai dengan bentuk negatif."];
+KT[9]=["つくえ の うえ に ほん が ＿＿。 // Di atas meja ada buku.|あります|います|ありません||Benda mati: あります. Orang atau hewan: います.",
+"にわ に いぬ が ＿＿。 // Di halaman ada anjing.|います|あります|いません||Makhluk hidup: います.",
+"デパート は えき の ＿＿ に あります。 // Department store ada di depan stasiun.|まえ|うしろ|なか|した|まえ = depan. うしろ = belakang.",
+"かばん の ＿＿ に さいふ が あります。 // Di dalam tas ada dompet.|なか|うえ|となり|あいだ|なか = dalam. うえ = atas. となり = sebelah.",
+"テーブル の うえ に りんご ＿＿ みかん が あります。 // Di atas meja ada apel, jeruk, dan sebagainya.|や|と|も|か|や = “dan sebagainya” (daftar tidak lengkap). と = “dan” (daftar lengkap).",
+"へや に ＿＿ が いますか。 // Siapa yang ada di kamar?|だれ|なに|どこ|いつ|だれ = siapa (orang). どこ = di mana."];
+KT[10]=["えいが の チケット を ＿＿ ください。 // Tolong tiket film 2 lembar.|にまい|にだい|にさつ|にほん|Benda tipis dan rata (tiket, kertas): ～まい. ～だい = mesin atau kendaraan, ～さつ = buku.",
+"くるま が ＿＿ あります。 // Ada 3 mobil.|さんだい|さんまい|さんにん|さんさつ|Kendaraan dan mesin: ～だい.",
+"がくせい が ＿＿ います。 // Ada 4 mahasiswa.|よにん|よっつ|よんだい|よんまい|Orang: ～にん. 4 orang dibaca よにん, bukan よんにん.",
+"ほん を ＿＿ かりました。 // Meminjam 2 buku.|にさつ|にまい|にほん|にだい|Buku dan majalah: ～さつ.",
+"まいにち ＿＿ べんきょうします。 // Belajar 2 jam setiap hari.|にじかん|にじ|にふん|にしゅうかん|～じかん = lamanya (jam). にじ = pukul 2.",
+"いっしゅうかん ＿＿ さんかい テニス を します。 // Seminggu 3 kali main tenis.|に|を|が|の|Frekuensi: jangka waktu + に + jumlah kali.",
+"りんご を ひとつ ＿＿ かいました。 // Saya hanya membeli satu apel.|だけ|も|から|まで|だけ = hanya."];
+KT[11]=["きのう は あめ ＿＿。 // Kemarin hujan.|でした|です|じゃ ありません|じゃ ありませんでした|Nomina lampau positif: でした.",
+"きのう の パーティー は たのし＿＿ です。 // Pesta kemarin menyenangkan.|かった|い|く|くなかった|Kata sifat -i lampau: い diganti かった.",
+"きのう の しけん は かんたん ＿＿。 // Ujian kemarin tidak mudah.|じゃ ありませんでした|じゃ ありません|くなかったです|でした|Kata sifat -na lampau negatif: じゃ ありませんでした.",
+"この いえ は あの いえ ＿＿ ひろい です。 // Rumah ini lebih luas dibandingkan rumah itu.|より|から|まで|と|より = dibandingkan.",
+"くだもの の なか ＿＿ なに が いちばん すき ですか。 // Di antara buah-buahan, apa yang paling kamu suka?|で|に|を|から|Dalam cakupan satu kelompok: ～の なか で いちばん.",
+"サッカー と やきゅう と ＿＿ が すき ですか。 // Mana yang kamu suka, sepak bola atau bisbol? (antara dua)|どちら|どれ|だれ|どこ|Memilih antara dua: どちら. Tiga atau lebih: どれ.",
+"でんしゃ より バス の ＿＿ が やすい です。 // Bus lebih murah daripada kereta.|ほう|より|ほか|うえ|～の ほう が = yang lebih ～."];
+DL[0]=["A: ワットさん は エンジニア ですか。 // Kamu adalah Watt dan memang insinyur. Jawabanmu?|はい、エンジニア です。|はい、エンジニア じゃ ありません。|いいえ、エンジニア です。|いいえ、エンジニア ですか。|はい atau いいえ harus searah dengan isi jawaban.",
+"A: ミラーさん は せんせい ですか。 // Miller bukan guru, melainkan karyawan. Jawabanmu?|いいえ、せんせい じゃ ありません。かいしゃいん です。|はい、せんせい です。かいしゃいん です。|いいえ、せんせい です。かいしゃいん です。|はい、せんせい じゃ ありません。|いいえ + じゃ ありません untuk membantah.",
+"A: おくに は どちら ですか。 // Kamu berasal dari Indonesia. Jawabanmu?|インドネシア です。|はい、インドネシア です。|インドネシア ですか。|いいえ、インドネシア です。|Pertanyaan dengan kata tanya (どちら) langsung dijawab, tanpa はい atau いいえ.",
+"A: はじめまして。マリア です。どうぞ よろしく。 // Kamu (Tanaka) membalas perkenalan itu. Jawabanmu?|はじめまして。たなか です。どうぞ よろしく。|さようなら。たなか です。|ありがとう ございます。|たなか ですか。|Balas perkenalan dengan はじめまして dan どうぞ よろしく.",
+"A: ミラーさん は かいしゃいん です。サントスさん は どう ですか。 // Santos juga karyawan. Jawabanmu?|サントスさん も かいしゃいん です。|サントスさん は かいしゃいん です か。|サントスさん も かいしゃいん じゃ ありません。|サントスさん を かいしゃいん です。|も = “juga”, menggantikan は."];
+DL[1]=["A: これ は なん ですか。 // Benda itu ada di tangan A, jauh dari kamu. Isinya buku catatan. Jawabanmu?|それ は ノート です。|これ は ノート です。|あれ は ノート です。|はい、ノート です。|Trik cermin: A bilang これ (dekat A), kamu menjawab それ.",
+"A: その かさ は だれ の ですか。 // Payung itu milikmu. Jawabanmu?|わたし の です。|わたし の かさ ですか。|はい、わたし です。|だれ の です。|N の です = milik N.",
+"A: これ は ほん ですか。 // Benar, itu buku. Jawabanmu?|ええ、そうです。|ええ、ちがいます。|いいえ、そうです。|いいえ、ほん です。|ええ、そうです = ya, benar. いいえ、ちがいます = bukan.",
+"A: これ は ペン ですか、えんぴつ ですか。 // Itu pensil. Jawabanmu?|えんぴつ です。|ええ、そうです。|はい、えんぴつ ですか。|いいえ、ペン です。|Pertanyaan pilihan (A ですか、B ですか) dijawab dengan menyebut pilihan yang benar."];
+DL[2]=["A: トイレ は どこ ですか。 // Toilet ada di sana, jauh dari kalian berdua. Jawabanmu?|あそこ です。|ここ です。|そこ です。|いいえ、あそこ です。|あそこ = jauh dari kedua pembicara. ここ = dekat pembicara. そこ = dekat lawan bicara.",
+"A: すみません、レストラン は なんがい ですか。 // Restoran ada di lantai 5. Jawabanmu?|ごかい です。|ごさい です。|ごかい ですか。|はい、ごかい です。|～かい = lantai. ～さい = umur.",
+"A: この シャツ は いくら ですか。 // Harganya 1.000 yen. Jawabanmu?|せんえん です。|いちえん です。|ひゃくえん です。|はい、せんえん です。|いくら = berapa harga. 1.000 = せん.",
+"A: いらっしゃいませ。 // Kamu ingin membeli yang ini. Kata apa yang tepat?|これ を ください。|これ は ください。|これ に ください。|これ から ください。|～を ください = tolong beri saya ～."];
+DL[3]=["A: きのう べんきょうしましたか。 // Kamu TIDAK belajar kemarin. Jawabanmu?|いいえ、べんきょうしませんでした。|いいえ、べんきょうしません。|いいえ、べんきょうしました。|はい、べんきょうしませんでした。|きのう = lampau, jadi negatifnya ～ませんでした. ～ません = tidak (sekarang atau kebiasaan).",
+"A: まいにち ばんごはん を たべますか。 // Kamu tidak biasa makan malam. Jawabanmu?|いいえ、たべません。|いいえ、たべませんでした。|はい、たべません。|はい、たべました。|まいにち = kebiasaan (masa kini), jadi ～ません, bukan ～ませんでした.",
+"A: けさ なんじ に おきましたか。 // Tadi pagi kamu bangun jam 7. Jawabanmu?|しちじ に おきました。|しちじ に おきます。|しちじ に おきません。|しちじ に おきませんでした。|Tadi pagi sudah lewat, jadi bentuk lampau ～ました.",
+"A: あした はたらきますか。 // Besok libur, kamu tidak bekerja. Jawabanmu?|いいえ、はたらきません。|いいえ、はたらきませんでした。|はい、はたらきました。|はい、はたらきません。|あした = masa depan, jadi ～ません (bukan lampau).",
+"A: まいあさ なんじ に おきますか。 // Kamu bangun jam 6 setiap pagi. Jawabanmu?|ろくじ に おきます。|ろくじ に おきました。|ろくじ から おきます。|ろくじ に おきません。|Waktu tepat memakai に. Kebiasaan = ～ます."];
+DL[4]=["A: どこ へ いきますか。 // Kamu pergi ke Osaka. Jawabanmu?|おおさか へ いきます。|おおさか で いきます。|おおさか を いきます。|はい、いきます。|Tujuan memakai へ. Pertanyaan どこ tidak dijawab はい.",
+"A: なん で がっこう へ いきますか。 // Kamu naik kereta. Jawabanmu?|でんしゃ で いきます。|でんしゃ と いきます。|でんしゃ へ いきます。|はい、でんしゃ です。|Kendaraan memakai で.",
+"A: だれ と きましたか。 // Kamu datang sendirian. Jawabanmu?|ひとり で きました。|ひとり と きました。|ひとり へ きました。|はい、ひとり です。|ひとりで = sendirian.",
+"A: たんじょうび は いつ ですか。 // Ulang tahunmu 5 Mei. Jawabanmu?|ごがつ いつか です。|ごがつ ごにち です。|ごがつ ここのか です。|ごがつ いつつ です。|Tanggal 5 dibaca いつか (bacaan khusus). ここのか = tanggal 9."];
+DL[5]=["A: なに を のみますか。 // Kamu mau teh. Jawabanmu?|おちゃ を のみます。|おちゃ で のみます。|おちゃ に のみます。|はい、のみます。|Objek ditandai を.",
+"A: いっしょ に ひるごはん を たべませんか。 // Kamu setuju ikut. Jawabanmu?|ええ、たべましょう。|ええ、たべません。|いいえ、たべましょう。|ええ、たべました。|～ませんか = ajakan. Setuju: ええ、～ましょう.",
+"A: いっしょ に コーヒー を のみませんか。 // Kamu menolak dengan sopan karena ada urusan. Jawabanmu?|すみません。ちょっと…。|ええ、のみましょう。|はい、のみません。|いいえ、のみましょう。|Menolak halus: すみません、ちょっと….",
+"A: きのう なに を しましたか。 // Kamu tidak melakukan apa-apa kemarin. Jawabanmu?|なにも しませんでした。|なにも しません。|なに を しました。|はい、しませんでした。|なにも + negatif. Kemarin = ～ませんでした."];
+DL[6]=["A: なん で レポート を かきますか。 // Kamu menulis dengan komputer. Jawabanmu?|パソコン で かきます。|パソコン を かきます。|パソコン に かきます。|パソコン と かきます。|Alat ditandai で.",
+"A: もう ひるごはん を たべましたか。 // Kamu belum makan. Jawabanmu?|いいえ、まだ です。|いいえ、もう たべました。|はい、まだ です。|はい、もう です。|Belum = いいえ、まだ です.",
+"A: だれ に プレゼント を あげましたか。 // Kamu memberikannya kepada ibu. Jawabanmu?|はは に あげました。|はは に もらいました。|はは が あげました。|はは を あげました。|あげます: penerima ditandai に.",
+"A: だれ に にほんご を ならいましたか。 // Kamu belajar dari Tanaka. Jawabanmu?|たなかさん に ならいました。|たなかさん に おしえました。|たなかさん が ならいました。|たなかさん を ならいました。|ならいます = belajar (dari に). おしえます = mengajar."];
+DL[7]=["A: にほん の たべもの は どう ですか。 // Menurutmu enak sekali. Jawabanmu?|とても おいしい です。|あまり おいしくない です。|おいしい じゃ ありません。|とても おいしくない です。|とても + positif = sangat. あまり + negatif = tidak begitu.",
+"A: とうきょう は どんな まち ですか。 // Tokyo ramai. Jawabanmu?|にぎやかな まち です。|にぎやかい まち です。|にぎやかく まち です。|にぎやか まち です。|Kata sifat -na + な + nomina.",
+"A: この ラーメン は おいしい ですか。 // Menurutmu tidak begitu enak. Jawabanmu?|いいえ、あまり おいしくない です。|いいえ、あまり おいしい です。|はい、あまり おいしくない です。|いいえ、おいしい じゃ ありません。|あまり harus dengan negatif. Kata sifat -i negatif: くないです.",
+"A: この かばん は たかい ですか。 // Mahal, tetapi kamu tetap membelinya. Jawabanmu?|はい、たかい です が、かいます。|はい、たかい です から、かいます。|いいえ、たかい です が、かいます。|はい、たかくない です が、かいます。|が = tetapi."];
+DL[8]=["A: どんな スポーツ が すき ですか。 // Kamu suka sepak bola. Jawabanmu?|サッカー が すき です。|サッカー を すき です。|サッカー が すき ですか。|サッカー に すき です。|すき: objek ditandai が.",
+"A: にほんご が わかりますか。 // Kamu sama sekali tidak mengerti. Jawabanmu?|いいえ、ぜんぜん わかりません。|はい、ぜんぜん わかります。|いいえ、よく わかります。|いいえ、すこし わかります。|ぜんぜん + negatif = sama sekali tidak.",
+"A: どうして パーティー に いきませんか。 // Alasannya: kamu sibuk. Jawabanmu?|いそがしい です から。|いそがしい です が。|いそがしい です と。|いそがしい です まで。|どうして dijawab dengan alasan + から.",
+"A: おかね が ありますか。 // Kamu tidak punya uang. Jawabanmu?|いいえ、ありません。|はい、ありません。|いいえ、あります。|いいえ、いません。|Benda mati: あります atau ありません."];
+DL[9]=["A: つくえ の うえ に なに が ありますか。 // Ada buku dan pena. Jawabanmu?|ほん と ペン が あります。|ほん と ペン が います。|ほん と ペン を あります。|ほん と ペン に あります。|Benda: あります, barangnya ditandai が.",
+"A: にわ に だれ が いますか。 // Ada kakak laki-laki. Jawabanmu?|あに が います。|あに が あります。|あに を います。|あに は いますか。|Orang: います.",
+"A: すみません、でんわ は どこ に ありますか。 // Ada di sebelah kanan. Jawabanmu?|みぎ に あります。|みぎ に います。|みぎ を あります。|みぎ が ですか。|Lokasi benda: ～に あります.",
+"A: ミラーさん は どこ に いますか。 // Dia ada di kantin. Jawabanmu?|しょくどう に います。|しょくどう に あります。|しょくどう で います。|しょくどう が います。|Keberadaan orang: ～に います."];
+DL[10]=["A: ともだち は なんにん いますか。 // Kamu punya 3 teman. Jawabanmu?|さんにん います。|みっつ います。|さんだい います。|さんまい あります。|Orang: ～にん.",
+"A: にほん に どのくらい いますか。 // Kamu di Jepang selama 3 bulan. Jawabanmu?|さんかげつ います。|さんがつ います。|さんじ います。|さんにち です。|～かげつ = lamanya (bulan). ～がつ = nama bulan.",
+"A: いっしゅうかん に なんかい テニス を しますか。 // Kamu main 2 kali seminggu. Jawabanmu?|にかい します。|にじ します。|ふたり します。|にじかん します。|～かい = kali.",
+"A: りんご を いくつ かいましたか。 // Kamu membeli 5 buah. Jawabanmu?|いつつ かいました。|ごにん かいました。|ごまい かいました。|ごだい かいました。|Benda kecil umum: ～つ (いつつ = 5)."];
+DL[11]=["A: きのう は あめ でしたか。 // Kemarin tidak hujan. Jawabanmu?|いいえ、あめ じゃ ありませんでした。|いいえ、あめ じゃ ありません。|はい、あめ じゃ ありませんでした。|いいえ、あめ でした。|Lampau negatif untuk nomina: じゃ ありませんでした.",
+"A: にほん の なつ は どうでしたか。 // Panas sekali. Jawabanmu?|とても あつかった です。|とても あつい です。|とても あつくなかった です。|とても あつ でした。|Kata sifat -i lampau: い diganti かった.",
+"A: サッカー と やきゅう と どちら が すき ですか。 // Kamu lebih suka bisbol. Jawabanmu?|やきゅう の ほう が すき です。|どちら も すき です。|サッカー の ほう が すき です。|やきゅう が すき ですか。|Memilih satu dari dua: ～の ほう が すき です.",
+"A: たべもの の なか で なに が いちばん すき ですか。 // Kamu paling suka sushi. Jawabanmu?|すし が いちばん すき です。|すし より いちばん すき です。|すし の ほう が すき です。|すし が すき でした。|いちばん = paling."];
+var PF={'は':'penanda topik','も':'“juga”','が':'penanda subjek (juga objek すき dan わかります)','を':'penanda objek kata kerja','に':'waktu, tujuan, penerima, tempat keberadaan','で':'tempat melakukan aksi, alat, cara','へ':'arah tujuan','と':'“dan” atau “bersama”','の':'kepemilikan (“punya”)','から':'“dari” atau “karena”','まで':'“sampai”','より':'“dibandingkan”'};
+var SW={'は':['で','に'],'も':['で','に'],'が':['で','に'],'を':['に'],'に':['より','を'],'へ':['より','を'],'で':['に','より'],'と':['で','に'],'の':['に','で','から'],'から':['に','で'],'まで':['に','で'],'より':['に','で']};
+function qKT(r){var a=r.split('|'),pt=a[0].split(' // '),o=[];[a[1],a[2],a[3],a[4]].forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return {k:'mc',st:pt[0],sb:pt[1]||'',o:shf(o),a:a[1],ex:'⚖️ '+(a[5]||'')}}
+function qDL(r){var a=r.split('|'),pt=a[0].split(' // '),o=[];[a[1],a[2],a[3],a[4]].forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return {k:'mc',st:pt[0],sb:'💬 '+(pt[1]||''),o:shf(o),a:a[1],ex:'💬 '+(a[5]||'')}}
+function qFx(s,i,h){var t=s.t,n=t.length;if(n<3||n>7)return null;var xs=t.map(function(w){return w.x}),sn={},dp=0,ix=[];xs.forEach(function(x,k){if(sn[x])dp=1;sn[x]=1;if(k>0&&SW[x])ix.push(k)});if(dp||!ix.length)return null;var k=rnd(ix),o=xs[k],c=shf(SW[o]).filter(function(x){return xs.indexOf(x)<0});if(!c.length)return null;var r=c[0],w=xs.slice();w[k]=r;return {k:'mc',st:w.join(' ')+s.e,sb:'🔎 Satu bagian membuat kalimat ini tidak cocok dengan artinya: “'+s.id+'”. Ketuk bagian yang salah!',o:shf(w),a:r,ex:'🔎 Seharusnya 「'+o+'」 ('+PF[o]+'), bukan 「'+r+'」. Kalimat benar: '+fm(s)}}
+function qNew(i,h){var r=[],sn={},add=function(q){if(q&&!sn[q.st+q.sb]){sn[q.st+q.sb]=1;r.push(q)}};shf(KT[i]||[]).slice(0,h?4:3).forEach(function(x){add(qKT(x))});shf(DL[i]||[]).slice(0,h?4:2).forEach(function(x){add(qDL(x))});var pp=CH(i).pats,S=[];pp.forEach(function(p){p.S.forEach(function(s){S.push(s)})});S=shf(S);var c=0,m=h?3:2;for(var k=0;k<S.length&&c<m;k++){var q=qFx(S[k],i,h);if(q){add(q);c++}}return r}
+function mk(i,h,o){return shf(mk0(i,h,o).concat(qNew(i,h)))}
 function mx(i){var it=[];for(var r=0;r<12;r++){var k=Math.floor(Math.random()*(i+1)),c=CH(k);if(c.vo.length&&Math.random()<.25)it.push(qKo(rnd(c.vo),k,0));else it.push(rnd([qPo,qAr,qCl,qSu,qJ])(rnd(rnd(c.pats).S),k,0))}return it}
-window.MNGEN={mk:mk,CH:CH,nr:nr,qKo:qKo,qCl:qCl,qAr:qAr,qSu:qSu,qJ:qJ,qLT:qLT,LT:LT,rnd:rnd,shf:shf};/*END-GEN*/
+window.MNGEN={mk:mk,KT:KT,DL:DL,qKT:qKT,qDL:qDL,qFx:qFx,CH:CH,nr:nr,qKo:qKo,qCl:qCl,qAr:qAr,qSu:qSu,qJ:qJ,qLT:qLT,LT:LT,rnd:rnd,shf:shf};/*END-GEN*/
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pgo(i,b,m){if(window.RPG&&RPG.go)RPG.go(i,b,m);else{var nv=document.querySelector('#nav button[data-t=peta]');if(nv)nv.click()}}
 function menu(card,i){var p=mnS(),c=CH(i),m=(i>0&&p.lm==2)?2:1;card.innerHTML='';card.appendChild(E('div','ti','⚔️ Latihan & Ujian Bab '+(i+1)));
