@@ -13,6 +13,35 @@ Cara pakai: pemilik meminta AI lain "baca CATATAN-AI di index.html lalu lanjutka
 16. [RENCANA] Kosakata masih sedikit dibanding buku (sekitar 40-60 kata per bab). Jumlah sekarang: Bab 21 = 18, Bab 22 = 17; bab lain yang tipis belum dicek ulang (Bab 14, 16, 18, 23 dan seterusnya, hitung len(VO[bab].split(','))) | VO[bab] (format 'kana:romaji:arti' dipisah koma, jangan pakai koma di dalam arti) | langkah: tambah kata per bab; kata ber-ます otomatis dapat bentuk ません, ました, ませんでした lewat kamus (BKD) | status: Bab 13, 15, 17, 20, 24, 25 selesai (v.114), sisa bab lain
 17. [RENCANA] Contoh kalimat dan tanya-jawab tipis di Bab 14-25: tanpa tanya-jawab (PEL.q kosong) di Bab 16, 17, 22, 23, 25; contoh paling sedikit di Bab 22 (1), 17, 23, 25 (2 per bab), 14 dan 24 (4) | EX[bab][pola] (contoh), PEL[bab][pola].q (tanya-jawab) | langkah: tambah 2-3 contoh per pola dan satu q per pola, bab dengan contoh paling sedikit dulu | status: belum mulai
 18. [RENCANA] Tujuh kalimat contoh yang terjemahan Indonesianya masih polos karena kata Jepangnya tidak ada di kamus warna (Bab 7 Belum; Bab 9 Kenapa pergi main; Bab 11 Beli 3 buah; Bab 15 Dilarang merokok di sini; Bab 17 Tolong jangan berlari di sini; Bab 19 Belum pernah; Bab 21 Saya kira tidak) | IDC() / IDA() (sebelum QAH), kamus BKD (dari VO dan array G di bkd()) | langkah: tambah kata ke VO bab terkait supaya arti Indonesianya cocok dengan teks kalimat, atau tulis versi berwarna manual di AR[bab][pola] | status: belum mulai
+22. [RENCANA, SEDANG DIKERJAKAN] Samakan pola semua bab Minna (1-25) dengan GRAMMAR NOTES buku (bukan 文型). Pemilik memakai buku Minna no Nihongo dan sudah setuju memakai daftar Grammar Notes (v.124); butir pola kartu = butir Grammar Notes tiap bab, tidak kurang, tidak lebih. Pola yang tidak ada di buku dilepas atau digabung; butir buku yang belum ada ditambah. Sumber: Translation & Grammar Notes Minna no Nihongo Shokyu I, edisi ke-2 (3A Corporation), versi Inggris (daftar isi dalam salinan PDF dari situs universitas). Daftar JF lama (文型) tidak dipakai lagi. PERINGATAN: bila buku pemilik edisi ke-3 (第3版) daftarnya bisa sedikit berbeda; buku pemilik yang menang, jadi minta pemilik mencocokkan sebelum menambah kartu baru. Jumlah 文型 Bab 13-25 belum terambil, tidak dipakai. | D/TT/EX/AR/M/PEL lewat window.MNDEL(i,[idx]) dan window.MNCUT(i,n) untuk melepas, MNADD(i,[K(...)]) untuk menambah, window.MNRO(i,urutan) untuk mengurutkan (blok BAB123, BAB5, BAB6-14); lepas SESUDAH semua tambah bab itu; urutan tampil = urutan butir buku | langkah: (a) satu bab per giliran: cocokkan, lepas yang berlebih, tambah yang kurang, uji jsdom (D, TT, EX, AR, M, PEL harus sama panjang) (b) catat tiap bab selesai di daftar ini | status: Bab 1, 2, 5, 8 (v.124) dan Bab 3, 6, 7, 9, 10, 11 (v.125) sudah diselaraskan; Bab 4 sudah sesuai; sisa Bab 12-25; pemilik minta beberapa bab sekaligus per giliran
+
+   Daftar Grammar Notes buku per bab (jumlah butir buku -> kondisi app):
+   [SELESAI v.124] Bab 1 (6): N1はN2です; じゃありません; ですか; Nも; N1のN2; ～さん | app 6 (です, じゃ ありません, ですか, も, の, ～さん); kartu ～さい dilepas (tidak ada di buku), kodenya masih ada.
+   [HAMPIR v.124] Bab 2 (8): これ/それ/あれ; この/その/あのN; そうです; ～か、～か; N1のN2; の pengganti benda; お～; そうですか | app 7 (これ, この, そうです, か-か, の pemilik, の isi, の pengganti) | sisa: お～ dan そうですか belum punya kartu.
+   [SELESAI v.125] Bab 3 (6): ここ/そこ/あそこ/こちら…; Nは placeです; どこ/どちら; N1のN2 (buatan mana); sistem こ/そ/あ/ど; お～ | app 6 (ここ, Nは tempat, こちら/どちら, どこの/なんの, ko-so-a-do, お～); いくら dan bilangan 100-10.000 dilepas (bukan butir buku), kodenya masih ada.
+   Bab 4 (6): 今 ～時～分です; Vます/ません/ました/ませんでした; N(waktu)にV; N1からN2まで; N1とN2; ～ね | app 6 (jam, ます 4 bentuk, に, から まで, と, ね) | sudah sesuai (v.117).
+   [SELESAI v.124] Bab 5 (7): N(tempat)へ行きます; どこ[へ]も行きません; N(kendaraan)で; N(orang)とV; いつ; ～よ; そうですね | app 7; ulang tahun dilepas (bukan butir buku), ～がつ dan ～にち sudah dilepas.
+   [HAMPIR v.125] Bab 6 (8): NをV; Nをします; 何をしますか; なん dan なに; N(tempat)でV; Vませんか; Vましょう; ～か | app 7 (NをV, Nをします, なにを, なん/なに, で, ませんか, ましょう) | sisa: butir ke-8 (～か) belum jelas isinya dari daftar isi; cek buku.
+   [SELESAI v.125] Bab 7 (6): N(alat)でV; ～は～語で何ですか; あげます dst.; もらいます dst.; もうVました; penghilangan partikel | app 6.
+   [SELESAI v.124] Bab 8 (8): jenis kata sifat; Nは na/i です (termasuk negatif); kata sifat di depan benda; ～が、～; とても/あまり; どうですか; どんなN; そうですね | app 6 (na+i, negatif, di depan benda, が, とても/あまり, どうですか/どんな) | sisa: そうですね belum punya kartu.
+   [SELESAI v.125] Bab 9 (5): Nがあります/わかります/好きです/上手です; どんなN; adverbia (よく, だいたい, あまり…); ～から; どうして | app 6 (butir 1 dipecah dua kartu: suka/pandai dan あります/わかります).
+   [HAMPIR v.125] Bab 10 (6): Nがあります/います; Placeに Nが…; Nは placeに…; N1(benda)のN2(posisi); N1やN2; アジアストアですか | app 5 | sisa: butir ke-6 (アジアストアですか) isinya belum pasti; cek buku.
+   [SELESAI v.125] Bab 11 (4): cara menyebut bilangan; kuantitas; Kuantitas(waktu)に～回; だけ | app 4.
+   Bab 12 (6): bentuk lampau nomina dan -na; bentuk lampau -i; より; どちらが; いちばん; の pengganti benda | app 4 (kedua bentuk lampau digabung satu kartu) | sisa: pisahkan lampau jadi dua kartu; の pengganti benda isinya belum pasti, cek buku.
+   Bab 13 (5): Nが欲しい; Vます-formたい; N(tempat)へ V-ます-formに行きます; どこか/何か; ご～ | app 3 | tambah 2.
+   Bab 14 (7): kelompok kata kerja; bentuk て; てください; ています; ましょうか; NがV; すみませんが | app 2 | tambah 5.
+   Bab 15 (5): てもいいですか; てはいけません; ています; NにV; N1にN2をV | app 2 | tambah 3.
+   Bab 16 (6): menyambung kalimat; てから; N1はN2が adj; NをV; どうやって; どれ/どのN | app 3 | tambah 3.
+   Bab 17 (6): bentuk ない; ないでください; なければなりません; なくてもいいです; objek jadi topik; までに | app 2 | tambah 4.
+   Bab 18 (6): bentuk kamus; ことができます; 趣味は…ことです; まえに; なかなか; ぜひ | app 2 | tambah 4.
+   Bab 19 (4): bentuk た; たことがあります; たり～たり; adj+なります | app 3 | tambah 1.
+   Bab 20 (3): gaya sopan dan biasa; pemakaian yang tepat; percakapan gaya biasa | app 2 | tambah 1.
+   Bab 21 (7): 普通形と思います; と言います; でしょう?; N1(tempat)でN2があります; N(peristiwa)で; Nでも; ないと | app 2 | tambah 5.
+   Bab 22 (3): penerang benda; 時間/約束/用事; ましょうか | app 1 | tambah 2.
+   Bab 23 (5): とき; と; Nがadj; Nを(gerak); (cek buku untuk butir ke-5) | app 2 | tambah 3.
+   Bab 24 (3): くれます; てあげます/もらいます/くれます; N1はN2がV | app 2 | tambah 1.
+   Bab 25 (5): たら (dua jenis); ても; もし; subjek anak kalimat; (cek buku untuk butir ke-5) | app 2 | tambah 3.
+   Catatan: jumlah butir Grammar Notes Bab 23 dan 25 sebesar 5 menurut daftar isi buku, tetapi hanya empat butir yang tercatat di sini; cek buku.
 19. [RENCANA] Periksa Bab 7, 9, 10, 12, 18-21 terhadap buku (baru dicek lewat kata kunci, belum dibaca isinya satu per satu) | file ini | langkah: baca penjelasan tiap bab, catat bagian yang hilang sebagai item baru di daftar ini | status: belum mulai
 
 ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis)
@@ -23,7 +52,7 @@ ANTRIAN FITUR / INSTALL (WAJIB, supaya bisa dilanjutkan AI lain bila token habis
 - File ini satu index.html tanpa build; hindari library baru kecuali perlu dan catat alasannya di item.
 
 SUDAH SELESAI (rujukan, boleh dihapus)
-- Item 21 (v.119): pemangkasan pola Bab 5. 7 -> 6 pola: pola terakhir ～たんじょうびは いつですか dilepas. cut() di blok BAB123 kini diekspor sebagai window.MNCUT, dipanggil window.MNCUT(4,1) di akhir blok '/*BAB5' (sesudah semua MNADD). Bulan, tanggal, dan いつ tetap ada (kartu terberat, ~1.000-1.300 karakter; bila masih dianggap kebanyakan, kandidat berikutnya: gabung bulan+tanggal atau lepas いつ). Kosakata たんじょうび tetap di VO[4]. Bab 1, 2, 8 dan kosakata Bab 3 masih kandidat pangkas.
+- Item 21 (v.119-120): samakan pola bab yang kebanyakan dengan buku. Acuan: tabel 'Sentence Patterns Minna no Nihongo and IRODORI' (yg.jpf.go.jp, PDF 2021-10-27), butir berlabel 第N課 tanpa 【会話】 dan 新出語彙; angka dari ekstraksi teks, selisih sekitar 1. Fungsi: window.MNCUT(i,n) (lepas n pola terakhir) dan window.MNDEL(i,[idx]) (lepas pola di indeks 0-based) di blok BAB123; keduanya dipanggil SESUDAH semua MNADD bab itu. Hasil: Bab 1 = 6 (lepas indeks 4 dan 7: だれ/どなた, はじめまして; blok BAB123 setelah cut(2,2)), Bab 2 = 6 (lepas 5 dan 6: なんですか, そうです), Bab 5 = 5 (lepas 3 dan 4: ～がつ, ～にち; akhir blok /*BAB5), Bab 8 = 4 (cut 3 terakhir: どうですか/どんな, とても/あまり, ～が; akhir blok /*BAB6-14; kata sifat-na dan -i tetap dua kartu padahal satu butir di buku). Memulihkan: hapus baris del/MNDEL/MNCUT bersangkutan. Data tersimpan aman karena kuncinya per bab.
 - Item 20 (v.118): pemangkasan isi bab Minna. Bab 3 8 -> 6 pola (cut(2,2) di akhir blok '/*BAB123': ～を ください dan ～かい/なんがい dilepas, kodenya masih ada; hapus baris cut(2,2) untuk memulihkan). Bab 5 kosakata 70 -> 43: 12 nama bulan + 15 tanggal khusus (ついたち...にじゅうよっか) dipindah ke daftar KAMUS-TERSEMBUNYI di bkd() (tetap berwarna di terjemahan dan hover arti, tidak lagi masuk hafalan; tabelnya ada di kartu pola Bab 5 dan menu Angka). Bab 4 tidak diubah (sudah 6 pola sejak v.117). Cadangan sebelum pangkas: index_sebelum-pangkas.html. Bab 1, 2, 5 (pola), 8 belum dipangkas karena polanya masih sesuai urutan buku; bab 14-25 justru masih tipis (lihat item 16, 17).
 - Item 15 sebagian (v.115): blok '/*BAB6-14' setelah blok BAB5. Bab 6 +2 pola (～ましょう, なにを しますか / なにも ～ません dengan tabel どこへも), Bab 8 +4 pola (kata sifat negatif ～くないです / じゃ ありません, どうですか / どんな, とても / あまり, ～が tetapi), Bab 11 +1 pola (～だけ), Bab 14 kosakata 24 -> 51. Tambahan teknis: TGC (label chip kata sambung bertanda 、, saat ini が、 = tetapi) dan TGN['なに']. Isi dari pengetahuan umum Minna, belum dicocokkan dengan buku.
 - Kosakata Bab 13, 15, 17, 20, 24, 25 ditambah (v.114, sebagian item 16): Bab 13 34, Bab 15 29, Bab 17 35, Bab 20 35, Bab 24 26, Bab 25 20 kata. Daftar ditulis dari pengetahuan umum Minna, belum dicocokkan dengan buku. おきます (menaruh) sengaja tidak ditambah karena bentrok dengan おきます (bangun) di Bab 4.
@@ -67,6 +96,12 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-20.125: Item 22 Grammar Notes Bab 3, 6, 7, 9, 10, 11: Bab 3 lepas いくら dan bilangan, tambah ko-so-a-do dan お～; Bab 6 +Nをします, なん/なに; Bab 7 +～語で何ですか, もらいます dst., penghilangan partikel; Bab 9 +あります/わかります, どんな, adverbia, どうして; Bab 10 +あります/います, posisi, や; Bab 11 +～に～かい. Kartu baru ditaruh di akhir blok BAB6-14.
+- 2026-12-20.124: Item 22 beralih ke Grammar Notes buku (bukan tabel JF). Bab 1: ～さい diganti ～さん. Bab 2: そうです dipulihkan. Bab 5: ulang tahun dilepas, ditambah どこ[へ]も, ～よ, そうですね. Bab 8: どうですか/どんな, とても/あまり, ～が dipulihkan (6 kartu). Sisa bab di item 22.
+- 2026-12-20.123: Item 22, Bab 8 disamakan persis dengan buku: kartu kata sifat -na dan -i digabung jadi satu (rumus, contoh, penjelasan), urutan jadi NはA です, negatif, A di depan benda (3 pola). Sisa Bab 3-7 dan 9-25.
+- 2026-12-20.122: Item 22 mulai: Bab 1 dan 2 disamakan persis dengan buku. Bab 1: lepas だれ/どなた, なんさい/おいくつ, はじめまして; tambah N1のN2 (asal, organisasi); urutan です, じゃ ありません, ですか, N1のN2, も, ～さい. Bab 2: lepas なんですか, そうです, だれの; tambah N1のN2 (isi, jenis); urutan sesuai buku. Fungsi baru window.MNRO (urut ulang termasuk PEL). Sisa Bab 3-25.
+- 2026-12-20.121: Hanya CATATAN-AI: item 22 ditulis ulang jadi rencana menyamakan PERSIS pola semua bab 1-25 dengan buku (daftar butir buku per bab, kondisi app, dan tindakan). Dicatat saja, belum dikerjakan. Tidak ada perubahan fitur atau isi bab.
+- 2026-12-20.120: Samakan pola Bab 1, 2, 5, 8 dengan buku (acuan tabel pola Japan Foundation): Bab 1 8 -> 6 (lepas だれ/どなた, はじめまして), Bab 2 8 -> 6 (lepas なんですか, そうです), Bab 5 6 -> 5 (pola ulang tahun dikembalikan, ～がつ dan ～にち dilepas), Bab 8 7 -> 4 (lepas どうですか, とても/あまり, ～が). Fungsi baru window.MNDEL. Detail di SUDAH SELESAI item 21 dan RENCANA item 22.
 - 2026-12-20.119: Pangkas Bab 5 Minna: 7 -> 6 pola (pola たんじょうびは いつですか dilepas lewat window.MNCUT(4,1) di akhir blok /*BAB5; kosakata dan kodenya tetap). Detail di SUDAH SELESAI item 21.
 - 2026-12-20.118: Pangkas isi bab Minna yang kebanyakan: Bab 3 8 -> 6 pola, Bab 5 kosakata 70 -> 43 (bulan dan tanggal khusus pindah ke kamus tersembunyi). Bab 4 tetap. Detail di SUDAH SELESAI item 20.
 - 2026-12-19.117: Minna Bab 4 dipangkas mengikuti buku: 12 pola jadi 6 (waktu じ/ふん/ぷん, ます 4 bentuk dalam satu tabel, に, から まで termasuk ～までです, と, ね), contoh kalimat memakai ⑧-⑲ di buku, kosakata 56 jadi 33 kata (kata yang dikeluarkan masuk kamus tersembunyi supaya terjemahan tetap berwarna). Pola ようび, menit/はん/ごぜん/ごご, dan jam buka dihapus.
@@ -177,7 +212,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-20.119"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-20.125"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji"][_p.sk||0]||"aurora"}catch(e){document.documentElement.dataset.style="aurora"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1616,7 +1651,7 @@ var PEL=[[
 ],[
 {t:KSAD,d:'Cara menunjuk benda dan menyebut namanya.',f:'Memberi tahu benda apa itu.',c:'これ untuk benda dekat pembicara, それ dekat lawan bicara, あれ jauh dari kalian berdua.',r:'<n>kata tunjuk</n> <x>は</x> <n>kata benda</n> <x>です</x>',b:[['Kata tunjuk','ini','これ'],['Kata benda','buku','ほん']]},
 {d:'Cara bilang benda ini milik siapa, tanpa menyebut bendanya lagi.',f:'Dipakai kalau bendanya sudah jelas.',c:'Sebut pemiliknya, tambahkan の, lalu です.',r:'<n>kata tunjuk</n> <x>は</x> <n>pemilik</n> <x>の です</x>',b:[['Kata tunjuk','ini','これ'],['Pemilik','saya','わたし']]},
-{d:'Sama seperti pola sebelumnya, tetapi bendanya disebut.',f:'Menyebut milik siapa dan benda apa sekaligus.',c:'Urutannya pemilik, の, baru bendanya. Terbalik dari bahasa Indonesia.',r:'<n>kata tunjuk</n> <x>は</x> <n1>pemilik</n1> <x>の</x> <n2>benda</n2> <x>です</x>',b:[['Kata tunjuk','ini','これ'],['Pemilik','saya','わたし'],['Benda','payung','かさ']]},
+{d:'Menyebut pemilik dan bendanya sekaligus, misalnya わたしの かさ (payungku).',f:'Menyebut milik siapa dan benda apa sekaligus.',c:'Urutannya pemilik, の, baru bendanya. Terbalik dari bahasa Indonesia.',r:'<n>kata tunjuk</n> <x>は</x> <n1>pemilik</n1> <x>の</x> <n2>benda</n2> <x>です</x>',b:[['Kata tunjuk','ini','これ'],['Pemilik','saya','わたし'],['Benda','payung','かさ']]},
 {t:["この・その・あの harus diikuti benda", [["Jarak", "Berdiri sendiri", "Harus + benda"], ["Dekat saya", "〔これ〕", "〔この ほん〕 buku ini"], ["Dekat kamu", "〔それ〕", "〔その ほん〕 buku itu"], ["Jauh dari kita", "〔あれ〕", "〔あの ほん〕 buku itu di sana"], ["Tanya", "〔どれ〕", "〔どの ほん〕 buku yang mana"]]],d:'この berarti “... ini” dan selalu menempel pada benda.',f:'Menunjuk satu benda tertentu, lalu menyebut pemiliknya.',c:'この, その, atau あの harus langsung diikuti benda. Tidak boleh berdiri sendiri.',r:'<x>この</x> <n1>benda</n1> <x>は</x> <n2>pemilik</n2> <x>の です</x>',b:[['Penunjuk','ini','この'],['Benda','payung','かさ'],['Pemilik','saya','わたし']]},
 {d:'Cara bertanya dengan dua pilihan.',f:'Memastikan yang mana dari dua benda.',c:'Buat dua pertanyaan berurutan. Jawab langsung pilihannya, tanpa はい atau いいえ.',r:'<n>kata tunjuk</n> <x>は</x> <n1>kata benda 1</n1> <x>ですか</x>、<n2>kata benda 2</n2> <x>ですか</x>',b:[['Kata tunjuk','ini','これ'],['Pilihan pertama','pensil','えんぴつ'],['Pilihan kedua','ballpoin','ボールペン']]}
 ],[
@@ -2423,6 +2458,56 @@ K('Bilang lantai: ～かい, なんがい',
 function cut(i,n){var m=D[i][1].length-n;if(m<1)return;D[i][1]=D[i][1].slice(0,m);TT[i]=(TT[i]||[]).slice(0,m);EX[i]=(EX[i]||[]).slice(0,m);if(AR[i])AR[i]=AR[i].slice(0,m);if(M[i])M[i]=M[i].slice(0,m);PEL[i]=(PEL[i]||[]).slice(0,m)}
 cut(2,2);
 window.MNCUT=cut;
+/*MNDEL (v.120): lepas pola di indeks tertentu (0-based, dari urutan tampil sekarang) bab i dari D, TT, EX, AR, M, PEL. Aman untuk data tersimpan karena P.mn.ok dan mnS().bk memakai nomor BAB, bukan nomor pola. Dipakai menyamakan isi bab dengan buku (tabel pola Japan Foundation, yg.jpf.go.jp).*/
+function del(i,drop){function f(a){return Array.isArray(a)?a.filter(function(_,k){return drop.indexOf(k)<0}):a}D[i][1]=f(D[i][1]);TT[i]=f(TT[i]||[]);EX[i]=f(EX[i]||[]);if(AR[i])AR[i]=f(AR[i]);if(M[i])M[i]=f(M[i]);PEL[i]=f(PEL[i]||[])}
+window.MNDEL=del;
+function ro(i,o){function pk(a){return Array.isArray(a)?o.map(function(k){return a[k]}):a}D[i][1]=pk(D[i][1]);TT[i]=pk(TT[i]);EX[i]=pk(EX[i]);if(AR[i])AR[i]=pk(AR[i]);if(M[i])M[i]=pk(M[i]);PEL[i]=pk(PEL[i])}
+window.MNRO=ro;
+/*Item 22 (v.122) Bab 1, urutan buku: です, じゃ ありません, ですか, N1のN2, も, ～歳. Lepas だれ/どなた (4), なんさい/おいくつ (6), はじめまして (7); tambah N1のN2 di akhir lalu urutkan.*/
+del(0,[4,6,7]);
+add(0,[
+K('Menyambung dua kata benda: A の B (asal, organisasi)',
+ '<n1>KB1</n1> <x>の</x> <n2>KB2</n2>','Karyawan IMC','IMC:IMC:n,の:no:x,しゃいん:shain:n',
+ [['Miller adalah karyawan IMC.','ミラーさん:Mirā san:n,は:wa:x,IMC:IMC:n,の:no:x,しゃいん:shain:n,です。:desu:x'],['Santos adalah mahasiswa Universitas Fuji.','サントスさん:Santosu san:n,は:wa:x,ふじだいがく:Fuji daigaku:n,の:no:x,がくせい:gakusei:n,です。:desu:x'],['Wat adalah dosen Universitas Sakura.','ワットさん:Watto san:n,は:wa:x,さくらだいがく:Sakura daigaku:n,の:no:x,せんせい:sensei:n,です。:desu:x']],
+ {d:'Cara menyambung dua kata benda dengan の. Di bab ini の menunjukkan asal atau organisasi seseorang.',
+  f:'Menyebut tempat kerja, sekolah, atau perusahaan seseorang bersama profesinya.',
+  c:'Taruh nama organisasi di depan, sambung dengan の, lalu profesi atau statusnya. Urutannya selalu organisasi dulu, baru profesi: IMC の しゃいん, bukan kebalikannya.',
+  r:'<n1>organisasi</n1> <x>の</x> <n2>profesi</n2>',
+  b:[['Organisasi','IMC','IMC'],['Penyambung','(dari / milik)','の'],['Profesi','karyawan','しゃいん']],
+  q:{j:'ミラーさん:n,は:x,しゃいん:n,ですか。:x',a:'Apakah Miller karyawan?',ans:[['Ya, karyawan IMC.','はい:x,IMC:n,の:x,しゃいん:n,です。:x']]}})
+]);
+ro(0,[0,1,2,5,3,4]);
+/*Item 22 (v.124) Bab 1 mengikuti Grammar Notes buku: ～さん (bukan ～さい). Kartu ～さい tetap ada di kode di atas tetapi dilepas lewat del(0,[5]); hapus baris del dan add berikut untuk memulihkan.*/
+del(0,[5]);
+TG['さん']='Tn. / Nn.';
+add(0,[
+K('Menyebut orang lain: nama + ～さん',
+ '<n>nama</n><x>さん</x>','Pak Miller','ミラー:Mirā:n,さん:san:x',
+ [['Apakah Anda Pak Santos?','あなた:anata:n,は:wa:x,サントス:Santosu:n,さん:san:x,ですか。:desuka:x'],['Miller adalah karyawan.','ミラー:Mirā:n,さん:san:x,は:wa:x,かいしゃいん:kaishain:n,です。:desu:x'],['Saya Miller. (tanpa さん)','わたし:watashi:n,は:wa:x,ミラー:Mirā:n,です。:desu:x']],
+ {t:['Kapan memakai さん',[['Situasi','Pakai さん?','Contoh'],['Menyebut orang lain','ya','ミラーさん⟦Mirā san⟧'],['Menyebut dirimu sendiri','tidak','わたしは ミラーです。⟦watashi wa Mirā desu⟧']]],
+  d:'Cara menyebut orang lain dengan hormat: tambahkan さん setelah namanya.',
+  f:'Menyebut nama orang lain dengan sopan.',
+  c:'Taruh さん langsung setelah nama orang lain, tanpa spasi. さん tidak dipakai untuk dirimu sendiri: bilang わたしは ミラーです, bukan ミラーさんです. Lebih sopan memanggil orang dengan nama + さん daripada あなた. さん dipakai untuk pria maupun wanita dan tidak berubah.',
+  r:'<n>nama</n><x>さん</x>',
+  b:[['Nama','Miller','ミラー'],['Sapaan hormat','Tuan / Nyonya','さん']],
+  q:{j:'サントス:n,さん:x,は:x,がくせい:n,ですか。:x',a:'Apakah Pak Santos mahasiswa?',ans:[['Ya, mahasiswa.','はい、:x,がくせい:n,です。:x']]}})
+]);
+ro(0,[0,1,2,4,3,5]);
+/*Bab 2, urutan buku: これ/それ/あれは N; ～か ～か; [人]のN; これは [人]のです; この Nは [人]のです; N1のN2 (isi). Lepas なんですか (5), そうです (6), だれの (7); tambah N1のN2 di akhir lalu urutkan.*/
+/*Item 22 (v.124) Bab 2: そうです dipulihkan (butir Grammar Notes). Hanya なんですか (5) dan だれの (7) yang dilepas.*/
+del(1,[5,7]);
+add(1,[
+K('Menyambung dua kata benda: A の B (isi atau jenis)',
+ '<n1>KB1</n1> <x>の</x> <n2>KB2</n2>','Buku komputer','コンピューター:konpyūtā:n,の:no:x,ほん:hon:n',
+ [['Ini buku komputer.','これ:kore:n,は:wa:x,コンピューター:konpyūtā:n,の:no:x,ほん:hon:n,です。:desu:x'],['Itu majalah mobil.','それ:sore:n,は:wa:x,くるま:kuruma:n,の:no:x,ざっし:zasshi:n,です。:desu:x'],['Itu buku bahasa Jepang.','あれ:are:n,は:wa:x,にほんご:nihongo:n,の:no:x,ほん:hon:n,です。:desu:x']],
+ {d:'の yang menerangkan isi atau jenis sebuah benda. Berbeda dengan の pemilik (わたしの ほん).',
+  f:'Menyebut benda itu tentang apa atau jenis apa, misalnya buku bahasa Jepang atau majalah mobil.',
+  c:'Taruh kata yang menerangkan isi atau jenis di depan, sambung dengan の, lalu bendanya. Terjemahkan dari belakang: ほん (buku) tentang コンピューター (komputer).',
+  r:'<n1>isi / jenis</n1> <x>の</x> <n2>benda</n2>',
+  b:[['Isi / jenis','komputer','コンピューター'],['Penyambung','(tentang / jenis)','の'],['Benda','buku','ほん']],
+  q:{j:'これ:n,は:x,コンピューター:n,の:x,ほん:n,ですか。:x',a:'Apakah ini buku komputer?',ans:[['Ya, ini buku komputer.','はい:x,コンピューター:n,の:x,ほん:n,です。:x']]}})
+]);
+ro(1,[0,3,5,4,2,6,1]);
 })();
 /*BAB5: Minna Bab 5 dilengkapi (v.113): bulan, tanggal, kapan (いつ), ulang tahun. Memakai MNADD (add dari blok BAB123).*/
 (function(){
@@ -2481,8 +2566,43 @@ K('Tanya ulang tahun: たんじょうびは いつですか',
   b:[['Topik','ulang tahun','たんじょうび'],['Penanda topik','(penanda topik)','は'],['Kata tanya','kapan','いつ']],
   q:{j:'ミラーさん:n,の:x,たんじょうび:n,は:x,いつ:x,ですか。:x',a:'Kapan ulang tahun Miller?',ans:[['Tanggal 1 April.','しがつ:n,ついたち:n,です。:x']]}})
 ]);
-/*PANGKAS Bab 5 (v.119): lepas 1 pola terakhir (たんじょうびは いつですか), kodenya tetap ada di atas; hapus baris MNCUT berikut untuk memulihkan.*/
-window.MNCUT(4,1);
+/*PANGKAS Bab 5 (v.120): samakan dengan buku (5 butir: へ, で, と, に+waktu, たんじょうび). Lepas ～がつ (idx 3) dan ～にち (idx 4); tabel bulan dan tanggal tetap ada di menu Angka dan kamus tersembunyi. Kodenya tetap ada di atas; hapus baris MNDEL berikut untuk memulihkan.*/
+window.MNDEL(4,[3,4,6]);
+/*Item 22 (v.124) Bab 5 mengikuti Grammar Notes buku: ulang tahun dilepas (hanya di contoh kalimat buku); ditambah どこ[へ]も, ～よ, そうですね.*/
+TG['どこへも']='ke mana pun';TG['よ']='ya, lho';TG['そうですね']='iya ya / hmm';
+window.MNADD(4,[
+K('Menyangkal semua tujuan: どこ[へ]も いきません',
+ '<x>どこ[へ]も</x> <v>KK</v><x>ません</x>','Tidak pergi ke mana-mana.','どこへも:doko e mo:x,いきません。:ikimasen:v',
+ [['Saya tidak pergi ke mana-mana.','わたし:watashi:n,は:wa:x,どこへも:doko e mo:x,いきません。:ikimasen:v'],['Kemarin tidak pergi ke mana-mana.','きのう:kinō:n,どこへも:doko e mo:x,いきませんでした。:ikimasen deshita:v']],
+ {t:['Pertanyaan dan dua jawaban',[['Pertanyaan','Ada tujuan','Tidak ada tujuan'],['《どこへ いきますか。|Pergi ke mana?》','〔がっこうへ いきます〕','〔どこへも いきません〕']]],
+  d:'Cara menjawab “tidak ke mana-mana” untuk pertanyaan どこへ いきますか.',
+  f:'Mengatakan bahwa kamu tidak pergi ke tujuan mana pun.',
+  c:'Pasang どこへも di depan kata kerja negatif: どこへも いきません (tidak pergi ke mana pun). Partikel へ boleh dihilangkan: どこも いきません. Kata kerjanya harus bentuk negatif.',
+  r:'<x>どこ[へ]も</x> <v>kata kerja</v><x>ません</x>',
+  b:[['Kata tanya + も','ke mana pun','どこへも'],['Kata kerja negatif','tidak pergi','いきません']],
+  q:{j:'どこ:x,へ:x,いきますか。:v',a:'Pergi ke mana?',ans:[['Tidak pergi ke mana-mana.','どこへも:x,いきません。:v']]}}),
+K('Menegaskan informasi: ～よ',
+ '<n>kalimat</n> <x>よ</x>','Kereta ini pergi ke Osaka, lho.','この:kono:x,でんしゃ:densha:n,は:wa:x,おおさか:Ōsaka:n,へ:e:x,いきます:ikimasu:v,よ。:yo:x',
+ [['Minggu depan saya pergi ke Jepang, lho.','らいしゅう:raishū:n,にほん:Nihon:n,へ:e:x,いきます:ikimasu:v,よ。:yo:x'],['Besok saya tidak datang ke kantor, lho.','あした:ashita:n,かいしゃ:kaisha:n,へ:e:x,きません:kimasen:v,よ。:yo:x']],
+ {t:['よ dan ね',[['Akhiran','Fungsi','Contoh'],['よ','memberi tahu atau menegaskan hal yang belum diketahui lawan bicara','《いきますよ。|Saya pergi, lho.》'],['ね','mengajak lawan bicara setuju atau memastikan','《いきますね。|Pergi, ya.》']]],
+  d:'Kata kecil よ di akhir kalimat untuk memberi tahu atau menegaskan sesuatu kepada lawan bicara.',
+  f:'Memberi informasi yang belum diketahui lawan bicara, atau menekankan pendapatmu.',
+  c:'Taruh よ di akhir kalimat, setelah bentuk sopan (ます atau です): いきますよ. Pakai saat kamu tahu sesuatu yang belum diketahui lawan bicara, atau ingin menegaskan. Bedanya dengan ね: よ memberi tahu, ね mengajak lawan bicara setuju.',
+  r:'<n>kalimat</n> <x>よ</x>',
+  b:[['Kalimat','kereta ini pergi ke Osaka','この でんしゃは おおさかへ いきます'],['Penegas','lho / ya','よ']],
+  q:{j:'この:x,でんしゃ:n,は:x,おおさか:n,へ:x,いきますか。:v',a:'Apakah kereta ini pergi ke Osaka?',ans:[['Ya, pergi, lho.','はい、:x,いきますよ。:v']]}}),
+K('Menyetujui dan berpikir sejenak: そうですね',
+ '<x>そうですね</x>','Iya, ya. / Hmm, coba lihat.','そうですね。:sō desu ne:x',
+ [['Hmm... saya pergi bersama Miller.','そうですね。:sō desu ne:x,ミラーさん:Mirā san:n,と:to:x,いきます。:ikimasu:v'],['Iya, ya. Minggu depan saya pergi.','そうですね。:sō desu ne:x,らいしゅう:raishū:n,いきます。:ikimasu:v']],
+ {t:['Dua pemakaian そうですね',[['Pemakaian','Arti','Cara ucap'],['Menyetujui lawan bicara','iya, betul','nada turun, singkat'],['Berpikir sebelum menjawab','hmm, coba lihat','agak panjang, lalu lanjut menjawab']]],
+  d:'Ungkapan untuk menyetujui kata-kata lawan bicara, atau mengisi jeda saat berpikir sebelum menjawab.',
+  f:'Menyetujui lawan bicara, atau memberi waktu berpikir sebelum menjawab pertanyaan.',
+  c:'Ucapkan そうですね sebagai tanggapan. Dengan nada turun dan singkat, artinya setuju (iya, ya). Diucapkan agak panjang sebelum jawaban, artinya sedang berpikir (hmm, coba lihat). Sering dipakai di awal jawaban, lalu disambung kalimat jawabannya.',
+  r:'<x>そうですね</x>',
+  b:[['Tanggapan','iya, ya / hmm','そうです'],['Penanda ajak setuju','ya','ね']],
+  q:{j:'いつ:x,にほん:n,へ:x,いきますか。:v',a:'Kapan pergi ke Jepang?',ans:[['Hmm... minggu depan.','そうですね。:x,らいしゅう:n,いきます。:v']]}})
+]);
+window.MNRO(4,[0,4,1,2,3,5,6]);
 })();
 /*BAB6-14: tambahan Bab 6, 8, 11 (v.115) lewat MNADD; kosakata Bab 14 ada di VO[13].*/
 (function(){
@@ -2574,6 +2694,197 @@ K('Membatasi: ～だけ (“hanya”)',
   r:'<n>jumlah</n><x>だけ</x> <v>kata kerja</v><x>ます</x>',
   b:[['Benda','apel','りんご'],['Jumlah','satu (benda)','ひとつ'],['Pembatas','hanya','だけ']]})
 ]);
+/*PANGKAS Bab 8 (v.120): buku hanya 3 butir (NはA です, negatif, A di depan benda); lepas 3 pola terakhir (どうですか/どんな, とても/あまり, ～が). Kodenya tetap ada; hapus baris MNCUT berikut untuk memulihkan.*/
+/*Item 22 (v.124): kartu どうですか/どんな, とても/あまり, ～が dipulihkan (butir Grammar Notes Bab 8); baris MNCUT dihapus.*/
+/*Item 22 (v.123) Bab 8, urutan buku: NはA です (na dan -i satu kartu), negatif, A di depan benda. Kartu -na (idx 0) dipakai sebagai kartu gabungan: judul, rumus, contoh (digabung dengan contoh -i), kartu pola diperbarui; kartu -i (idx 1) dilepas; urutan diubah.*/
+(function(){var i=7,p=PEL[i][0];
+TT[i][0]='Bilang sesuatu itu bagaimana: kata sifat-na dan kata sifat-i';
+D[i][1][0].f='<n>KB</n> <x>は</x> <an>KS-na</an> / <ai>KS-i</ai> <x>です</x>';
+EX[i][0]=EX[i][0].concat(EX[i][1]);
+if(M[i])M[i][0]='N itu Adj-na / Adj-i';
+p.d='Cara bilang sesuatu itu bagaimana, memakai kata sifat-na maupun kata sifat-i.';
+p.c='Kedua jenis kata sifat dipakai apa adanya sebelum です. Kata sifat-na tanpa な: しずか です (tenang), きれい です (bersih). Kata sifat-i berakhir い: おいしい です (enak), たかい です (mahal atau tinggi).';
+p.r='<n>kata benda</n> <x>は</x> <an>kata sifat-na</an> / <ai>kata sifat-i</ai> <x>です</x>';
+window.MNDEL(i,[1]);window.MNRO(i,[0,2,1,5,4,3]);})();
+/*Item 22 (v.125) Grammar Notes Bab 3, 6, 7, 9, 10, 11 (lihat CATATAN-AI item 22 untuk daftar butir).*/
+(function(){
+function tg(k,v){TG[k]=TG[k]||v}
+tg('お','awalan hormat');tg('なん','tanya: apa');tg('なに','tanya: apa');tg('どうして','tanya: kenapa');tg('よく','dengan baik');tg('だいたい','kurang lebih');tg('すこし','sedikit');tg('ぜんぜん','sama sekali');tg('たくさん','banyak');tg('や','dan (contoh)');tg('うえ','atas');tg('した','bawah');tg('まえ','depan');tg('うしろ','belakang');tg('となり','sebelah');tg('なか','dalam');tg('から','karena');tg('で','dengan / di');tg('かい','kali');
+/* ===== Bab 3: lepas いくら dan bilangan (bukan butir buku), tambah こ・そ・あ・ど dan お～ ===== */
+window.MNDEL(2,[4,5]);
+window.MNADD(2,[
+K('Seri ko-so-a-do: awalan dan akhiran',
+ '<x>こ・そ・あ・ど</x> + <x>れ・の・こ・ちら</x>','Ini, itu, itu (jauh), yang mana.','これ:kore:n,それ:sore:n,あれ:are:n,どれ:dore:n',
+ [['Ini kantin, itu kantor, di sana toilet.','ここ:koko:n,は:wa:x,しょくどう:shokudō:n,です。:desu:x,そこ:soko:n,は:wa:x,じむしょ:jimusho:n,です。:desu:x,あそこ:asoko:n,は:wa:x,トイレ:toire:n,です。:desu:x'],['Toilet ada di mana?','トイレ:toire:n,は:wa:x,どこ:doko:n,ですか。:desuka:x'],['Pintu masuk ada di sebelah mana?','いりぐち:iriguchi:n,は:wa:x,どちら:dochira:n,ですか。:dochira desuka:x']],
+ {t:['Awalan menentukan jarak',[['Awalan','Jarak','Contoh'],['<x>ko-</x>','dekat saya','これ・この・ここ・こちら'],['<x>so-</x>','dekat kamu','それ・その・そこ・そちら'],['<x>a-</x>','jauh dari kita berdua','あれ・あの・あそこ・あちら'],['<x>do-</x>','kata tanya','どれ・どの・どこ・どちら']]],
+  d:'Pola yang sama dipakai untuk semua kata tunjuk: awalan menentukan jarak, akhiran menentukan jenis.',
+  f:'Memilih kata tunjuk yang tepat untuk benda, tempat, dan arah.',
+  c:'Hafalkan empat awalan: ko- (dekat saya), so- (dekat kamu), a- (jauh dari kalian berdua), do- (kata tanya). Lalu tambahkan akhiran sesuai jenisnya: -re untuk benda, -no untuk kata yang harus diikuti benda, -ko untuk tempat, -chira untuk arah atau versi sopan. Satu keunikan: あそこ dibaca a + soko, bukan akoko.',
+  r:'<x>こ・そ・あ・ど</x> + <x>れ・の・こ・ちら</x>',
+  b:[['Awalan dekat saya','ko-','こ'],['Akhiran tempat','-ko','こ']],
+  q:{j:'トイレ:n,は:x,どこ:x,ですか。:x',a:'Toilet ada di mana?',ans:[['Di sana.','あそこ:x,です。:x']]}}),
+K('Awalan sopan お～',
+ '<x>お</x><n>kata benda</n>','Negara Anda','お:o:x,くに:kuni:n',
+ [['Anda dari negara mana?','お:o:x,くに:kuni:n,は:wa:x,どちら:dochira:n,ですか。:dochira desuka:x'],['Siapa nama Anda?','お:o:x,なまえ:namae:n,は:wa:x,なんですか。:nan desu ka:x'],['Di mana rumah Anda?','お:o:x,うち:uchi:n,は:wa:x,どちら:dochira:n,ですか。:dochira desuka:x']],
+ {t:['Tanpa お dan dengan お',[['Tanpa お','Dengan お','Arti'],['くに⟦kuni⟧','おくに⟦okuni⟧','negara (milik lawan bicara)'],['なまえ⟦namae⟧','おなまえ⟦onamae⟧','nama (milik lawan bicara)'],['うち⟦uchi⟧','おうち⟦ouchi⟧','rumah (milik lawan bicara)']]],
+  d:'Awalan sopan お yang ditaruh di depan kata untuk menghormati lawan bicara atau orang yang dibicarakan.',
+  f:'Menunjukkan rasa hormat pada milik atau urusan lawan bicara.',
+  c:'Taruh お di depan kata yang berkaitan dengan lawan bicara atau orang yang dihormati: おくに, おなまえ. Jangan pasang お pada milikmu sendiri: bilang わたしの くに, bukan おくに.',
+  r:'<x>お</x><n>kata benda</n>',
+  b:[['Awalan hormat','(hormat)','お'],['Kata','negara','くに']],
+  q:{j:'お:x,くに:n,は:x,どちら:n,ですか。:x',a:'Anda dari negara mana?',ans:[['Dari Jepang.','にほん:n,です。:x']]}})
+]);
+/* ===== Bab 6: tambah Nをします dan なん/なに ===== */
+window.MNADD(5,[
+K('Kata benda kegiatan + をします',
+ '<n>KB-kegiatan</n><x>を</x> <x>します</x>','Bermain sepak bola.','サッカー:sakkā:n,を:o:x,します。:shimasu:v',
+ [['Bermain tenis.','テニス:tenisu:n,を:o:x,します。:shimasu:v'],['Mengerjakan PR.','しゅくだい:shukudai:n,を:o:x,します。:shimasu:v'],['Hari Minggu bermain tenis.','にちようび、:nichiyōbi:n,テニス:tenisu:n,を:o:x,します。:shimasu:v']],
+ {t:['Kegiatan yang memakai します',[['Kegiatan','Arti','Dengan します'],['サッカー⟦sakkā⟧','sepak bola','サッカーを します⟦sakkā o shimasu⟧'],['しゅくだい⟦shukudai⟧','PR','しゅくだいを します⟦shukudai o shimasu⟧'],['かいぎ⟦kaigi⟧','rapat','かいぎを します⟦kaigi o shimasu⟧']]],
+  d:'します berarti “melakukan”, dan bisa dipasang pada banyak kata benda kegiatan.',
+  f:'Menyebut olahraga, permainan, atau kegiatan yang dilakukan.',
+  c:'Taruh kata benda kegiatan (olahraga, permainan, rapat, pekerjaan) sebelum を, lalu tutup dengan します. Hasilnya berarti “melakukan ...”. Bentuknya mengikuti ます biasa: します, しません, しました, しませんでした.',
+  r:'<n>KB-kegiatan</n><x>を</x> <x>します</x>',
+  b:[['Kegiatan','sepak bola','サッカー'],['Penanda benda','(penanda benda)','を'],['Melakukan','melakukan','します']],
+  q:{j:'いっしょに:x,テニス:n,を:x,しませんか。:v',a:'Mau main tenis bareng?',ans:[['Ya, ayo main.','ええ、:x,しましょう。:v']]}}),
+K('Kata tanya なん dan なに',
+ '<x>なん</x> + <x>です・の</x> / <x>なに</x> + <x>を・が・も</x>','Apa? (dua bentuk)','これ:kore:n,は:wa:x,なん:nan:x,ですか。:desuka:x',
+ [['Apa yang kamu baca?','なに:nani:x,を:o:x,よみますか。:yomimasu ka:v'],['Ini apa?','これ:kore:n,は:wa:x,なん:nan:x,ですか。:desuka:x'],['Sekarang jam berapa?','いま:ima:n,なんじ:nanji:n,ですか。:desuka:x']],
+ {t:['なん atau なに',[['Bentuk','Dipakai sebelum','Contoh'],['なん⟦nan⟧','です, の, dan kata bantu bilangan (じ, さい)','なんですか・なんの・なんじ'],['なに⟦nani⟧','を, が, も, dan partikel lain','なにを・なにが・なにも']]],
+  d:'なん dan なに sama-sama berarti “apa”; pilihan bentuknya tergantung kata sesudahnya.',
+  f:'Memilih bentuk yang tepat saat bertanya “apa”.',
+  c:'Pakai なん sebelum です, の, dan kata bantu bilangan seperti じ dan さい. Pakai なに sebelum を, が, も, dan partikel lain. Contohnya なんですか, tetapi なにを しますか.',
+  r:'<x>なん</x> + <x>です・の</x> / <x>なに</x> + <x>を・が・も</x>',
+  b:[['Kata tanya','apa','なん / なに'],['Sebelum です','pakai なん','なん'],['Sebelum を','pakai なに','なに']],
+  q:{j:'なに:x,を:x,たべますか。:v',a:'Makan apa?',ans:[['Makan roti.','パン:n,を:x,たべます。:v']]}})
+]);
+window.MNRO(5,[0,5,4,6,1,2,3]);
+/* ===== Bab 7: tambah 語で何ですか, もらいます dst., penghilangan partikel ===== */
+window.MNADD(6,[
+K('Tanya padanan kata: ～は ～ごで なんですか',
+ '<n>KB</n> <x>は</x> <n>bahasa</n><x>で</x> <x>なんですか</x>','Apa “terima kasih” dalam bahasa Inggris?','ありがとう:arigatō:n,は:wa:x,えいご:eigo:n,で:de:x,なんですか。:nan desu ka:x',
+ [['Apa “sayonara” dalam bahasa Inggris?','さようなら:sayōnara:n,は:wa:x,えいご:eigo:n,で:de:x,なんですか。:nan desu ka:x'],['Apa “book” dalam bahasa Jepang?','Book:Book:n,は:wa:x,にほんご:nihongo:n,で:de:x,なんですか。:nan desu ka:x'],['Apa “terima kasih” dalam bahasa Indonesia?','ありがとう:arigatō:n,は:wa:x,インドネシアご:Indoneshia go:n,で:de:x,なんですか。:nan desu ka:x']],
+ {t:['Nama bahasa',[['Bahasa','Arti','Pertanyaan'],['えいご⟦eigo⟧','bahasa Inggris','えいごで なんですか'],['にほんご⟦nihongo⟧','bahasa Jepang','にほんごで なんですか'],['インドネシアご⟦Indoneshia go⟧','bahasa Indonesia','インドネシアごで なんですか']]],
+  d:'Cara bertanya padanan kata atau kalimat dalam bahasa lain.',
+  f:'Menanyakan “kata ini dalam bahasa ... apa?”.',
+  c:'Sebut kata yang ditanyakan, lalu は, nama bahasa + で, dan tutup dengan なんですか. で di sini menunjukkan alat atau cara (bahasa sebagai alat). Jawab dengan menyebut padanannya.',
+  r:'<n>kata</n> <x>は</x> <n>bahasa</n><x>で</x> <x>なんですか</x>',
+  b:[['Kata','terima kasih','ありがとう'],['Bahasa','bahasa Inggris','えいご'],['Penanda alat','dengan / dalam','で']],
+  q:{j:'ありがとう:n,は:x,えいご:n,で:x,なんですか。:x',a:'Apa “terima kasih” dalam bahasa Inggris?',ans:[['Thank you.','Thank you:x,です。:x']]}}),
+K('Menerima: ～に ～を もらいます',
+ '<n>penerima</n> <x>は</x> <n>pemberi</n><x>に</x> <n>KB</n><x>を</x> <x>もらいます</x>','Saya menerima bunga dari teman.','わたし:watashi:n,は:wa:x,ともだち:tomodachi:n,に:ni:x,はな:hana:n,を:o:x,もらいます。:moraimasu:v',
+ [['Saya meminjam buku dari Yamada.','わたし:watashi:n,は:wa:x,やまださん:Yamada san:n,に:ni:x,ほん:hon:n,を:o:x,かりました。:karimashita:v'],['Saya belajar bahasa Jepang dari guru.','わたし:watashi:n,は:wa:x,せんせい:sensei:n,に:ni:x,にほんご:nihongo:n,を:o:x,ならいます。:naraimasu:v'],['Saya menerima cokelat dari Karina.','わたし:watashi:n,は:wa:x,カリナさん:Karina san:n,に:ni:x,チョコレート:chokorēto:n,を:o:x,もらいました。:moraimashita:v']],
+ {t:['Pasangan kata kerja memberi dan menerima',[['Sisi pemberi','Sisi penerima','Arti'],['あげます⟦agemasu⟧','もらいます⟦moraimasu⟧','memberi / menerima'],['かします⟦kashimasu⟧','かります⟦karimasu⟧','meminjamkan / meminjam'],['おしえます⟦oshiemasu⟧','ならいます⟦naraimasu⟧','mengajar / belajar']]],
+  d:'Kata kerja menerima, kebalikan dari あげます.',
+  f:'Menyebut dari siapa kamu menerima, meminjam, atau belajar sesuatu.',
+  c:'Pola: penerima は pemberi に benda を もらいます. Penerima ada di depan sebagai pokok kalimat, pemberi diikuti に yang berarti “dari”. Pasangan kata kerjanya: あげます dan もらいます, かします dan かります, おしえます dan ならいます.',
+  r:'<n>penerima</n> <x>は</x> <n>pemberi</n><x>に</x> <n>benda</n><x>を</x> <x>もらいます</x>',
+  b:[['Penerima','saya','わたし'],['Pemberi','teman','ともだち'],['Kata kerja','menerima','もらいます']],
+  q:{j:'だれ:x,に:x,ほん:n,を:x,かりましたか。:v',a:'Pinjam buku dari siapa?',ans:[['Dari Yamada.','やまださん:n,に:x,かりました。:v']]}}),
+K('Menghilangkan partikel dalam percakapan',
+ '<n>KB</n><x>、</x> <v>kalimat</v>','Mau minum kopi?','コーヒー、:kōhī:n,のみませんか。:nomimasen ka:v',
+ [['Besok mau ke mana?','あした、:ashita:n,どこ:doko:x,いきますか。:ikimasu ka:v'],['Tolong beri ini.','これ、:kore:n,ください。:kudasai:x']],
+ {t:['Bentuk lengkap dan bentuk percakapan',[['Lengkap','Dalam percakapan','Catatan'],['《コーヒーを のみませんか。|Mau minum kopi?》','〔コーヒー、のみませんか〕','を dihilangkan'],['《あしたは どこへ いきますか。|Besok mau ke mana?》','〔あした、どこへ いきますか〕','は dihilangkan'],['《これを ください。|Tolong beri ini.》','〔これ、ください〕','を dihilangkan']]],
+  d:'Dalam percakapan sehari-hari, partikel は, を, dan が sering dihilangkan kalau maknanya sudah jelas.',
+  f:'Bicara lebih santai dan singkat.',
+  c:'Hilangkan partikel は, を, atau が, dan gantikan dengan jeda singkat setelah kata bendanya. Lakukan hanya kalau artinya tetap jelas dari konteks. Partikel seperti に dan で biasanya tetap dipertahankan. Dalam tulisan formal, pakai bentuk lengkap.',
+  r:'<n>KB</n><x>、</x> <v>kata kerja</v>',
+  b:[['Kata benda','kopi','コーヒー'],['Partikel hilang','(を dihilangkan)','、']],
+  q:{j:'コーヒー、:n,のみませんか。:v',a:'Mau minum kopi?',ans:[['Ya, mau.','ええ、:x,のみます。:v']]}})
+]);
+window.MNRO(6,[0,3,1,4,2,5]);
+/* ===== Bab 9: tambah あります/わかります, どんな, adverbia, どうして ===== */
+window.MNADD(8,[
+K('Punya atau mengerti: ～が あります / わかります',
+ '<n>KB1</n><x>は</x> <n>KB2</n><x>が</x> <x>あります</x> / <x>わかります</x>','Saya punya mobil.','わたし:watashi:n,は:wa:x,くるま:kuruma:n,が:ga:x,あります。:arimasu:v',
+ [['Saya mengerti bahasa Jepang.','わたし:watashi:n,は:wa:x,にほんご:nihongo:n,が:ga:x,わかります。:wakarimasu:v'],['Saya punya waktu.','わたし:watashi:n,は:wa:x,じかん:jikan:n,が:ga:x,あります。:arimasu:v'],['Saya suka olahraga.','わたし:watashi:n,は:wa:x,スポーツ:supōtsu:n,が:ga:x,すきです。:suki desu:an']],
+ {t:['Empat kata dengan が',[['Pola','Arti','Contoh'],['～が あります','punya','くるまが あります'],['～が わかります','mengerti','にほんごが わかります'],['～が すきです','suka','スポーツが すきです'],['～が じょうずです','pandai','りょうりが じょうずです']]],
+  d:'Dengan あります (punya) dan わかります (mengerti), benda yang dimiliki atau dimengerti ditandai が, bukan を.',
+  f:'Menyebut apa yang kamu punya atau mengerti.',
+  c:'Taruh が setelah benda yang dimiliki atau dimengerti. あります di sini berarti “punya”, bukan “ada di tempat”. Jangan pakai を karena kata kerja ini bukan kegiatan yang mengenai benda. Pola ini sama dengan すきです dan じょうずです.',
+  r:'<n>KB1</n><x>は</x> <n>KB2</n><x>が</x> <v>あります / わかります</v>',
+  b:[['Yang punya','saya','わたし'],['Yang dimiliki','mobil','くるま'],['Penanda','(penanda objek)','が']],
+  q:{j:'ミラーさん:n,は:x,にほんご:n,が:x,わかりますか。:v',a:'Apakah Miller mengerti bahasa Jepang?',ans:[['Ya, sedikit.','はい、:x,すこし:x,わかります。:v']]}}),
+K('Tanya jenis: どんな + kata benda',
+ '<x>どんな</x> <n>KB</n><x>が</x> <an>すき</an><x>ですか</x>','Olahraga apa yang kamu suka?','どんな:donna:x,スポーツ:supōtsu:n,が:ga:x,すきですか。:suki desu ka:an',
+ [['Musik seperti apa yang kamu suka?','どんな:donna:x,おんがく:ongaku:n,が:ga:x,すきですか。:suki desu ka:an'],['Saya suka sepak bola.','サッカー:sakkā:n,が:ga:x,すきです。:suki desu:an'],['Makanan seperti apa?','どんな:donna:x,たべもの:tabemono:n,ですか。:desu ka:x']],
+ {t:['どんな dan なに',[['Kata tanya','Arti','Contoh'],['どんな⟦donna⟧','jenis apa (diikuti benda)','どんな スポーツが すきですか'],['なに⟦nani⟧','apa (berdiri sendiri)','なにが すきですか']]],
+  d:'どんな artinya “seperti apa” atau “jenis apa”, dan langsung diikuti kata benda.',
+  f:'Menanyakan jenis atau sifat sebuah benda.',
+  c:'Taruh どんな langsung di depan kata benda, tanpa partikel. Jawab dengan menyebut jenisnya, bukan dengan はい atau いいえ: どんな スポーツが すきですか。 → サッカーが すきです。',
+  r:'<x>どんな</x> <n>KB</n><x>が</x> <an>すき</an><x>ですか</x>',
+  b:[['Kata tanya','seperti apa','どんな'],['Benda','olahraga','スポーツ']],
+  q:{j:'どんな:x,スポーツ:n,が:x,すきですか。:an',a:'Kamu suka olahraga apa?',ans:[['Suka sepak bola.','サッカー:n,が:x,すきです。:an']]}}),
+K('Kata keterangan: よく, だいたい, すこし, あまり, ぜんぜん',
+ '<x>kata keterangan</x> <v>kata kerja</v>','Saya mengerti sedikit.','すこし:sukoshi:x,わかります。:wakarimasu:v',
+ [['Saya mengerti dengan baik.','よく:yoku:x,わかります。:wakarimasu:v'],['Saya sama sekali tidak mengerti.','ぜんぜん:zenzen:x,わかりません。:wakarimasen:v'],['Saya tidak begitu mengerti.','あまり:amari:x,わかりません。:wakarimasen:v']],
+ {t:['Kata keterangan tingkat',[['Kata','Arti','Dipakai dengan'],['よく⟦yoku⟧','dengan baik','kalimat positif'],['だいたい⟦daitai⟧','kurang lebih, sebagian besar','kalimat positif'],['すこし⟦sukoshi⟧','sedikit','kalimat positif'],['あまり⟦amari⟧','tidak begitu','kalimat negatif'],['ぜんぜん⟦zenzen⟧','sama sekali tidak','kalimat negatif'],['たくさん⟦takusan⟧','banyak','jumlah']]],
+  d:'Kata keterangan yang menyatakan tingkat atau jumlah, ditaruh sebelum kata yang diterangkan.',
+  f:'Menyebut seberapa jauh sesuatu dilakukan atau dimengerti.',
+  c:'Taruh kata keterangan langsung sebelum kata kerja atau kata sifat: よく わかります (mengerti dengan baik). あまり dan ぜんぜん selalu diikuti bentuk negatif: ぜんぜん わかりません (sama sekali tidak mengerti). たくさん dipakai untuk jumlah banyak.',
+  r:'<x>kata keterangan</x> <v>kata kerja</v>',
+  b:[['Kata keterangan','dengan baik','よく'],['Kata kerja','mengerti','わかります']],
+  q:{j:'にほんご:n,が:x,わかりますか。:v',a:'Apakah kamu mengerti bahasa Jepang?',ans:[['Ya, sedikit mengerti.','はい、:x,すこし:x,わかります。:v'],['Tidak, sama sekali tidak.','いいえ、:x,ぜんぜん:x,わかりません。:v']]}}),
+K('Tanya alasan: どうして',
+ '<x>どうして</x> <v>kalimat</v><x>か</x>','Kenapa tidak makan?','どうして:dōshite:x,たべませんか。:tabemasen ka:v',
+ [['Kenapa tidak pergi?','どうして:dōshite:x,いきませんか。:ikimasen ka:v'],['Karena sibuk.','いそがしいですから。:isogashii desu kara:x']],
+ {t:['Tanya dan jawab alasan',[['Pertanyaan','Jawaban'],['《どうして いきませんか。|Kenapa tidak pergi?》','〔いそがしいですから〕'],['《どうして たべませんか。|Kenapa tidak makan?》','〔おなかが いっぱいですから〕']]],
+  d:'どうして berarti “kenapa”, dan jawabannya memakai から (“karena”).',
+  f:'Menanyakan alasan sesuatu.',
+  c:'Taruh どうして di awal kalimat tanya biasa. Jawab dengan menyebut alasan lalu から: いそがしいですから (karena sibuk). Kalau sudah jelas dari konteks, cukup jawab dengan alasannya saja.',
+  r:'<x>どうして</x> <v>kalimat</v><x>か</x>',
+  b:[['Kata tanya','kenapa','どうして'],['Alasan','karena','から']],
+  q:{j:'どうして:x,たべませんか。:v',a:'Kenapa tidak makan?',ans:[['Karena sudah kenyang.','おなかが いっぱいですから。:x']]}})
+]);
+window.MNRO(8,[0,2,3,4,1,5]);
+/* ===== Bab 10: tambah あります/います, posisi, や (butir ke-6 アジアストアですか belum dikerjakan: isi buku belum pasti) ===== */
+window.MNADD(9,[
+K('Ada: あります (benda) dan います (orang, hewan)',
+ '<n>benda</n><x>が</x> <x>あります</x> / <n>orang・hewan</n><x>が</x> <x>います</x>','Ada buku. / Ada kucing.','ほん:hon:n,が:ga:x,あります。:arimasu:v',
+ [['Ada kucing.','ねこ:neko:n,が:ga:x,います。:imasu:v'],['Ada orang.','ひと:hito:n,が:ga:x,います。:imasu:v'],['Ada pohon.','き:ki:n,が:ga:x,あります。:arimasu:v']],
+ {t:['Pilih kata kerja menurut yang ada',[['Yang ada','Kata kerja','Contoh'],['benda mati, tumbuhan','あります⟦arimasu⟧','つくえが あります'],['orang, hewan','います⟦imasu⟧','ねこが います']]],
+  d:'Dua kata kerja “ada”: あります untuk benda mati dan tumbuhan, います untuk orang dan hewan.',
+  f:'Memberi tahu bahwa ada sesuatu atau seseorang.',
+  c:'Pilih kata kerja menurut jenis yang ada: あります untuk yang tidak bergerak sendiri (meja, buku, pohon), います untuk yang bergerak sendiri (orang, kucing, ikan). Yang ada ditandai が. Bentuk negatif: ありません dan いません. Untuk bertanya, pakai なにが dan だれが.',
+  r:'<n>benda</n><x>が</x> <v>あります</v> / <n>orang・hewan</n><x>が</x> <v>います</v>',
+  b:[['Benda','buku','ほん'],['Penanda','(yang ada)','が'],['Ada','ada (benda mati)','あります']],
+  q:{j:'だれ:x,が:x,いますか。:v',a:'Siapa yang ada?',ans:[['Ada Miller.','ミラーさん:n,が:x,います。:v']]}}),
+K('Menyebut posisi: うえ, した, まえ, うしろ, なか, となり',
+ '<n>benda acuan</n><x>の</x> <x>posisi</x><x>に</x> <n>KB</n><x>が</x> <v>あります</v>','Ada buku di atas meja.','つくえ:tsukue:n,の:no:x,うえ:ue:x,に:ni:x,ほん:hon:n,が:ga:x,あります。:arimasu:v',
+ [['Ada kucing di bawah kursi.','いす:isu:n,の:no:x,した:shita:x,に:ni:x,ねこ:neko:n,が:ga:x,います。:imasu:v'],['Ada toko di sebelah stasiun.','えき:eki:n,の:no:x,となり:tonari:x,に:ni:x,みせ:mise:n,が:ga:x,あります。:arimasu:v'],['Ada bank di depan kantor pos.','ゆうびんきょく:yūbinkyoku:n,の:no:x,まえ:mae:x,に:ni:x,ぎんこう:ginkō:n,が:ga:x,あります。:arimasu:v']],
+ {t:['Kata posisi',[['Kata','Arti','Contoh frasa'],['うえ⟦ue⟧','atas','つくえの うえ'],['した⟦shita⟧','bawah','いすの した'],['まえ⟦mae⟧','depan','えきの まえ'],['うしろ⟦ushiro⟧','belakang','ビルの うしろ'],['みぎ⟦migi⟧','kanan','ぎんこうの みぎ'],['ひだり⟦hidari⟧','kiri','ぎんこうの ひだり'],['なか⟦naka⟧','dalam','はこの なか'],['そと⟦soto⟧','luar','へやの そと'],['となり⟦tonari⟧','sebelah','えきの となり'],['よこ⟦yoko⟧','samping','いすの よこ']]],
+  d:'Kata posisi seperti うえ (atas) dan した (bawah) dipasang setelah の untuk menyebut letak yang tepat.',
+  f:'Menyebut dengan tepat di mana sesuatu berada.',
+  c:'Tulis benda acuan, の, lalu kata posisi: つくえの うえ (atas meja). Setelah kata posisi, pakai に untuk menyebut tempat adanya benda. Kata posisi adalah kata benda, jadi cara kerjanya sama dengan kata benda tempat.',
+  r:'<n>benda acuan</n><x>の</x> <x>posisi</x><x>に</x> <n>KB</n><x>が</x> <v>あります</v>',
+  b:[['Benda acuan','meja','つくえ'],['Posisi','atas','うえ'],['Penanda tempat','di','に']],
+  q:{j:'ねこ:n,は:x,どこ:x,に:x,いますか。:v',a:'Kucing ada di mana?',ans:[['Di bawah meja.','つくえ:n,の:x,した:x,に:x,います。:v']]}}),
+K('Menyebut beberapa benda: ～や～',
+ '<n>KB1</n><x>や</x><n>KB2</n>','Ada buku dan majalah (antara lain).','ほん:hon:n,や:ya:x,ざっし:zasshi:n,が:ga:x,あります。:arimasu:v',
+ [['Ada kucing dan anjing di taman.','こうえん:kōen:n,に:ni:x,ねこ:neko:n,や:ya:x,いぬ:inu:n,が:ga:x,います。:imasu:v'],['Ada apel dan jeruk di atas meja.','つくえ:tsukue:n,の:no:x,うえ:ue:x,に:ni:x,りんご:ringo:n,や:ya:x,みかん:mikan:n,が:ga:x,あります。:arimasu:v']],
+ {t:['と dan や',[['Partikel','Arti','Contoh'],['と⟦to⟧','menyebut semua benda','ほんと ざっしが あります (hanya dua itu)'],['や⟦ya⟧','menyebut sebagian sebagai contoh','ほんや ざっしが あります (masih ada lainnya)']]],
+  d:'や menghubungkan dua benda atau lebih sebagai contoh; masih ada benda lain yang tidak disebut.',
+  f:'Menyebut beberapa benda tanpa menyebut semuanya.',
+  c:'Taruh や di antara benda yang disebut: ほんや ざっし. Bedanya dengan と: と menyebut semuanya, や hanya menyebut sebagian sebagai contoh. Setelah benda terakhir boleh ditambah など (dan lain-lain). Partikel が atau に ditaruh setelah benda terakhir.',
+  r:'<n>KB1</n><x>や</x><n>KB2</n>',
+  b:[['Benda 1','buku','ほん'],['Penghubung contoh','dan (antara lain)','や'],['Benda 2','majalah','ざっし']],
+  q:{j:'つくえ:n,の:x,うえ:x,に:x,なに:x,が:x,ありますか。:v',a:'Ada apa di atas meja?',ans:[['Ada buku dan majalah.','ほん:n,や:x,ざっし:n,が:x,あります。:v']]}})
+]);
+window.MNRO(9,[2,0,1,3,4]);
+/* ===== Bab 11: tambah frekuensi ～に～かい ===== */
+window.MNADD(10,[
+K('Seberapa sering: ～に ～かい',
+ '<n>periode</n><x>に</x> <n>jumlah</n><x>かい</x>','Main tenis dua kali seminggu.','いっしゅうかん:isshūkan:n,に:ni:x,にかい:nikai:n,テニス:tenisu:n,を:o:x,します。:shimasu:v',
+ [['Pergi ke Jepang dua kali setahun.','いちねん:ichinen:n,に:ni:x,にかい:nikai:n,にほん:Nihon:n,へ:e:x,いきます。:ikimasu:v'],['Makan di restoran sekali sebulan.','いっかげつ:ikkagetsu:n,に:ni:x,いっかい:ikkai:n,レストラン:resutoran:n,で:de:x,たべます。:tabemasu:v']],
+ {t:['Periode dan contoh',[['Periode','Arti','Contoh'],['いちにち⟦ichinichi⟧','satu hari','いちにちに いっかい (sekali sehari)'],['いっしゅうかん⟦isshūkan⟧','satu minggu','いっしゅうかんに にかい (dua kali seminggu)'],['いっかげつ⟦ikkagetsu⟧','satu bulan','いっかげつに いっかい (sekali sebulan)'],['いちねん⟦ichinen⟧','satu tahun','いちねんに にかい (dua kali setahun)']]],
+  d:'Cara menyebut seberapa sering sesuatu terjadi dalam satu periode.',
+  f:'Memberi tahu frekuensi sebuah kegiatan.',
+  c:'Sebut periodenya (satu hari, satu minggu, satu bulan, satu tahun), tambahkan に, lalu jumlah kali dengan かい. Bunyinya berubah: いっかい (1), にかい (2), さんかい (3), よんかい (4), ごかい (5). Untuk bertanya, pakai なんかい.',
+  r:'<n>periode</n><x>に</x> <n>jumlah</n><x>かい</x>',
+  b:[['Periode','satu minggu','いっしゅうかん'],['Penanda','per / dalam','に'],['Jumlah kali','dua kali','にかい']],
+  q:{j:'いっしゅうかん:n,に:x,なんかい:n,テニス:n,を:x,しますか。:v',a:'Berapa kali seminggu main tenis?',ans:[['Dua kali.','にかい:n,します。:v']]}})
+]);
+window.MNRO(10,[0,1,3,2]);
+})();
 })();
 
 var h='<div class="lg"><div class="kk"><n1>KB1</n1><n2>KB2</n2><span>kata benda</span><v>KK</v><span>kata kerja</span><ai>KS-i</ai><an>KS-na</an><span>kata sifat</span><x>merah</x><span>bagian tetap</span></div><div class="ks">KT = kata tunjuk (これ, それ, あれ), KT-tempat = ここ, そこ, あそこ. Label kecil di bawah kata menunjukkan perannya. Terjemahan Indonesia ikut diberi warna yang sama.</div></div>';
