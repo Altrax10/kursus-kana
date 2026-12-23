@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-23.151: Notifikasi web dihapus (permintaan pemilik): pengingat yang hanya muncul selama halaman terbuka, toast pengingat otomatis, kode push (PUSHK, push-server), dan tombol alarm APK lama (kursuskana://alarm). Tersisa tombol pengingat Kalender HP; jamnya di P.pr.rem.t. Data lama P.pr.rem.on, P.pr.rem.d, dan P.pr.push tidak dihapus.
 - 2026-12-23.150: Bantuan kosakata di kuis bab Minna (blok BANTUAN-KUIS): ketuk kata di soal untuk arti dan romaji (kata yang sedang ditanya dikunci), tombol Arti kata untuk soal susun dan pilih kalimat, pemanasan 5-8 kata sebelum latihan, arti per kata setelah menjawab, tombol Arti kalimat (soalnya muncul sekali lagi tanpa bantuan). Kata yang diketuk masuk antrean Hafalan (P.hfm, hfSync()). Ujian Akhir Bab tanpa bantuan sebelum dijawab.
 - 2026-12-23.149: Menu Latihan diringkas jadi satu layar: pilihan Hiragana/Katakana (memakai tgl(), sama dengan Chart), satu baris kelompok huruf (P.lg = b/d/y/a), lalu tiga baris Belajar menulis, Tebak, Gambar yang mengikuti kelompok itu. learnAll(i) menerima nomor kelompok awal.
 - 2026-12-23.148: Tab Kata di menu Latihan dihapus (hafalan kata ada di Harian); menu Latihan tinggal huruf, tanpa tombol tab. Unduhan otomatis kata harian dari internet saat aplikasi dibuka ikut dimatikan. Fungsi lama kata(), kcat(), tgame(), mgame(), hgame(), fgame(), dan kata online masih ada di kode tetapi tidak punya tombol; data P.aw dan P.wc tidak dihapus.
@@ -249,7 +250,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-23.150"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-23.151"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -4274,28 +4275,6 @@ function hgame(pool,title,back,mode){
   };go();
 }
 
-/* ===== Notifikasi push: tetap sampai walau web ditutup (butuh push-server, lihat push-server/README.md) ===== */
-(function(){
-var PUSH_URL='',PUSH_KEY=''; /* isi dua nilai ini setelah deploy push-server */
-var tm=null;
-function cfg(){return !!(PUSH_URL&&PUSH_KEY)}
-function sup(){return location.protocol==='https:'&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
-function can(){return cfg()&&sup()}
-function on(){return !!(P.pr&&P.pr.push&&P.pr.push.on)}
-function u8(s){var p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,function(c){return c.charCodeAt(0)})}
-function reg(){return navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready})}
-function post(path,body){return fetch(PUSH_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true})}
-function run(){if(!can()||!on()||!window.PRG)return;navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(sub){if(!sub)return;var i=PRG.stInfo(),m=(P.pr.rem&&P.pr.rem.t)||'19:00',sw=r.active||navigator.serviceWorker.controller;if(sw)sw.postMessage({t:'st',s:i.s,left:i.left,goal:i.goal,day:i.day,hot:i.hot});return post('/sub',{sub:sub.toJSON(),off:-new Date().getTimezoneOffset(),hm:m,ok:i.hot?i.day:''})})}).catch(function(){})}
-function sync(){clearTimeout(tm);tm=setTimeout(run,1500)}
-function enable(){if(!cfg())return Promise.reject(new Error('cfg'));if(!sup())return Promise.reject(new Error('sup'));
-return Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('perm');return reg()}).then(function(r){return r.pushManager.getSubscription().then(function(s){return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PUSH_KEY)})})}).then(function(){P.pr.push={on:1};save();run()})}
-function disable(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(!s)return;return post('/unsub',{endpoint:s.endpoint}).catch(function(){}).then(function(){return s.unsubscribe()})}).catch(function(){}).then(function(){P.pr.push={on:0};save()})}
-function note(){if(!cfg())return 'Belum disambungkan ke server push. Lihat push-server/README.md.';if(!sup())return location.protocol!=='https:'?'Perlu dibuka lewat alamat https (hosting), bukan file lokal.':'Browser ini belum mendukung push. Di iPhone: Bagikan, Tambah ke Layar Utama, lalu buka dari ikon itu.';return on()?'Aktif. Dikirim sesuai jam pengingat di atas, hanya kalau streak belum nyala hari ini.':'Kirim pengingat sesuai jam di atas walau web ditutup, hanya kalau streak belum nyala.'}
-function err(x){var m=x&&x.message;return m==='perm'?'Izin notifikasi ditolak. Izinkan lewat pengaturan situs di browser, lalu coba lagi.':m==='cfg'||m==='sup'?note():'Gagal mengaktifkan: '+m}
-window.PUSHK={cfg:cfg,sup:sup,can:can,on:on,enable:enable,disable:disable,sync:sync,note:note,err:err};
-if(can()&&on())reg().then(run).catch(function(){});
-})();
-
 /* ===== Progres belajar: streak, XP, ulangan berjarak (SRS), lencana, tantangan, pengingat, cadangan ===== */
 (()=>{
 const DAY=864e5,INT=[0,1,2,4,8,16],VER=(document.querySelector('meta[name=app-version]')||{}).content||'';
@@ -4310,7 +4289,7 @@ const chime=()=>{if(!S().snd)return;try{const C=new(window.AudioContext||window.
 const party=m=>{toast(m,'big');chime()};
 const stInfo=()=>{const p=S(),hot=okDay(key()),s=streak(),left=Math.max(0,p.goal-day().xp);return{hot,s,left,fz:p.fz,day:key(),goal:p.goal}};
 const stMsg=()=>{const i=stInfo();if(i.hot)return '🔥 Streak menyala: target hari ini sudah tercapai.';return i.s>0?'🔥 Streak '+i.s+' hari belum nyala hari ini. Tinggal '+i.left+' XP lagi!':'🔥 Streak belum nyala. Kumpulkan '+i.left+' XP hari ini untuk memulainya!'};
-const pill=()=>{const e=document.getElementById('stk');if(!e)return;const i=stInfo(),t=i.hot?'Streak menyala: target hari ini tercapai':'Streak belum nyala: tinggal '+i.left+' XP lagi untuk target hari ini';e.textContent='🔥 '+i.s+(i.hot?'':' · belum nyala');e.classList.toggle('hot',i.hot);e.title=t;e.setAttribute('aria-label',t);window.PUSHK&&PUSHK.sync()};
+const pill=()=>{const e=document.getElementById('stk');if(!e)return;const i=stInfo(),t=i.hot?'Streak menyala: target hari ini tercapai':'Streak belum nyala: tinggal '+i.left+' XP lagi untuk target hari ini';e.textContent='🔥 '+i.s+(i.hot?'':' · belum nyala');e.classList.toggle('hot',i.hot);e.title=t;e.setAttribute('aria-label',t)};
 
 /* bonus pembeku streak pada tonggak streak (id dipakai di p.rw, jangan diganti) */
 const FZR=[['s3',3,1],['s14',14,1],['s30',30,2],['s60',60,2]];
@@ -4379,14 +4358,9 @@ function hari(){
    <label>Target harian <select id="s-goal">${[20,30,50,80].map(x=>`<option ${x==p.goal?'selected':''} value="${x}">${x} XP</option>`).join('')}</select></label>
    <label><input type="checkbox" id="s-snd" ${p.snd?'checked':''}> Suara perayaan</label>
   <label>Animasi <select id="s-anim">${[['auto','Ikuti sistem'],['on','Selalu nyalakan'],['off','Matikan']].map(x=>`<option value="${x[0]}" ${(p.anim||'auto')===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>${(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches&&(p.anim||'auto')==='auto'?'<small>⚠️ Sistem/browser di perangkat ini meminta gerakan dikurangi, jadi animasi tampilan mati. Pilih “Selalu nyalakan” untuk menghidupkannya.</small>':''}catch(e){return ''}})()}
-   <label><input type="checkbox" id="s-rem" ${p.rem.on?'checked':''}> Pengingat belajar jam <input type="time" id="s-rt" value="${p.rem.t}"></label>
-   <small>Pengingat di atas hanya muncul selama halaman ini terbuka di browser.</small>
-   ${/Android/i.test(navigator.userAgent)?`<div id="s-apds" role="group" aria-label="Hari alarm" style="display:flex;flex-wrap:wrap;gap:6px 14px">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map((x,i)=>`<label style="min-height:40px"><input type="checkbox" class="s-apd" value="${i+1}" ${(p.rem.d||[1,2,3,4,5,6,7]).includes(i+1)?'checked':''}> ${x}</label>`).join('')}</div>
-   <button class="btn" id="s-apk" type="button">⏰ Pasang alarm di HP</button>
-   <small>Alarm berdering terus sampai dimatikan, walau web ditutup. Perlu aplikasi (APK) Kursus Kana terpasang. Setelah mengubah jam atau hari, tekan tombol ini lagi lalu Simpan di aplikasi.</small>`:''}
+   <label>Jam pengingat Kalender <input type="time" id="s-rt" value="${p.rem.t}"></label>
    <button class="btn alt" id="s-ics" type="button">📅 Tambah pengingat harian ke Kalender HP</button>
    <small>Notifikasinya dari aplikasi Kalender, jadi muncul walau web ditutup. Muncul tiap hari pada jam di atas, termasuk saat streak sudah nyala. Setelah mengubah jam, tekan tombol ini lagi.</small>
-   ${PUSHK.cfg()?`<label><input type="checkbox" id="s-push" ${PUSHK.on()?'checked':''} ${PUSHK.can()?'':'disabled'}> Notifikasi pintar (hanya kalau streak belum nyala)</label><small id="s-pushn">${PUSHK.note()}</small>`:''}
    <div class="row"><button class="btn alt" id="s-ex">⬇️ Simpan cadangan progres</button><button class="btn alt" id="s-im">⬆️ Pulihkan dari cadangan</button><input type="file" id="s-f" accept=".json,application/json" hidden></div>
    <small>Cadangan manual berupa file. ${VER?'Versi aplikasi: '+VER+'.':''} Dibuat oleh Altrax.</small>
    <h3 class="pg-t" style="margin:14px 0 6px">☁️ Sinkron cloud</h3>
@@ -4398,15 +4372,8 @@ function hari(){
   q('#s-goal').onchange=e=>{p.goal=+e.target.value;if(day().xp>=p.goal)day().ok=1;save();hari();pill()};
   q('#s-snd').onchange=e=>{p.snd=e.target.checked?1:0;save();if(p.snd)chime()};
   q('#s-anim').onchange=e=>{p.anim=e.target.value;save();window.rmApply&&rmApply();hari()};
-  const rem=()=>{p.rem.on=q('#s-rem').checked?1:0;p.rem.t=q('#s-rt').value||'19:00';save();try{PUSHK.sync()}catch(e){}if(p.rem.on&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission()};
-  q('#s-rem').onchange=rem;q('#s-rt').onchange=rem;
-  if(q('#s-apk')){const dy=()=>[...A.querySelectorAll('.s-apd:checked')].map(x=>+x.value);
-   A.querySelectorAll('.s-apd').forEach(x=>x.onchange=()=>{p.rem.d=dy();save()});
-   q('#s-apk').onclick=()=>{const d=dy();if(!d.length)return toast('Pilih minimal satu hari');
-    location.href='kursuskana://alarm?t='+(q('#s-rt').value||'19:00')+'&d='+d.join(',');
-    setTimeout(()=>{if(!document.hidden)toast('Aplikasi tidak terbuka. Pasang dulu APK Kursus Kana.')},2500)}}
+  q('#s-rt').onchange=()=>{p.rem.t=q('#s-rt').value||'19:00';save()};
   q('#s-ics').onclick=()=>{const t=(q('#s-rt').value||'19:00').split(':'),n=new Date(),z=x=>String(x).padStart(2,'0'),s=new Date(n.getFullYear(),n.getMonth(),n.getDate(),+t[0],+t[1]);if(s<=n)s.setDate(s.getDate()+1);const f=(d,m)=>''+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'T'+z(d.getHours())+z(d.getMinutes())+'00',e=new Date(s.getTime()+9e5),u=/^https?:/.test(location.protocol)?location.href.split('#')[0]:'',L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kursus Kana//ID','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:kursus-kana-pengingat@altrax','DTSTAMP:'+n.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(s),'DTEND:'+f(e),'RRULE:FREQ=DAILY','SUMMARY:🔥 Jaga streak Kursus Kana','DESCRIPTION:Cek apakah api streak sudah nyala\\, lalu belajar sebentar.'+(u?'\\n'+u:''),...(u?['URL:'+u]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:🔥 Jaga streak Kursus Kana','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='kursus-kana-pengingat.ics';document.body.appendChild(a);a.click();a.remove();toast('📅 Buka file yang terunduh, lalu simpan ke Kalender')};
-  const sp=q('#s-push');if(sp)sp.onchange=async e=>{const c=e.target,n=q('#s-pushn');if(c.checked){try{await PUSHK.enable();n.textContent=PUSHK.note()}catch(x){c.checked=false;n.textContent=PUSHK.err(x)}}else{await PUSHK.disable();n.textContent=PUSHK.note()}};
   q('#s-ex').onclick=()=>{const bl=new Blob([JSON.stringify(P)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='progres-kursus-kana-'+key()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   q('#s-im').onclick=()=>q('#s-f').click();
   CS.bind(A,hari);
@@ -4414,11 +4381,6 @@ function hari(){
   if(p.best<s){p.best=s;save()}
 }
 window.hari=hari;window.harian=harian;window.harianRefresh=()=>{const A=$('#v-harian');if(A&&!A.hidden)harian()};window.PRG={toast,perfect:pfMark,mnPass:(i,nw,pct)=>wkMn(i,pct),ans,addXP,st,tick,pill,streak,words:(n,pct)=>{const xp=Math.round(n*pct/100);if(xp>0)addXP(xp)},quizEnd:(s,n)=>{if(s>=8)addXP(3)},chime,stInfo,stMsg};
-
-/* pengingat belajar */
-setTimeout(()=>{const p=S(),i=stInfo(),now=Date.now();if(i.hot||!p.cnt||(p.nd&&now-p.nd<108e5))return;p.nd=now;save();toast(stMsg())},2500);
-setInterval(()=>{const p=S();if(okDay(key())||!p.cnt||new Date().getHours()<20||p.ne===key())return;p.ne=key();save();toast('⏰ '+stMsg()+' Hari hampir habis.')},60000);
-setInterval(()=>{const p=S();if(!p.rem.on||okDay(key()))return;const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');if(hm<p.rem.t||p.rem.last===key())return;p.rem.last=key();save();const m=stMsg();if('Notification' in window&&Notification.permission==='granted')try{new Notification('Kursus Kana',{body:m})}catch(e){}toast('⏰ '+m)},30000);
 
 /* cek versi baru (saat di-hosting) */
 const chk=async()=>{if(!/^https?:/.test(location.protocol)||!VER)return;try{const t=await (await fetch(location.href.split('#')[0],{cache:'no-store'})).text(),m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==VER&&!document.getElementById('upd')){const b=document.createElement('div');b.id='upd';b.className='pgt big upd';b.innerHTML='✨ Versi baru tersedia <button class="btn" onclick="location.reload()">Muat ulang</button>';document.body.appendChild(b)}}catch(e){}};
