@@ -1,0 +1,8 @@
+<resources>
+    <color name="latar">#161d1c</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:statusBarColor">@color/latar</item>
+        <item name="android:colorAccent">#a3bce8</item>
+    </style>
+</resources>

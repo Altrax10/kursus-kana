@@ -1,0 +1,44 @@
+plugins { id "com.android.application" }
+
+// Halaman web adalah satu-satunya sumber tampilan. Nomor versi aplikasi mengikuti app-version di index.html.
+def web = rootProject.file("../index.html")
+def ver = (web.getText("UTF-8") =~ /name="app-version" content="([^"]+)"/)[0][1]
+
+android {
+    namespace "id.altrax.kursuskana"
+    compileSdk 35
+    defaultConfig {
+        applicationId "id.altrax.kursuskana"
+        minSdk 26
+        targetSdk 34
+        versionCode ver.tokenize(".").last().toInteger()
+        versionName ver
+    }
+    signingConfigs {
+        rilis {
+            if (System.getenv("KK_KEYSTORE")) {
+                storeFile file(System.getenv("KK_KEYSTORE"))
+                storePassword System.getenv("KK_PASS")
+                keyAlias "kursuskana"
+                keyPassword System.getenv("KK_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig System.getenv("KK_KEYSTORE") ? signingConfigs.rilis : signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility 17; targetCompatibility 17 }
+    testOptions.unitTests.includeAndroidResources true
+    sourceSets.main.assets.srcDirs += layout.buildDirectory.dir("web").get().asFile
+}
+
+def salin = tasks.register("salinWeb", Copy) {
+    from web
+    into layout.buildDirectory.dir("web")
+}
+tasks.named("preBuild") { dependsOn salin }
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+}
