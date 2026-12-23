@@ -47,7 +47,7 @@ public class NotifTest {
         float d = c.getResources().getDisplayMetrics().density;
         v.measure(View.MeasureSpec.makeMeasureSpec((int) (345 * d), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         v.layout(0, 0, v.getMeasuredWidth(), v.getMeasuredHeight());
-        assertTrue(nama + " setinggi " + v.getHeight() / d + "dp", v.getHeight() / d <= 180);
+        assertTrue(nama + " setinggi " + v.getHeight() / d + "dp", v.getHeight() / d <= (nama.matches("kuis2?|kartu|kalimat|baru|cuek.*") ? 222 : 180));
         String dir = System.getenv("KK_GAMBAR");
         if (dir == null) return;
         Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
@@ -143,7 +143,22 @@ public class NotifTest {
         assertEquals(3600_000, am.peekNextScheduledAlarm().getTriggerAtMs() - System.currentTimeMillis(), 5000);
         Notif.ulang(c);
         assertNotNull(notif());
-        Jadwal.pasang(c);
+        Jadwal.pasang(c); // ingat + tunda; set di uji ini tanpa acara malam
         assertEquals(2, am.getScheduledAlarms().size());
+    }
+
+    @Test public void tamaMerajuk() throws Exception {
+        pool("[{\"id\":\"q1\",\"k\":\"q\",\"w\":\"がっこう\",\"r\":\"gakkō\",\"a\":\"sekolah\",\"t\":\"Apa artinya?\",\"o\":[\"stasiun\",\"sekolah\",\"bank\"]}]", "[1,0,0,0,0]");
+        for (int i = 0; i < 4; i++) {
+            Notif.mulai(c, false);
+            assertEquals(i, s.objek("tama").getInt("cuek"));
+            lihat("cuek" + i);
+        }
+        assertEquals("Streak 12 hari kita mau putus!", isi(R.id.pesan));
+        ketuk("sekolah");
+        lihat("kuis-benar");
+        assertEquals(View.GONE, v.findViewById(R.id.baris).getVisibility());
+        Notif.mulai(c, false);
+        assertEquals("dijawab: Tama senang lagi", 0, s.objek("tama").getInt("cuek"));
     }
 }

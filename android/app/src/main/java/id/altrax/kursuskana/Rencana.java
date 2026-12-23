@@ -48,6 +48,41 @@ final class Rencana {
         return best;
     }
 
+    /** Jadwal satu acara malam (c = panggilan, l = streak sekarat) pada hari yang sama dengan pengingat biasa. */
+    static long berikutnya(JSONObject set, String acara, long now) {
+        JSONArray r = set.optJSONArray(acara), d = set.optJSONArray("d");
+        if (r == null || d == null) return 0;
+        java.util.Map<String, Object> m = new java.util.HashMap<>();
+        m.put("t", new JSONArray().put(r));
+        m.put("d", d);
+        return berikutnya(new JSONObject(m), now);
+    }
+
+    static long tengahMalam(long now) {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(now);
+        c.set(Calendar.HOUR_OF_DAY, 0);
+        c.set(Calendar.MINUTE, 0);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        c.add(Calendar.DATE, 1);
+        return c.getTimeInMillis();
+    }
+
+    private static final String[][] TAMA = {
+        {"Main yuk, cuma 3 soal!", "Tama sudah siapkan soal buat kamu.", "Sebentar saja, ya?"},
+        {"Tadi kok Tama tidak dijawab?", "Tama masih nunggu, lho."},
+        {"Kok Tama ditinggal...", "Tama duduk sendirian di peron."},
+        {"Tama hampir ketiduran nungguin kamu.", "Keretanya mau berangkat. Ayo naik!"}
+    };
+
+    /** Pesan Tama, makin merajuk kalau {@code cuek} (jumlah pengingat berturut-turut yang tidak dijawab) bertambah. */
+    static String pesan(int cuek, int streak, Random rnd) {
+        if (cuek >= 3 && streak > 0) return "Streak " + streak + " hari kita mau putus!";
+        String[] p = TAMA[Math.min(3, Math.max(0, cuek))];
+        return p[rnd.nextInt(p.length)];
+    }
+
     /** Sisa XP hari ini, termasuk jawaban benar di notifikasi yang belum diambil halaman. 0 = target tercapai. */
     static int sisaXp(JSONObject st, JSONArray hasil, String hari) {
         int goal = st.optInt("goal", 30), xp = 0;

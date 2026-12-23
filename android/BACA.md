@@ -16,3 +16,10 @@ KK_KEYSTORE=/lokasi/kursuskana.jks KK_PASS=sandi gradle testDebugUnitTest assemb
 ```
 
 Hasil: `app/build/outputs/apk/release/app-release.apk`. Pakai kunci yang sama setiap kali, kalau tidak HP menolak memperbarui aplikasi yang sudah terpasang. Kunci tidak disimpan di repo ini karena repo ini publik.
+
+## Pengingat malam (sejak .153)
+
+- `Telepon.java`, `TeleponActivity.java`: Panggilan dari Sensei. Berdering 45 detik, sekali semalam, hanya kalau target XP belum tercapai. "Nanti" menelepon lagi 30 menit kemudian.
+- `Sekarat.java`: hitung mundur ke tengah malam, hanya kalau target belum tercapai dan Sensei tidak diangkat.
+- Pesan Tama ada di `Rencana.TAMA`; makin merajuk kalau pengingat tidak dijawab berturut-turut.
+- `res/raw/*.ogg` adalah melodi buatan sendiri. Bunyi kanal notifikasi tidak bisa diubah setelah terpasang: bunyi baru perlu id kanal baru.

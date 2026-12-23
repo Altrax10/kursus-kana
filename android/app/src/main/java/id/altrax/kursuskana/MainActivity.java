@@ -3,6 +3,7 @@ package id.altrax.kursuskana;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
@@ -218,9 +219,22 @@ public final class MainActivity extends Activity {
         public void put(String k, String json) {
             if (!"set st pool th".contains(k)) return;
             Simpan s = new Simpan(MainActivity.this);
+            if (k.equals("st")) hidup(s.objek("st"), json);
             s.tulis(k, json);
             if (k.equals("set")) Jadwal.pasang(MainActivity.this);
             if (k.equals("th")) runOnUiThread(() -> batang(s.objek("th")));
+        }
+
+        /** Belajar di dalam aplikasi juga membuat Tama senang dan api streak aman. */
+        private void hidup(JSONObject lama, String json) {
+            try {
+                JSONObject st = new JSONObject(json);
+                boolean sama = lama.optString("day").equals(st.optString("day"));
+                if (st.optInt("xp") > (sama ? lama.optInt("xp") : 0)) new Simpan(MainActivity.this).tulis("tama", new JSONObject().put("cuek", 0));
+                if (st.optBoolean("hot")) Sekarat.padam(MainActivity.this);
+            } catch (JSONException e) {
+                // data halaman rusak: abaikan, tidak memengaruhi progres
+            }
         }
 
         @JavascriptInterface
@@ -232,12 +246,39 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void test() { Notif.mulai(MainActivity.this, true); }
 
+        /** Coba pengingat malam. Panggilan datang beberapa detik kemudian supaya HP sempat dikunci. */
+        @JavascriptInterface
+        public void tes(String apa) {
+            if (apa.equals("telepon")) Jadwal.tunda(MainActivity.this, "telepon-coba", 8000);
+            else if (apa.equals("sekarat")) Sekarat.mulai(MainActivity.this, true);
+        }
+
+        @JavascriptInterface
+        public void layar() {
+            if (Build.VERSION.SDK_INT >= 34)
+                runOnUiThread(() -> mulai(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName())), 0));
+        }
+
+        /** Halaman "Izin lainnya" di HP Xiaomi/POCO/Redmi; kalau tidak ada, buka Info aplikasi. */
+        @JavascriptInterface
+        public void izin() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent("miui.intent.action.APP_PERM_EDITOR").putExtra("extra_pkgname", getPackageName()));
+                } catch (ActivityNotFoundException | SecurityException e) {
+                    info();
+                }
+            });
+        }
+
         @JavascriptInterface
         public String status() {
             try {
                 Simpan s = new Simpan(MainActivity.this);
                 return new JSONObject().put("notif", Notif.boleh(MainActivity.this))
                         .put("bat", getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
+                        .put("layar", Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager.class).canUseFullScreenIntent())
+                        .put("mi", Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("xiaomi"))
                         .put("next", Rencana.berikutnya(s.objek("set"), System.currentTimeMillis())).toString();
             } catch (JSONException e) {
                 return "{}";

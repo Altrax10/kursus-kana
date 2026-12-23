@@ -7,6 +7,8 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.Icon;
+import android.media.AudioAttributes;
 import android.net.Uri;
 import android.util.TypedValue;
 import android.view.View;
@@ -23,15 +25,25 @@ import org.json.JSONObject;
  */
 final class Notif {
     private static final int ID = 7;
-    private static final String KANAL = "belajar";
+    private static final String KANAL = "tama";
     private static final int[] B = {R.id.b0, R.id.b1, R.id.b2}, G = {R.id.g0, R.id.g1, R.id.g2}, T = {R.id.t0, R.id.t1, R.id.t2};
 
     private Notif() {}
 
+    /** Bunyi kanal tidak bisa diganti setelah dibuat, jadi bunyi baru = id kanal baru. */
+    static AudioAttributes audio(int usage) {
+        return new AudioAttributes.Builder().setUsage(usage).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+    }
+
+    static Uri bunyi(Context c, String nama) { return Uri.parse("android.resource://" + c.getPackageName() + "/raw/" + nama); }
+
     private static NotificationManager nm(Context c) {
         NotificationManager n = c.getSystemService(NotificationManager.class);
+        n.deleteNotificationChannel("belajar");
         NotificationChannel k = new NotificationChannel(KANAL, "Pengingat belajar", NotificationManager.IMPORTANCE_HIGH);
         k.setDescription("Kuis, kartu hafalan, dan kalimat pada jam yang kamu atur");
+        k.setSound(bunyi(c, "stasiun"), audio(AudioAttributes.USAGE_NOTIFICATION));
+        k.enableVibration(true);
         k.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         n.createNotificationChannel(k);
         return n;
@@ -55,7 +67,12 @@ final class Notif {
             List<String> pakai = s.pakai();
             JSONArray it = Rencana.sesi(s.daftar("pool"), s.objek("set").optJSONArray("k"), pakai, new Random());
             s.tulis("pakai", new JSONArray(pakai));
-            JSONObject ses = new JSONObject().put("id", System.currentTimeMillis()).put("it", it).put("i", 0).put("pick", "").put("ok", 0).put("n", 0);
+            // Tama merajuk kalau sesi sebelumnya sama sekali tidak disentuh
+            JSONObject lama = s.objek("ses");
+            boolean dicuekin = lama.has("it") && lama.optInt("i") == 0 && lama.optString("pick").isEmpty() && !lama.has("tunda");
+            int cuek = dicuekin && !coba ? s.objek("tama").optInt("cuek") + 1 : coba ? s.objek("tama").optInt("cuek") : 0;
+            s.tulis("tama", new JSONObject().put("cuek", cuek));
+            JSONObject ses = new JSONObject().put("cuek", cuek).put("pesan", Rencana.pesan(cuek, s.objek("st").optInt("s"), new Random())).put("id", System.currentTimeMillis()).put("it", it).put("i", 0).put("pick", "").put("ok", 0).put("n", 0);
             s.tulis("ses", ses);
             nm(c).cancel(ID);
             tampil(c, ses);
@@ -79,7 +96,8 @@ final class Notif {
         try {
             if (apa.equals("!tunda")) {
                 nm(c).cancel(ID);
-                Jadwal.tunda(c, 3600_000L);
+                s.tulis("ses", ses.put("tunda", 1));
+                Jadwal.tunda(c, "tunda", 3600_000L);
                 return;
             }
             JSONObject x = ses.getJSONArray("it").getJSONObject(ses.getInt("i"));
@@ -108,9 +126,10 @@ final class Notif {
         }
     }
 
-    private static void hasil(Context c, JSONObject x, boolean ok, int xp) throws JSONException {
+    static void hasil(Context c, JSONObject x, boolean ok, int xp) throws JSONException {
         Simpan.catat(c, new JSONObject().put("k", x.getString("k")).put("w", x.optString("w")).put("r", x.optString("r")).put("a", x.optString("a"))
                 .put("ok", ok ? 1 : 0).put("xp", xp).put("d", Rencana.hari(System.currentTimeMillis())));
+        if (sisa(c) == 0) Sekarat.padam(c);
         MainActivity.kabari();
     }
 
@@ -118,7 +137,7 @@ final class Notif {
         return ses.optLong("id") + "." + ses.optInt("i") + (ses.optString("pick").isEmpty() ? "a" : "b");
     }
 
-    private static int warna(JSONObject th, String k, String def) {
+    static int warna(JSONObject th, String k, String def) {
         try {
             return Color.parseColor(th.optString(k, def));
         } catch (IllegalArgumentException e) {
@@ -211,6 +230,11 @@ final class Notif {
         v.setInt(R.id.latar, "setColorFilter", warna(th, "card", "#f8faf6"));
         teks(v, R.id.jenis, jenis, mu);
         teks(v, R.id.hitung, i < n && n > 1 ? (i + 1) + " dari " + n : "", mu);
+        String pesan = i == 0 && !sudah ? ses.optString("pesan") : "";
+        int muka = new int[] {R.drawable.tama_1, R.drawable.tama_2, R.drawable.tama_3}[Math.min(2, ses.optInt("cuek"))];
+        teks(v, R.id.pesan, pesan, tx);
+        v.setViewVisibility(R.id.baris, pesan.isEmpty() ? View.GONE : View.VISIBLE);
+        v.setImageViewResource(R.id.tama, muka);
         teks(v, R.id.jp, w, tx);
         v.setTextViewTextSize(R.id.jp, TypedValue.COMPLEX_UNIT_SP, besar > 30 && (w.length() > 9 || !hasil.isEmpty()) ? 24 : besar);
         teks(v, R.id.sub, sub, mu);
@@ -226,8 +250,12 @@ final class Notif {
             teks(v, T[j], tb[j], j == utama ? warna(th, "onac", "#ffffff") : tx);
             v.setOnClickPendingIntent(B[j], aksi[j].equals("!buka") ? buka : ketuk(c, tok, aksi[j]));
         }
-        RemoteViews kecil = new RemoteViews(c.getPackageName(), R.layout.notif_kecil);
         String j1 = k.equals("a") || i >= n ? w : jenis + ": " + w, j2 = hasil.isEmpty() || k.equals("n") ? (k.equals("n") ? a : sub) : hasil;
+        if (!pesan.isEmpty()) {
+            j2 = j1;
+            j1 = "Tama: " + pesan;
+        }
+        RemoteViews kecil = new RemoteViews(c.getPackageName(), R.layout.notif_kecil);
         kecil.setTextViewText(R.id.k1, j1);
         kecil.setTextViewText(R.id.k2, j2);
 
@@ -238,12 +266,13 @@ final class Notif {
                 .setCustomContentView(kecil).setCustomBigContentView(v)
                 .setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(buka).setAutoCancel(true).setOnlyAlertOnce(true);
+        if (!pesan.isEmpty()) b.setLargeIcon(Icon.createWithResource(c, muka));
         if (i == 0 && !sudah) b.addAction(new Notification.Action.Builder(null, "Ingatkan 1 jam lagi", ketuk(c, tok, "!tunda")).build());
         if (i >= n) b.setTimeoutAfter(60_000);
         nm(c).notify(ID, b.build());
     }
 
-    private static void teks(RemoteViews v, int id, String t, int warna) {
+    static void teks(RemoteViews v, int id, String t, int warna) {
         v.setTextViewText(id, t);
         v.setTextColor(id, warna);
         v.setViewVisibility(id, t.isEmpty() ? View.GONE : View.VISIBLE);

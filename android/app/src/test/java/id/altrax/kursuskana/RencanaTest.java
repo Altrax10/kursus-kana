@@ -27,6 +27,15 @@ public class RencanaTest {
         assertEquals(0, Rencana.berikutnya(new JSONObject(), ms(23, 8, 0)));
     }
 
+    @Test public void acaraMalam() throws Exception {
+        JSONObject x = set("[[\"07:00\",1]]", "[1,1,1,1,1,1,0]").put("c", new JSONArray("[\"20:00\",1]")).put("l", new JSONArray("[\"22:00\",0]"));
+        assertEquals(ms(23, 20, 0), Rencana.berikutnya(x, "c", ms(23, 8, 0)));
+        assertEquals(ms(28, 20, 0), Rencana.berikutnya(x, "c", ms(26, 20, 0)));
+        assertEquals(0, Rencana.berikutnya(x, "l", ms(23, 8, 0)));
+        assertEquals(0, Rencana.berikutnya(new JSONObject(), "c", ms(23, 8, 0)));
+        assertEquals(ms(24, 0, 0), Rencana.tengahMalam(ms(23, 22, 0)));
+    }
+
     @Test public void sisaXp() throws Exception {
         JSONObject st = new JSONObject("{\"day\":\"2026-12-23\",\"xp\":25,\"goal\":30,\"hot\":false}");
         JSONArray h = new JSONArray("[{\"d\":\"2026-12-23\",\"xp\":1},{\"d\":\"2026-12-22\",\"xp\":1},{\"d\":\"2026-12-23\",\"xp\":0}]");
