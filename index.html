@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-24.155: Kuis bab Minna, Hafalan, dan Ulangi yang salah: setelah salah tampil arti dan fungsi pilihan pengguna, jawaban benar, dan bedanya (blok BEDA-JAWABAN: QBF = arti dan fungsi partikel/akhiran, QBP = beda pasangan yang sering tertukar, qbHtml() dipanggil hans()). Berlaku untuk pilihan ganda, dua rumpang, pilih kalimat, pilih pola, cari yang salah, dan susun kata.
 - 2026-12-23.154: Kuis kata di notifikasi dan Panggilan Sensei memakai kata dari progres: hafalan yang siap diulang, kata yang pernah salah, dan kosakata bab Minna yang sudah dilatih (belajar()). Kata yang belum dipelajari hanya mengisi kalau bahannya kurang dari 6. Halaman Pengingat didesain ulang: kartu jadwal berikutnya dengan garis hari, satu kartu per tokoh (Tama, Sensei, Streak), jam format 24, dan daftar izin yang hilang kalau sudah beres.
 - 2026-12-23.153: Pengingat Android lebih seru (perlu APK .153, dikenali dari KK.tes): pesan Tama si kucing stasiun, bunyi stasiun, Panggilan dari Sensei (P.pr.nt.c = [jam,nyala]), dan Streak sekarat (P.pr.nt.l = [jam,nyala]). KK.put('st') kini juga berisi fz (pembeku streak). Halaman Pengingat mendapat bagian Malam hari dan tombol coba.
 - 2026-12-23.152: Aplikasi Android (folder android/) memakai file ini juga, jadi tampilannya selalu sama. Khusus di aplikasi (window.KK ada): tab Pengingat (blok PENGINGAT, setelan di P.pr.nt = {t:[[jam,nyala]],d:[Sen..Min],k:[kuis,kartu,kalimat,kata baru,ajakan]}), suara lewat Android, simpan cadangan lewat pemilih file, tombol Kalender disembunyikan. Jawaban di notifikasi masuk XP hari yang sama dan jadwal Hafalan. Di web biasa tidak ada yang berubah.
@@ -253,7 +254,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-23.154"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-24.155"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3401,7 +3402,9 @@ var pp=CH(i).pats,S=[];pp.forEach(function(p){p.S.forEach(function(s){S.push(s)}
 if(S.length)add(qLis(rnd(S),i),'F');if(i>=3){add(qCj(i,h),'G');if(ex('G'))add(qCj(i,h),'G')}if(h)shf(K2[i]||[]).slice(0,2+ex('I')).forEach(function(x){add(qKT(x),'I')});return r}
 function mk(i,h,o){return shf(mk0(i,h,o).concat(qNew(i,h)))}
 function mx(i){var it=[];for(var r=0;r<12;r++){var k=Math.floor(Math.random()*(i+1)),c=CH(k);if(c.vo.length&&Math.random()<.25)it.push(qKo(rnd(c.vo),k,0));else it.push(rnd([qPo,qAr,qCl,qSu,qJ])(rnd(rnd(c.pats).S),k,0))}return it}
-window.MNGEN={bkd:bkd,GP:GP,LS:LS,K2:K2,qLs:qLs,qLis:qLis,qCj:qCj,mk:mk,KT:KT,DL:DL,qKT:qKT,qDL:qDL,qFx:qFx,CH:CH,nr:nr,qKo:qKo,qCl:qCl,qAr:qAr,qSu:qSu,qJ:qJ,qLT:qLT,LT:LT,rnd:rnd,shf:shf};/*END-GEN*/
+/* pola(judul): keterangan satu pola untuk penjelasan jawaban salah: d = apa ini, f = dipakai untuk, r = rumus, s = contoh */
+function pola(t){for(var i=0;i<TT.length;i++){var j=TT[i].indexOf(t);if(j<0)continue;var e=(PEL[i]||[])[j]||{},s=CH(i).pats[j].S[0],c=function(h){return plain(String(h||'').replace(/⟦[^⟧]*⟧/g,'').replace(/<br>/g,' ')).replace(/[〔〕]/g,'')};return {d:c(e.d),f:c(e.f),r:c(String(e.r||'').replace(/(<\/\w+>)(?=<)/g,'$1 ')),s:fm(s)+' = '+s.id}}return null}
+window.MNGEN={pola:pola,bkd:bkd,GP:GP,LS:LS,K2:K2,qLs:qLs,qLis:qLis,qCj:qCj,mk:mk,KT:KT,DL:DL,qKT:qKT,qDL:qDL,qFx:qFx,CH:CH,nr:nr,qKo:qKo,qCl:qCl,qAr:qAr,qSu:qSu,qJ:qJ,qLT:qLT,LT:LT,rnd:rnd,shf:shf};/*END-GEN*/
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pgo(i,b,m,re){window.__mnRe=re;if(window.RPG&&RPG.go)RPG.go(i,b,m)}
 /* pengaturan kuis berlaku untuk semua bab: segarkan kartu bab lain juga */
@@ -4500,7 +4503,7 @@ qwL(t,ful) = arti satu kata dari bkd(): {b:bentuk kamus, r:romaji, a:arti, g:1 k
 Kata yang diketuk disimpan di P.hfm[jp]={r,a,t} dan masuk antrean Hafalan lewat hfSync(). Ujian (boss) tanpa bantuan sebelum dijawab.*/
 var QWI={わ:'い',ら:'り',か:'き',が:'ぎ',さ:'し',た:'ち',な:'に',ば:'び',ま:'み',う:'い',る:'り',く:'き',ぐ:'ぎ',す:'し',つ:'ち',ぬ:'に',ぶ:'び',む:'み',え:'い',れ:'り',け:'き',げ:'ぎ',せ:'し',て:'ち',ね:'に',べ:'び',め:'み'};
 /* QWK: kata yang dipakai soal tetapi belum ada di kosakata bab (hanya untuk bantuan kuis) */
-var QWK='テニス:tenisu:tenis,スポーツ:supōtsu:olahraga,やきゅう:yakyū:bisbol,いぬ:inu:anjing,ふじだいがく:Fuji daigaku:Universitas Fuji,さくらだいがく:Sakura daigaku:Universitas Sakura,インドネシアご:Indoneshia go:bahasa Indonesia,いりぐち:iriguchi:pintu masuk,いっしょ:issho:bersama,いちねん:ichinen:1 tahun,いっかげつ:ikkagetsu:1 bulan,じかん:jikan:waktu / jam,にじかん:nijikan:2 jam,ななじ:nanaji:pukul 7,みかん:mikan:jeruk mandarin,レストラン:resutoran:restoran,ちいさい:chiisai:kecil,たのしい:tanoshii:menyenangkan,かんたん:kantan:mudah / sederhana,あに:ani:kakak laki-laki (saya),みせ:mise:toko,いつつ:itsutsu:5 buah,よにん:yonin:4 orang,さんだい:sandai:3 unit (mesin),にまい:nimai:2 lembar,にさつ:nisatsu:2 buku,パソコン:pasokon:komputer,たべもの:tabemono:makanan,ペン:pen:pulpen,チケット:chiketto:tiket,パーティー:pātī:pesta,しけん:shiken:ujian,ジュース:jūsu:jus,さようなら:sayōnara:selamat tinggal,レポート:repōto:laporan,テーブル:tēburu:meja,ひま:hima:senggang,にわ:niwa:taman rumah,しごと:shigoto:pekerjaan,しゅくだい:shukudai:PR,ひらがな:hiragana:hiragana,のど:nodo:tenggorokan,きょうと:Kyōto:Kyoto,あさごはん:asagohan:sarapan,ばんごはん:bangohan:makan malam,それから:sorekara:lalu / setelah itu,さんかげつ:sankagetsu:3 bulan,かわきます:kawakimasu:kering / haus,すきます:sukimasu:kosong / lapar,おもいます:omoimasu:berpikir,とし:toshi:umur / tahun,いしゃ:isha:dokter',QWC=null;
+var QWK='テニス:tenisu:tenis,スポーツ:supōtsu:olahraga,やきゅう:yakyū:bisbol,いぬ:inu:anjing,ふじだいがく:Fuji daigaku:Universitas Fuji,さくらだいがく:Sakura daigaku:Universitas Sakura,インドネシアご:Indoneshia go:bahasa Indonesia,いりぐち:iriguchi:pintu masuk,いっしょ:issho:bersama,いちねん:ichinen:1 tahun,いっかげつ:ikkagetsu:1 bulan,じかん:jikan:waktu / jam,にじかん:nijikan:2 jam,ななじ:nanaji:pukul 7,みかん:mikan:jeruk mandarin,レストラン:resutoran:restoran,ちいさい:chiisai:kecil,たのしい:tanoshii:menyenangkan,かんたん:kantan:mudah / sederhana,あに:ani:kakak laki-laki (saya),みせ:mise:toko,いつつ:itsutsu:5 buah,よにん:yonin:4 orang,さんだい:sandai:3 unit (mesin),にまい:nimai:2 lembar,にさつ:nisatsu:2 buku,パソコン:pasokon:komputer,たべもの:tabemono:makanan,ペン:pen:pulpen,チケット:chiketto:tiket,パーティー:pātī:pesta,しけん:shiken:ujian,ジュース:jūsu:jus,さようなら:sayōnara:selamat tinggal,レポート:repōto:laporan,テーブル:tēburu:meja,ひま:hima:senggang,にわ:niwa:taman rumah,しごと:shigoto:pekerjaan,しゅくだい:shukudai:PR,ひらがな:hiragana:hiragana,のど:nodo:tenggorokan,きょうと:Kyōto:Kyoto,あさごはん:asagohan:sarapan,ばんごはん:bangohan:makan malam,それから:sorekara:lalu / setelah itu,さんかげつ:sankagetsu:3 bulan,かわきます:kawakimasu:kering / haus,すきます:sukimasu:kosong / lapar,おもいます:omoimasu:berpikir,とし:toshi:umur / tahun,いしゃ:isha:dokter,あいます:aimasu:bertemu,さんまい:sanmai:3 lembar,よんまい:yonmai:4 lembar,さんさつ:sansatsu:3 buku,よんだい:yondai:4 unit (mesin),よっつ:yottsu:4 buah,にしゅうかん:nishūkan:2 minggu,にふん:nifun:2 menit,ほか:hoka:lain,はちなないち:hachi nana ichi:8-7-1 (nomor telepon),すいます:suimasu:mengisap / merokok',QWC=null;
 function qwDic(){if(QWC)return QWC;QWC=Object.create(gen().bkd());QWK.split(',').forEach(function(x){var a=x.split(':');if(!QWC[a[0]])QWC[a[0]]=[a[1],a[2]]});return QWC}
 function qwBase(t){var d=qwDic(),o=[],add=function(k){if(k.length>2&&d[k]&&o.indexOf(k)<0)o.push(k)},m,row=function(z){if(QWI[z.slice(-1)])add(z.slice(0,-1)+QWI[z.slice(-1)]+'ます')};
 if(m=t.match(/^(.+)ません(でした|か)?$|^(.+)(?:ました|ましょう|ましたか|ますか|ましょうか)$/)){add((m[1]||m[3])+'ます');if(!o.length)row(m[1]||m[3])}
@@ -4554,6 +4557,229 @@ function qwIntro(){var L=qwWarm();if(L.length<3)return 0;ov.classList.add('hqm')
 ov.querySelector('#ulx').onclick=close;ov.querySelectorAll('.qwl button').forEach(function(b){b.onclick=function(){say(L[+b.dataset.k].jp)}});var g=ov.querySelector('#qwgo');g.onclick=next;g.focus({preventScroll:true});return 1}
 var st6=document.createElement('style');st6.textContent='#ulo .qw{all:unset;cursor:pointer;border-bottom:2px dotted var(--ac);border-radius:4px;-webkit-tap-highlight-color:transparent}#ulo .qw:focus-visible,#ulo .qwl button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}#ulo .qwp,#ulo .qwr{margin:8px 0;padding:10px 14px;border-radius:14px;background:var(--ac2);color:var(--tx);line-height:1.5;text-align:center}#ulo .qwp small{display:block;font-size:.8rem}#ulo .qwp small button{all:unset;cursor:pointer;text-decoration:underline;font-weight:700;padding:6px}#ulo .qwp small button:focus-visible{outline:2px solid var(--ac)}#ulo .qwr small{display:block}#ulo .qwr .qw{padding:6px 4px;margin:0 6px;font-size:1.1rem;font-weight:600}#ulo .qwb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}#ulo .qwb>span{display:flex;flex-direction:column;align-items:center;padding:5px 9px;border-radius:10px;background:var(--card);border:1px solid var(--bd);max-width:9.5em;text-align:center}#ulo .qwb b{font-size:1rem}#ulo .qwb small{font-size:.76rem;line-height:1.3}#ulo .qwb .g{border-style:dashed}#ulo .qwh{margin:8px 0 2px}#ulo .qwl{display:grid;gap:8px;margin:12px 0}#ulo .qwl button{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:0 10px;text-align:left;width:100%;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}#ulo .qwl b{font-size:1.15rem}#ulo .qwl .rmj{grid-column:1;grid-row:2;font-size:.85rem}#ulo .qwl span:last-child{grid-column:2;grid-row:1/3;align-self:center}#ulo.nor .qwl .rmj{display:none}';document.head.appendChild(st6);
 /*BANTUAN-KUIS-END*/
+/*BEDA-JAWABAN-START (v.155): setelah salah, tampilkan arti dan fungsi pilihan pengguna, jawaban benar, dan bedanya. Pintu masuk: qbHtml(x,pilihan) dipanggil hans(); ans() memakai qbBox() langsung.
+QBF = kata fungsi dan akhiran: [arti, fungsi, contoh, arti contoh]. QBP = beda pasangan yang sering tertukar, kunci 'a|b' (urutan bebas). Pasangan yang tidak ada di QBP memakai kalimat umum dari arti dan bentuknya.*/
+var QBF={
+'は':['(topik)','menandai hal yang dibicarakan. Dibaca wa.','わたし は がくせい です','saya pelajar'],
+'が':['(subjek), atau tetapi','menandai yang ada atau yang melakukan, juga hal yang disukai atau dimengerti. Di akhir kalimat pertama artinya tetapi.','ねこ が います','ada kucing'],
+'を':['(objek)','menandai benda yang dikenai kata kerja. Dibaca o.','パン を たべます','makan roti'],
+'に':['pada / di / ke / kepada','menandai jam, tujuan, penerima, atau tempat sesuatu berada.','ろくじ に おきます','bangun jam 6'],
+'で':['di / dengan','menandai tempat melakukan sesuatu, alat, atau kendaraan.','えき で かいます','membeli di stasiun'],
+'へ':['ke','menandai arah tujuan. Dibaca e.','がっこう へ いきます','pergi ke sekolah'],
+'と':['dan / bersama','menyambung dua benda, atau menandai orang yang menemani. Setelah kata kerja bentuk kamus artinya kalau; sebelum おもいます artinya bahwa.','ともだち と いきます','pergi bersama teman'],
+'も':['juga','menggantikan は atau が saat hal yang sama berlaku juga.','ミラーさん も かいしゃいん です','Miller juga karyawan'],
+'の':['milik / dari','menghubungkan dua kata benda.','わたし の ほん','buku saya'],
+'や':['dan (antara lain)','menyebut beberapa contoh saja, daftarnya belum lengkap.','ほん や ペン','buku, pulpen, dan lain-lain'],
+'か':['apakah / atau','di akhir kalimat membuat pertanyaan.','がくせい です か','apakah pelajar?'],
+'から':['dari / karena','menandai titik awal. Setelah alasan artinya karena.','くじ から はたらきます','bekerja dari jam 9'],
+'まで':['sampai','menandai batas akhir.','ごじ まで はたらきます','bekerja sampai jam 5'],
+'より':['daripada','menandai pembanding.','バス より はやい です','lebih cepat daripada bus'],
+'ね':['ya, kan','meminta persetujuan lawan bicara.','あつい です ね','panas, ya'],
+'よ':['lho','memberi tahu hal yang belum diketahui lawan bicara.','おいしい です よ','enak, lho'],
+'だけ':['hanya','membatasi jumlah atau benda.','ひとつ だけ','hanya satu'],
+'です':['adalah','menutup kalimat positif dengan sopan setelah kata benda atau kata sifat.','がくせい です','(saya) pelajar'],
+'ですか':['apakah …?','bentuk tanya dari です.','がくせい ですか','apakah pelajar?'],
+'でした':['adalah (sudah lewat)','bentuk lampau です untuk kata benda dan kata sifat -na.','あめ でした','tadi hujan'],
+'だ':['adalah (akrab)','bentuk akrab dari です.','ひま だ','senggang'],
+'じゃ':['(bagian dari bukan)','dipakai bersama ありません untuk menyangkal.','せんせい じゃ ありません','bukan guru'],
+'じゃありません':['bukan / tidak','menyangkal kata benda dan kata sifat -na.','せんせい じゃ ありません','bukan guru'],
+'じゃありませんでした':['bukan / tidak (sudah lewat)','menyangkal kata benda dan kata sifat -na di masa lampau.','あめ じゃ ありませんでした','tadi tidak hujan'],
+'ます':['(melakukan)','akhiran kata kerja sopan untuk kebiasaan atau yang akan dilakukan.','たべます','makan'],
+'ません':['tidak','akhiran kata kerja untuk yang tidak dilakukan, sekarang atau sebagai kebiasaan.','たべません','tidak makan'],
+'ました':['sudah / tadi','akhiran kata kerja untuk yang sudah lewat.','たべました','sudah makan'],
+'ませんでした':['tidak (sudah lewat)','akhiran kata kerja untuk yang tidak dilakukan di masa lampau.','たべませんでした','tadi tidak makan'],
+'い':['(akhiran kata sifat -i)','bentuk biasa kata sifat -i, dipakai sebelum です atau kata benda.','やすい くるま','mobil murah'],
+'な':['(penyambung)','menyambung kata sifat -na ke kata benda.','きれいな はな','bunga cantik'],
+'く':['(akhiran kata sifat -i)','mengubah kata sifat -i supaya bisa diikuti ない, なります, atau kata kerja.','さむく なります','menjadi dingin'],
+'かった':['(akhiran lampau)','bentuk lampau kata sifat -i.','あつかった です','tadi panas'],
+'かったです':['(akhiran lampau)','bentuk lampau kata sifat -i, sopan.','あつかったです','tadi panas'],
+'くない':['tidak','bentuk negatif kata sifat -i.','たかくない です','tidak mahal'],
+'くなかった':['tidak (sudah lewat)','bentuk lampau negatif kata sifat -i.','あつくなかった です','tadi tidak panas'],
+'くなかったです':['tidak (sudah lewat)','bentuk lampau negatif kata sifat -i, sopan.','あつくなかったです','tadi tidak panas'],
+'くて':['dan','menyambung kata sifat -i ke kalimat berikutnya.','ひろくて、あかるい です','luas dan terang'],
+'て':['(bentuk て)','menyambung kata kerja, misalnya sebelum ください atau います.','たべて います','sedang makan'],
+'た':['(bentuk た)','bentuk lampau biasa, juga dipakai sebelum ことが あります.','たべた','sudah makan'],
+'ない':['tidak','akhiran negatif bentuk biasa.','たべない','tidak makan'],
+'たい':['ingin','ditempel ke kata kerja tanpa ます.','たべたい です','ingin makan'],
+'たら':['kalau / setelah','menyatakan syarat.','あめ が ふったら','kalau hujan'],
+'ても':['meskipun / boleh','artinya meskipun. Dengan いいです artinya boleh.','あめ が ふっても','meskipun hujan'],
+'ては':['(untuk larangan)','dipakai bersama いけません untuk melarang.','すっては いけません','dilarang merokok'],
+'こと':['hal','mengubah kata kerja jadi kata benda, misalnya untuk できます (bisa) atau pengalaman.','ひく こと が できます','bisa memainkan'],
+'まえ':['depan / sebelum','menyatakan posisi di depan, atau waktu sebelum sesuatu.','ねる まえ に','sebelum tidur'],
+'とき':['ketika','menyatakan saat sesuatu terjadi.','ひまな とき','saat senggang'],
+'ほう':['pihak / sisi','dipakai dalam ～の ほう が untuk yang lebih unggul.','やきゅう の ほう が すき です','lebih suka bisbol'],
+'さん':['Pak / Bu / Kak','ditaruh setelah nama orang lain, tidak untuk diri sendiri.','ミラーさん','Pak Miller'],
+'これ':['ini','menunjuk benda dekat pembicara, berdiri sendiri.','これ は ほん です','ini buku'],
+'それ':['itu','menunjuk benda dekat lawan bicara, berdiri sendiri.','それ は ほん です','itu buku'],
+'あれ':['itu (jauh)','menunjuk benda yang jauh dari kalian berdua, berdiri sendiri.','あれ は ほん です','itu buku'],
+'この':['… ini','menunjuk benda dekat pembicara, harus diikuti kata benda.','この ほん','buku ini'],
+'その':['… itu','menunjuk benda dekat lawan bicara, harus diikuti kata benda.','その ほん','buku itu'],
+'あの':['… itu (jauh)','menunjuk benda yang jauh dari kalian berdua, harus diikuti kata benda.','あの ほん','buku itu'],
+'ここ':['di sini','menunjuk tempat pembicara.','ここ は えき です','di sini stasiun'],
+'そこ':['di situ','menunjuk tempat lawan bicara.','そこ は えき です','di situ stasiun'],
+'あそこ':['di sana','menunjuk tempat yang jauh dari kalian berdua.','あそこ は えき です','di sana stasiun'],
+'どれ':['yang mana','menanyakan satu dari tiga benda atau lebih, berdiri sendiri.','どれ ですか','yang mana?'],
+'どんな':['yang seperti apa','menanyakan sifat, harus diikuti kata benda.','どんな まち ですか','kota seperti apa?'],
+'どう':['bagaimana','menanyakan keadaan atau pendapat.','どう ですか','bagaimana?'],
+'どちら':['yang mana (dari dua) / di mana','memilih satu dari dua, juga bentuk sopan どこ.','どちら が すき ですか','lebih suka yang mana?'],
+'あまり':['tidak begitu','selalu berpasangan dengan bentuk negatif.','あまり たかくない です','tidak begitu mahal'],
+'ぜんぜん':['sama sekali tidak','selalu berpasangan dengan bentuk negatif.','ぜんぜん わかりません','sama sekali tidak mengerti'],
+'とても':['sangat','menguatkan kata sifat dalam kalimat positif.','とても たかい です','sangat mahal'],
+'よく':['dengan baik / sering','dipakai dalam kalimat positif.','よく わかります','mengerti dengan baik'],
+'なりません':['(bagian dari harus)','dipakai dalam ～なければ なりません untuk keharusan.','のまなければ なりません','harus minum'],
+'いけません':['tidak boleh','dipakai dalam ～ては いけません untuk larangan.','すっては いけません','dilarang merokok'],
+'ください':['tolong / minta','setelah を artinya minta; setelah bentuk て artinya tolong.','かいて ください','tolong tulis']
+};
+var QBP={
+'は|が':'は mengangkat topik yang sudah jelas, lalu keterangannya menyusul. が menunjuk langsung siapa atau apa yang ada, disukai, atau dimengerti.',
+'は|も':'は menyebut topik biasa. も menambahkan arti “juga” dan menggantikan は.',
+'は|を':'は menandai topik, を menandai benda yang dikenai kata kerja.',
+'は|の':'は memisahkan topik dari keterangannya. の menempelkan dua kata benda, misalnya pemilik dan barangnya.',
+'が|を':'を untuk benda yang dikenai kata kerja, misalnya たべます. が untuk yang ada (あります, います) dan untuk すき, じょうず, ほしい, わかります.',
+'が|から':'Setelah kalimat, が artinya tetapi, から artinya karena.',
+'に|で':'に untuk jam, penerima, dan tempat sesuatu berada (あります, います). で untuk tempat melakukan sesuatu dan untuk alat.',
+'に|を':'に menandai jam, penerima, atau tujuan. を menandai benda yang dikenai kata kerja.',
+'に|へ':'Untuk tujuan keduanya bisa dipakai. に juga menandai jam dan penerima, へ hanya arah.',
+'に|と':'に menandai penerima atau tujuan. と menandai orang yang melakukan sesuatu bersama.',
+'に|から':'に menandai satu titik waktu atau tujuan. から menandai titik awal, sering dilanjutkan まで.',
+'に|が':'に menandai tempat, waktu, atau penerima. が menandai yang ada atau yang melakukan.',
+'に|まで':'に menunjuk satu titik waktu atau tujuan, まで menunjuk batas akhirnya.',
+'で|へ':'へ menunjuk tempat yang dituju. で menunjuk kendaraan, alat, atau tempat melakukan sesuatu.',
+'で|を':'を menandai benda yang dikenai kata kerja. で menandai tempat melakukan sesuatu atau alatnya.',
+'で|と':'と untuk orang yang menemani. で untuk alat, kendaraan, atau tempat.',
+'で|が':'が menandai yang ada, disukai, atau melakukan. で menandai tempat melakukan sesuatu atau alat.',
+'へ|を':'へ menandai tempat yang dituju, を menandai benda yang dikenai kata kerja.',
+'へ|と':'へ menandai tempat yang dituju, と menandai orang yang menemani.',
+'と|や':'と menyebut semua anggota daftar. や hanya menyebut beberapa contoh.',
+'と|も':'と artinya “dan” atau “bersama”, も artinya “juga”.',
+'と|の':'と menjajarkan dua benda (“A dan B”), の membuat yang pertama menerangkan yang kedua (“B milik A”).',
+'から|まで':'から titik awal, まで titik akhir.',
+'から|より':'から menandai titik awal, より menandai pembanding.',
+'まで|より':'まで menandai batas akhir, より menandai pembanding.',
+'な|い':'Kata sifat -na memakai な sebelum kata benda. Kata sifat -i langsung ditempel dengan い.',
+'な|の':'な menyambung kata sifat -na ke kata benda, の menyambung kata benda ke kata benda.',
+'い|く':'い dipakai sebelum です atau kata benda, く dipakai sebelum ない, なります, atau kata kerja.',
+'です|でした':'です untuk sekarang, でした untuk yang sudah lewat.',
+'です|だ':'Artinya sama. です sopan, だ akrab.',
+'でした|かったです':'でした untuk kata benda dan kata sifat -na, かったです untuk kata sifat -i.',
+'たら|ても':'たら artinya kalau, ても artinya meskipun.',
+'ても|ては':'～ても いいです artinya boleh, ～ては いけません artinya dilarang.',
+'これ|この':'これ berdiri sendiri, この harus diikuti kata benda.',
+'それ|その':'それ berdiri sendiri, その harus diikuti kata benda.',
+'あれ|あの':'あれ berdiri sendiri, あの harus diikuti kata benda.',
+'これ|ここ':'これ menunjuk benda, ここ menunjuk tempat.',
+'あれ|あそこ':'あれ menunjuk benda, あそこ menunjuk tempat.',
+'これ|それ':'これ dekat pembicara, それ dekat lawan bicara.',
+'これ|どれ':'これ menunjuk benda, どれ menanyakan benda yang mana.',
+'ここ|あそこ':'ここ tempat pembicara, あそこ jauh dari kalian berdua.',
+'そこ|あそこ':'そこ dekat lawan bicara, あそこ jauh dari kalian berdua.',
+'ここ|そこ':'ここ tempat pembicara, そこ tempat lawan bicara.',
+'どんな|どう':'どんな harus diikuti kata benda, どう berdiri sendiri.',
+'どんな|どれ':'どんな menanyakan sifatnya, どれ menanyakan yang mana.',
+'とても|あまり':'とても dipakai dalam kalimat positif, あまり dalam kalimat negatif.',
+'とても|ぜんぜん':'とても dipakai dalam kalimat positif, ぜんぜん dalam kalimat negatif.',
+'よく|あまり':'よく dipakai dalam kalimat positif, あまり dalam kalimat negatif.',
+'よく|ぜんぜん':'よく dipakai dalam kalimat positif, ぜんぜん dalam kalimat negatif.',
+'あまり|ぜんぜん':'Keduanya diikuti bentuk negatif. あまり artinya tidak begitu, ぜんぜん artinya sama sekali tidak.',
+'こと|まえ':'こと mengubah kata kerja jadi “hal”, まえ artinya sebelum.',
+'こと|とき':'こと mengubah kata kerja jadi “hal”, とき artinya ketika.',
+'まえ|とき':'まえ artinya sebelum, とき artinya ketika.',
+'いきます|きます':'いきます menjauh dari tempat pembicara (pergi), きます mendekat ke pembicara (datang).',
+'いきます|かえります':'いきます pergi ke suatu tempat, かえります kembali ke rumah atau tempat asal.',
+'きます|かえります':'きます datang ke tempat pembicara, かえります kembali ke rumah atau tempat asal.',
+'あります|います':'あります untuk benda mati dan tanaman, います untuk orang dan hewan.',
+'あげます|もらいます':'あげます berarti memberi, もらいます berarti menerima. Pada keduanya に menandai orang di sisi lain.',
+'あげます|くれます':'あげます dari saya ke orang lain, くれます dari orang lain ke saya.',
+'もらいます|くれます':'Keduanya membuat saya mendapat sesuatu. Pada もらいます subjeknya penerima, pada くれます subjeknya pemberi.',
+'かります|かします':'かります meminjam dari orang, かします meminjamkan ke orang.',
+'ならいます|おしえます':'ならいます belajar dari orang, おしえます mengajar orang.',
+'おきます|ねます':'おきます bangun, ねます tidur.'
+};
+/* akhiran kata kerja (QBV) dan kata sifat -i (QBS): [pola, nama bentuk] */
+var QBV=[[/なければ(なりません|いけません)$/,'harus melakukan'],[/ませんでした$/,'tidak dilakukan, sudah lewat'],[/ませんか$/,'ajakan halus: mau … tidak?'],[/ましょうか$/,'tawaran: mau saya …? / ayo …?'],[/ましょう$/,'ajakan: ayo …'],[/ましたか$/,'pertanyaan tentang yang sudah lewat'],[/ますか$/,'pertanyaan tentang kebiasaan atau rencana'],[/ません$/,'tidak dilakukan, sekarang atau kebiasaan'],[/ました$/,'sudah dilakukan'],[/ます$/,'kebiasaan atau yang akan dilakukan'],[/なければ$/,'dipakai dalam ～なければ なりません (harus)'],[/ないで$/,'jangan / tanpa'],[/ない$/,'bentuk ない: tidak'],[/たい$/,'ingin melakukan'],[/[ただ]り$/,'bentuk ～たり: contoh beberapa kegiatan'],[/[ただ]ら$/,'bentuk ～たら: kalau / setelah'],[/[てで]も$/,'bentuk ～ても: meskipun / boleh'],[/[てで]$/,'bentuk て: penyambung, atau untuk ～て ください'],[/[ただ]$/,'bentuk た: lampau biasa'],[/[うくぐすつぬぶむる]$/,'bentuk kamus: gaya akrab, sekarang atau akan']],
+QBS=[[/くなかった(です)?$/,'tidak, sudah lewat'],[/くない(です)?$/,'tidak, sekarang'],[/かった(です)?$/,'sudah lewat'],[/くて$/,'penyambung: … dan …'],[/く$/,'sebelum kata kerja atau なります'],[/い(です)?$/,'bentuk biasa, sekarang']],
+/* kata bantu bilangan; じかん dan かげつ harus sebelum じ dan がつ */
+QBC=[[/しゅうかん$/,'lamanya dalam minggu'],[/じかん$/,'lamanya dalam jam'],[/かげつ$/,'lamanya dalam bulan'],[/ねん$/,'tahun'],[/がつ$/,'nama bulan'],[/まい$/,'menghitung benda tipis: kertas, tiket, baju'],[/だい$/,'menghitung mesin dan kendaraan'],[/さつ$/,'menghitung buku dan majalah'],[/にん$|^ひとり$|^ふたり$/,'menghitung orang'],[/さい$/,'umur'],[/(ほん|ぼん|ぽん)$/,'menghitung benda panjang: pulpen, botol'],[/かい$/,'menghitung berapa kali, atau lantai'],[/(ふん|ぷん)$/,'menit'],[/じ$/,'pukul'],[/つ$/,'menghitung benda umum']];
+var QBN=/^(いち|いっ|に|さん|よん|よ|よっ|ご|ろく|ろっ|なな|しち|はち|はっ|きゅう|く|じゅう|じゅっ|ひと|ふた|みっ|むっ|やっ|いつ|なん)(しゅうかん|じかん|かげつ|ねん|がつ|まい|だい|さつ|にん|さい|ほん|ぼん|ぽん|かい|ふん|ぷん|じ|つ)$|^(ひとり|ふたり)$/;
+/* arti bahasa Indonesia yang ditulis tangan di soal dan tidak ada di data kalimat */
+var QBI={'Boleh merokok':'すっても いいです','Ingin merokok':'すいたいです','Dilarang merokok':'すっては いけません'};
+/* qbJ: teks Jepang asli; arti Indonesia yang menyebut kata Jepang di dalamnya, misalnya (tanpa さん), tidak dihitung */
+function qbJ(t){return t=='IMC'||qwJP(t)&&!/[a-z]{3}/.test(t.replace('Book',''))}
+function qbK(t){return String(t).replace(/[\s\u3000。、？?！!「」]/g,'')}
+function qbForm(t,b){var i,L=/ます$/.test(b)?QBV:/い$/.test(b)?QBS:null;if(L)for(i=0;i<L.length;i++)if(L[i][0].test(t))return L[i][1];return ''}
+/* qbW: keterangan satu kata {w,r,a,f,e,b,fm}; a kosong = tidak dikenal */
+function qbW(t,ak){var k=qbK(t),F=k=='かった'&&!ak?null:Object.prototype.hasOwnProperty.call(QBF,k)?QBF[k]:null,o={w:String(t).replace(/[。、？?！]/g,'').trim(),r:hro(t),a:'',f:'',e:'',b:k,fm:''},i,m;
+if(F){o.r=k=='は'?'wa':k=='を'?'o':k=='へ'?'e':o.r;o.a=F[0];o.f=F[1];o.e=F[2]+' = '+F[3];o.g=1;return o}
+if(!qwJP(k)){o.r='';o.a=k=='IMC'?'nama perusahaan':k=='Book'?'buku (bahasa Inggris)':'';return o}
+if(k=='き'){o.a='pohon';return o}
+i=qwL(k,0);if(!i&&/なければ(なりません|いけません)$/.test(k)&&(i=qwL(k.replace(/(なり|いけ)ません$/,''),0)))i.f=1;
+if(!i&&(m=k.match(/^(.+)(ですか|です|でした)$/))&&(i=qwL(m[1],0))){o.a=i.a;o.b=i.b;o.fm=qbForm(m[1],i.b)||(m[2]=='でした'?'sudah lewat':m[2]=='ですか'?'pertanyaan':'');o.f=o.fm;return o}
+if(i){o.a=i.a;o.b=i.b;o.fm=qbForm(k,i.b);if(i.f)o.f=o.fm;if(QBN.test(k))QBC.some(function(c){if(c[0].test(k)){o.cn=c[1];if(/^(menghitung|lamanya)/.test(c[1]))o.f=c[1];return 1}});return o}
+var s=qwSeg(k);if(s.length>1&&s.every(function(z){return z.w.length>1||QBF[z.w]})){var p=s.map(function(z){return qwL(z.w,1)});if(p.every(Boolean)){o.a=p.map(function(z){return z.a}).join(' + ');var l=QBF[s[s.length-1].w];if(l)o.f=s[s.length-1].w+' '+l[1]}}
+return o}
+function qbPair(a,b){return QBP[a+'|'+b]||QBP[b+'|'+a]||''}
+/* qbD: kalimat pembeda antara pilihan p dan jawaban c (hasil qbW) */
+function qbD(p,c){var s=qbPair(qbK(p.w),qbK(c.w)),q=function(o){return '「'+o.w+'」'};if(s)return s;
+if(!p.a)return q(p)+' bukan bentuk yang dipakai di sini. Bentuk yang tepat '+q(c)+'.';
+if(p.b==c.b&&p.fm&&c.fm&&p.fm!=c.fm)return 'Katanya sama, bentuknya beda. '+q(p)+' = '+p.fm+'. '+q(c)+' = '+c.fm+'.';
+s=p.b!=c.b?qbPair(p.b,c.b):'';
+var ft=function(o){return o.f.split('. ')[0].replace(/\.$/,'')};if(!s&&p.g&&c.g)return q(p)+' '+ft(p)+'. '+q(c)+' '+ft(c)+', dan itu yang dibutuhkan di sini.';
+if(!s)s=p.cn&&c.cn&&p.cn!=c.cn?q(p)+' dipakai untuk '+p.cn+', '+q(c)+' untuk '+c.cn+'.':p.a==c.a?'Artinya mirip, tetapi di kalimat ini yang dipakai '+q(c)+'.':q(p)+' artinya '+p.a+', '+(c.a?q(c)+' artinya '+c.a+'.':'sedangkan yang dibutuhkan '+q(c)+'.');
+if(p.fm&&c.fm&&p.fm!=c.fm)s+=' Bentuknya juga beda: '+p.fm+', dan '+c.fm+'.';return s}
+function qbRow(c,l,o){return '<div class="qbr '+c+'"><small>'+l+'</small><div><b>'+escv(o.w)+'</b>'+(o.r?' <i class="rmj">'+escv(o.r.replace(/([.,?])(?=[^\s.,?])/g,'$1 '))+'</i>':'')+(o.a?' = '+escv(o.a):'')+'</div>'+(o.k?'<div>Arti per kata: '+escv(o.k)+'</div>':'')+(o.f?'<div>Fungsi: '+escv(o.f)+'</div>':'')+(o.e?'<div class="qbe">Contoh: '+escv(o.e)+'</div>':'')+'</div>'}
+function qbBox(p,c,d){return '<div class="qbd">'+qbRow('no','✗ Pilihanmu',p)+qbRow('ok','✓ Jawaban benar',c)+(d?'<div class="qbx"><b>Bedanya</b><div>'+[].concat(d).map(function(t){return escv(t.replace(/\?\./g,'?'))}).join('<br>')+'</div></div>':'')+'</div>'}
+function qbTok(s){return String(s).replace(/(じゃ|では)\s+ありません/g,'$1ありません').replace(/^\s*[AB]:\s*/,'').split(/[\s\u3000、。？?]+/).filter(Boolean)}
+/* qbDiff: bagian kalimat p yang beda dari c, dipasangkan [[kata p, kata c]]; kata yang tidak punya pasangan = '' */
+function qbDiff(p,c){var n=p.length,m=c.length,L=[],i,j,o=[],a=[],b=[];for(i=n;i>=0;i--){L[i]=[];for(j=m;j>=0;j--)L[i][j]=i==n||j==m?0:p[i]==c[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1])}
+var fl=function(){for(var k=0;k<Math.max(a.length,b.length);k++)o.push([a[k]||'',b[k]||'']);a=[];b=[]};i=j=0;while(i<n||j<m){if(i<n&&j<m&&p[i]==c[j]){fl();i++;j++}else if(j>=m||i<n&&L[i+1][j]>=L[i][j+1])a.push(p[i++]);else b.push(c[j++])}fl();return{d:o,s:L[0][0]}}
+/* peta kalimat contoh: Jepang ke arti dan sebaliknya */
+var QBM=null;function qbMap(){if(QBM)return QBM;pwInit();QBM={j:{},i:{},v:{},f:{}};var g=gen(),k,d=qwDic();for(k=0;k<25;k++){var h=g.CH(k);h.pats.forEach(function(p){p.S.forEach(function(s){var f=g.fm?g.fm(s):s.t.map(function(w){return w.x}).join(' ')+s.e;QBM.j[qbK(f)]=QBM.j[qbK(f)]||s.id;QBM.i[s.id]=QBM.i[s.id]||f;QBM.f[qbK(f)]=f})});h.vo.forEach(function(v){QBM.v[v.id]=QBM.v[v.id]||v.jp})}
+PW.forEach(function(w){QBM.v[w.id]=QBM.v[w.id]||w.jp});for(k in d)QBM.v[d[k][1]]=QBM.v[d[k][1]]||k;return QBM}
+function qbGloss(s){return qbTok(s).map(function(t){var o=qbW(t);return t+' = '+(o.a||'?')+(o.fm&&o.f==o.fm?' ('+o.fm+')':'')}).join('; ')}
+/* bandingkan dua kalimat Jepang; ap dan ac = artinya kalau sudah diketahui */
+function qbSent(ps,cs,ap,ac){var M=qbMap();cs=M.f[qbK(cs)]||cs;var D=qbDiff(qbTok(ps),qbTok(cs)),p={w:ps,r:hro(ps),a:ap||M.j[qbK(ps)]||''},c={w:cs,r:hro(cs),a:ac||M.j[qbK(cs)]||''},d=[];if(!p.a)p.k=qbGloss(ps);
+if(!D.d.length)return '';if(D.d.length<=2&&D.s)D.d.forEach(function(z){if(z[0]&&z[1]){var a=qbW(z[0]),b=qbW(z[1]);d.push((D.d.length>1||a.g||b.g?'「'+z[0]+'」 dan 「'+z[1]+'」: ':'')+qbD(a,b))}
+else{var x=qbW(z[0]||z[1]);d.push('「'+x.w+'」'+(x.a?' ('+x.a+')':'')+(z[0]?' tidak ada di jawaban yang benar.':' belum ada di pilihanmu.'))}});
+else d.push('Isi kedua kalimat ini berbeda, bukan cuma beda satu kata. Cocokkan artinya dengan soal.');
+return qbBox(p,c,d)}
+/* arti Indonesia yang tidak ada di data kalimat: tebak bentuk kata kerjanya dari kata tidak / kemarin / apakah */
+function qbIndo(o){var t=o.toLowerCase(),n=/\btidak\b/.test(t.replace(/^tidak,/,'')),l=/kemarin|tadi|\bsudah\b/.test(t),q=/^apakah/.test(t);return q&&!n?(l?'ましたか':'ますか'):q?(l?'ませんでしたか':'ませんか'):n?(l?'ませんでした':'ません'):l?'ました':'ます'}
+function qbFx(s){var r='';if(s=='ませんでしたか')return 'pertanyaan negatif, sudah lewat';if(s=='ませんか')return 'pertanyaan negatif';QBV.some(function(z){if(z[0].test(s)){r=z[1];return 1}});return r}
+/* soal susun kata */
+function qbOrd(x,pk){var P0=pk.split(' '),d=[],ct=function(a){var o={};a.forEach(function(w){o[w]=(o[w]||0)+1});return o};
+if(/^Susun bentuk kata kerja/.test(x.st)){var j=P0.join(''),st=x.a.split(' ')[0],sf=P0[0]==st?j.slice(st.length):'',ok=/^(ます|ません|ました|ませんでした)$/.test(sf),cj=x.a.replace(/ /g,''),b=qbW(st+'ます');
+return qbBox({w:j,r:hro(j),a:ok?b.a:'',f:ok?qbFx(sf):'bentuk ini tidak ada'},{w:cj,r:hro(cj),a:b.a,f:qbFx(cj)},ok?'Katanya sama, akhirannya yang beda: ～'+sf+' dan ～'+cj.slice(st.length)+'.':'Mulai dari '+st+', lalu tempel akhirannya. ませんでした disusun dari ません + でした.')}
+var tk=[],k,a=x.a,mp=P0.slice(),ma;/* token bisa memuat spasi (じゃ ありません): cocokkan dengan pilihan chip */
+var spl=function(s){var o=[],c=x.ch.slice().sort(function(u,v){return v.length-u.length}),g=1;while(s&&g){g=0;for(var n=0;n<c.length;n++)if(s==c[n]||s.indexOf(c[n]+' ')==0){o.push(c[n]);s=s.slice(c[n].length+1);g=1;break}}return s?null:o};
+mp=spl(pk)||P0;ma=spl(a)||a.split(' ');var cp=ct(mp),ca=ct(ma),ex=mp.filter(function(w){return !ca[w]}),ms=ma.filter(function(w){return (cp[w]||0)<ca[w]});
+ex.forEach(function(w){var o=qbW(w);d.push('「'+w+'」'+(o.a?' artinya '+o.a:'')+' dan tidak dipakai di kalimat ini.')});
+ms.forEach(function(w){var o=qbW(w);d.push('「'+w+'」'+(o.a?' ('+o.a+')':'')+' belum kamu masukkan.')});
+if(!d.length){var pv=function(L,w){var o=[];L.forEach(function(z,n){if(z==w)o.push(n?L[n-1]:'')});return o.sort().join('|')};
+Object.keys(ca).forEach(function(w){if(ca[w]>1||!QBF[qbK(w)]||!/^(は|が|を|に|で|へ|と|も|の|や|から|まで|より)$/.test(w)||d.length>1)return;var u=pv(mp,w),v=pv(ma,w);if(u!=v&&v)d.push('「'+w+'」 '+QBF[w][1]+' Tempatnya setelah 「'+v+'」, '+(u?'bukan setelah 「'+u+'」.':'bukan di awal kalimat.'))});
+if(mp[mp.length-1]!=ma[ma.length-1])d.push('Kalimat ini ditutup dengan 「'+ma[ma.length-1]+'」, jadi kata itu paling akhir.');
+if(!d.length)d.push('Partikelmu sudah menempel di kata yang benar. Yang beda hanya urutan bagiannya; ikuti urutan di buku.')}
+return qbBox({w:mp.join(' '),r:hro(mp.join(' '))},{w:ma.join(' '),r:hro(ma.join(' ')),a:x.sb},d)}
+/* soal huruf dari daftar "Ulangi yang salah" */
+function qbKana(x,o){var ka=/untuk bunyi ini/.test(x.sb),f=function(v,kt){var c=ka?byK(v):ALL.filter(function(z){return z.r==v})[0],k;if(!c)return null;k=ka?v:kt?toKata(c.k):c.k;return{w:k+' = '+c.r,r:'',a:'',f:'',e:'',h:hint(byK(k)||c)}},kt=/[\u30a1-\u30fa]/.test(x.st),p=f(o,kt),c=ka?f(x.a):{w:x.st+' = '+x.a,h:hint(byK(x.st)||{})};if(!p||!c)return '';
+return qbBox(p,c,p.h||c.h?[p.h&&p.w.split(' ')[0]+': '+p.h,c.h&&c.w.split(' ')[0]+': '+c.h].filter(Boolean):'')}
+/* qbHtml: penjelasan untuk satu soal x dan pilihan o, atau '' kalau tidak ada yang bisa dijelaskan */
+function qbHtml(x,o){try{o=String(o||'');if(!o)return '';var g=gen(),M=qbMap(),sb=x.sb||'',a=String(x.a),m,p,c;
+if(/^Bunyinya\?|untuk bunyi ini/.test(sb))return qbKana(x,o);
+if(x.k=='ord')return qbOrd(x,o);
+if(x.k=='typ'){var jp='',n=g.nr(o),d0=qwDic();for(var k in d0)if(g.nr(d0[k][0])==n){jp=k;break}return jp&&jp!=x.st?qbBox(qbW(jp),qbW(x.st),qbD(qbW(jp),qbW(x.st))):''}
+if(/memakai pola yang mana/.test(sb)){p=g.pola(o);c=g.pola(a);if(!p||!c)return '';var r=function(t,z){return{w:t,r:'',a:'',f:z.d+(z.f?' '+z.f:''),e:z.s}};return qbBox(r(o,p),r(a,c),p.r&&c.r?['Rumus pilihanmu: '+p.r,'Rumus yang benar: '+c.r]:'')}
+if(m=String(x.ex).match(/^🔎 Seharusnya 「(.+?)」/)){p=qbW(o);c=qbW(m[1]);var s=qbW(a);return qbBox({w:p.w,r:p.r,a:p.a,f:p.f||'bagian ini sudah cocok dengan artinya'},{w:a+' → '+m[1],a:'',f:'「'+a+'」 '+(s.f||s.a)+' 「'+m[1]+'」 '+(c.f||c.a)},'「'+p.w+'」 sudah benar di kalimat ini. Yang tertukar 「'+a+'」 dan 「'+m[1]+'」. '+qbPair(a,m[1]))}
+if(!qbJ(a)){if(/^(Benar|Salah)$/.test(a)||!qwJP(x.st)&&!x.au)return '';
+if(QBI[o]&&QBI[a])return qbSent(QBI[o],QBI[a],o,a);
+var src=x.au||x.st,one=qbTok(src).length<2;if(one&&!/[。？]/.test(src)){var w=M.v[o];c=qbW(src);c.a=a;if(!w)return qbBox({w:o},c,'');p=qbW(w);p.a=o;return qbBox(p,c,qbD(p,c))}
+if(M.i[o])return qbSent(M.i[o],src,o,a);
+if(/ま(す|せん|した|せんでした)か?[。？]?$/.test(qbTok(src).pop())){var f=qbIndo(o),t=qbTok(src).pop().match(/ま(?:せんでした|せん|した|す)か?$/)[0];return qbBox({w:o,f:f==t?'':'butuh akhiran ～'+f+' ('+qbFx(f)+')'},{w:a,f:'akhirannya ～'+t+' ('+qbFx(t)+')'},f!=t?'Lihat akhirannya: ～'+f+' untuk pilihanmu, ～'+t+' di soal.':'Bentuk kata kerjanya sama. Perhatikan kata lain di kalimatnya: '+qbGloss(src)+'.')}
+return ''}
+if(/ \/ /.test(o)&&/ \/ /.test(a)){var A=o.split(' / '),B=a.split(' / '),d=[];A.forEach(function(z,n){if(z!=B[n])d.push('Bagian '+(n+1)+', 「'+z+'」 dan 「'+B[n]+'」: '+qbD(qbW(z),qbW(B[n])))});var j=function(L){return{w:L.join(' / '),r:L.map(hro).join(' / '),a:L.map(function(z){return qbW(z).a||'?'}).join(' / ')}};return qbBox(j(A),j(B),d)}
+if(qbTok(o).length>1||qbTok(a).length>1)return qbSent(o,a,'',/Pilih kalimat Jepang/.test(sb)?x.st:'');
+var ak=x.o.some(function(z){return /^(い|く|な|くない|くて|くなかった|ました)$/.test(z)});p=qbW(o,ak);c=qbW(a,ak);if(sb=='Kata Jepangnya?')c.a=x.st;if(!p.a)p.f='bentuk ini tidak dipakai di sini';return qbBox(p,c,qbD(p,c))}catch(e){return ''}}
+var st7=document.createElement('style');st7.textContent='#ulo.hqm .ulf:has(.qbd){max-height:56dvh;padding-bottom:0}#ulo .qbn{position:sticky;bottom:0;margin:0 -14px;padding:2px 14px 10px;background:var(--solid,var(--bg))}#ulo .qbd{display:grid;gap:6px;margin:4px 0 8px;text-align:left;font-size:.9rem;font-weight:400;line-height:1.45;color:var(--tx);overflow-wrap:anywhere}#ulo .qbr,#ulo .qbx{padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}#ulo .qbr.no{border-color:var(--no)}#ulo .qbr.ok{border-color:var(--ok)}#ulo .qbr small{display:block;font-size:.8rem;font-weight:700}#ulo .qbr.no small{color:var(--no)}#ulo .qbr.ok small{color:var(--ok)}#ulo .qbr b{font-size:1.1rem}#ulo .qbe{opacity:.85}#ulo .qbx{background:var(--ac2)}';document.head.appendChild(st7);
+/*BEDA-JAWABAN-END*/
 function hnext(){lock=0;lastPick='';if(lim&&wr>=lim){lose();return}if(!q.length){if(!total){empty();return}win();return}
 var it=q[0],x=it.hq,g=gen(),pick=[],inp=null,ci=it.c===undefined?city:it.c,mk=function(t,f,c){var b=document.createElement('button');b.textContent=t;if(f)b.onclick=f;if(c)b.className=c;return b};
 ov.innerHTML=head()+'<div class="ulc"><div class="hql">'+hqv(x).l+'</div><div class="ulq hqs">'+hqv(x).m+'</div>'+(hroOK(x)?'<div class="hqro">'+hro(hqv(x).m)+'</div>':'')+'<div class="hqact"><button class="ulst" id="ulst" type="button"'+(ci==null?' hidden':'')+'>📖 Belajar Bab '+(ci+1)+'</button></div><div id="hqb"></div><div class="ulf" id="ulf"></div></div>';
@@ -4572,7 +4798,8 @@ function btns(ch,go){return '<br><button id="uln" style="margin-top:8px;border:1
 function hans(it,ok,x){var f=document.getElementById('ulf'),ro=hro(x.a),sal=!!(cur&&cur.sal),ci=it.c===undefined?city:it.c;combo=ok?combo+1:0;q.shift();if(!ok){it.bad=1;wrAdd(x,ci)}else if(it.hp)q.push({hq:x,c:it.c,nh:1,bad:it.bad});else if(sal&&!it.bad)wrDel(x);
 if(ok){okc++;addX(1+Math.floor(combo/5));snd('hit');setBar();save();f.innerHTML='✓ Benar!'+(ro?' <i class="rmj">'+ro+'</i>':'')+(it.hp?'<br><small>Soal ini muncul sekali lagi tanpa bantuan arti kalimat.</small>':'')+'<br><button class="hqn" id="uln">'+(q.length?'Lanjut ›':'Selesai ›')+'</button>';var nb1=f.querySelector('#uln');nb1.onclick=hnext;try{nb1.focus({preventScroll:true})}catch(e){}}
 else{wr++;q.splice(Math.min(4,q.length),0,it);setBar();save();
-f.innerHTML='✗ '+(lastPick?'Pilihanmu: <b>'+String(lastPick).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</b><br>':'')+'Jawaban benar: <b>'+x.a+'</b>'+(ro?' <i class="rmj">('+ro+')</i>':'')+'<br><small>'+(lim&&wr>=lim?'Batas salah ujian sudah habis.':'Soal ini akan diulang.')+'</small>'+btns(ci);
+var bd=qbHtml(x,lastPick);
+f.innerHTML=(bd||'✗ '+(lastPick?'Pilihanmu: <b>'+String(lastPick).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</b><br>':'')+'Jawaban benar: <b>'+x.a+'</b>'+(ro?' <i class="rmj">('+ro+')</i>':'')+'<br>')+'<small>'+(lim&&wr>=lim?'Batas salah ujian sudah habis.':'Soal ini akan diulang.')+'</small>'+(bd?'<div class="qbn">'+btns(ci).replace('<br>','')+'</div>':btns(ci));
 f.querySelector('#uln').onclick=hnext;var sw=f.querySelector('#ulsw');if(ci==null)sw.style.display='none';else sw.onclick=function(){study(ci)}}}
 function nrm(s){return String(s||'').toLowerCase().replace(/[āâ]/g,'a').replace(/[īî]/g,'i').replace(/[ūû]/g,'u').replace(/[ēê]/g,'e').replace(/[ōô]/g,'o').replace(/[^a-z\u3040-\u30ff]/g,'').replace(/ou|oo/g,'o').replace(/uu/g,'u').replace(/aa/g,'a').replace(/ii/g,'i').replace(/ee/g,'e')}
 var JCL=null;function jcl(){if(JCL)return JCL;JCL={};try{var g=gen();for(var k=0;k<=24;k++)g.CH(k).pats.forEach(function(p){p.S.forEach(function(s){s.t.forEach(function(z){if(z.c&&z.c!='x'&&!JCL[z.x])JCL[z.x]=z.c})})})}catch(e){}return JCL}
@@ -4596,7 +4823,8 @@ combo=ok?combo+1:0;bt.classList.add(ok?'ok':'no','pk');bt.parentNode.classList.a
 if(ok){okc++;addX(1+Math.floor(combo/5));snd('hit');it.need--;if(it.need>0)q.splice(Math.min(3,q.length),0,it);setBar();save();
 f.innerHTML='✓ Benar! '+w.jp+'<span class="rmj"> ('+w.ro+')</span> = '+w.id+'<br><button class="hqn" id="uln">'+(q.length?'Lanjut ›':'Selesai ›')+'</button>';f.querySelector('#uln').onclick=next}
 else{wr++;wrAdd({k:'mc',st:w.jp,sb:'Apa artinya?',a:w.id,o:[w.id].concat(dpool(w,3).map(function(z){return z.id}))},w.pw?null:w.ch);it.need=2;q.splice(Math.min(3,q.length),0,it);setBar();save();var cb=[].slice.call(ov.querySelectorAll('.uld button')).filter(function(b2){return ch[+b2.dataset.i]===w})[0];if(cb)cb.classList.add('ok');
-f.innerHTML='✗ Jawaban: '+w.jp+'<span class="rmj"> ('+w.ro+')</span> = '+w.id+'<br><small>Soal ini akan muncul lagi sampai benar 2 kali.</small>'+btns(w.ch);
+var z=ch[+bt.dataset.i],p1=z&&qbW(z.jp),c1=qbW(w.jp);if(z){p1.a=z.id;c1.a=w.id}
+f.innerHTML=(z?qbBox(p1,c1,qbD(p1,c1)):'✗ Jawaban: '+w.jp+'<span class="rmj"> ('+w.ro+')</span> = '+w.id+'<br>')+'<small>Soal ini akan muncul lagi sampai benar 2 kali.</small>'+btns(w.ch);
 f.querySelector('#uln').onclick=next;var sw=f.querySelector('#ulsw');if(w.pw)sw.style.display='none';else sw.onclick=function(){study(w.ch)}}}
 
 /* ===== Menu Latihan ===== */
