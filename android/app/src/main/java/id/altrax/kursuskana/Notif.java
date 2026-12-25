@@ -59,9 +59,12 @@ final class Notif {
         return Rencana.sisaXp(s.objek("st"), s.daftar("hasil"), Rencana.hari(System.currentTimeMillis()));
     }
 
-    /** Sesi baru. Kalau target hari ini sudah tercapai, pengingat terjadwal diam. */
+    /** Target hari ini tercapai dan pengguna memilih pengingat ikut berhenti (set.h = 0). Bawaannya tetap mengingatkan. */
+    static boolean diam(Context c) { return sisa(c) == 0 && new Simpan(c).objek("set").optInt("h", 1) == 0; }
+
+    /** Sesi baru. */
     static void mulai(Context c, boolean coba) {
-        if (!coba && sisa(c) == 0) return;
+        if (!coba && diam(c)) return;
         try {
             Simpan s = new Simpan(c);
             List<String> pakai = s.pakai();
@@ -72,7 +75,7 @@ final class Notif {
             boolean dicuekin = lama.has("it") && lama.optInt("i") == 0 && lama.optString("pick").isEmpty() && !lama.has("tunda");
             int cuek = dicuekin && !coba ? s.objek("tama").optInt("cuek") + 1 : coba ? s.objek("tama").optInt("cuek") : 0;
             s.tulis("tama", new JSONObject().put("cuek", cuek));
-            JSONObject ses = new JSONObject().put("cuek", cuek).put("pesan", Rencana.pesan(cuek, s.objek("st").optInt("s"), new Random())).put("id", System.currentTimeMillis()).put("it", it).put("i", 0).put("pick", "").put("ok", 0).put("n", 0);
+            JSONObject ses = new JSONObject().put("cuek", cuek).put("pesan", Rencana.pesan(cuek, sisa(c) == 0 ? 0 : s.objek("st").optInt("s"), new Random())).put("id", System.currentTimeMillis()).put("it", it).put("i", 0).put("pick", "").put("ok", 0).put("n", 0);
             s.tulis("ses", ses);
             nm(c).cancel(ID);
             tampil(c, ses);
@@ -83,7 +86,7 @@ final class Notif {
 
     static void ulang(Context c) {
         JSONObject ses = new Simpan(c).objek("ses");
-        if (!ses.has("it") || sisa(c) == 0) return;
+        if (!ses.has("it") || diam(c)) return;
         nm(c).cancel(ID);
         tampil(c, ses);
     }
@@ -210,7 +213,7 @@ final class Notif {
                 jenis = "Ajakan belajar";
                 besar = 21;
                 w = sisa > 0 ? "Tinggal " + sisa + " XP lagi hari ini" : "Target hari ini tercapai";
-                sub = streak > 0 ? "Streak kamu " + streak + " hari. Jangan sampai putus." : "Belajar sebentar untuk memulai streak.";
+                sub = sisa == 0 ? "Streak kamu aman. Mau lanjut sebentar?" : streak > 0 ? "Streak kamu " + streak + " hari. Jangan sampai putus." : "Belajar sebentar untuk memulai streak.";
                 tb = new String[] {"Mulai belajar"};
                 aksi = new String[] {"!buka"};
                 utama = 0;

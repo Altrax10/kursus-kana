@@ -251,12 +251,25 @@ public final class MainActivity extends Activity {
         public void tes(String apa) {
             if (apa.equals("telepon")) Jadwal.tunda(MainActivity.this, "telepon-coba", 8000);
             else if (apa.equals("sekarat")) Sekarat.mulai(MainActivity.this, true);
+            else if (apa.equals("uji")) Jadwal.tunda(MainActivity.this, "uji", 60_000L);
         }
 
         @JavascriptInterface
         public void layar() {
             if (Build.VERSION.SDK_INT >= 34)
                 runOnUiThread(() -> mulai(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getPackageName())), 0));
+        }
+
+        /** Halaman "Mulai otomatis" di HP Xiaomi/POCO/Redmi; kalau tidak ada, buka Info aplikasi. */
+        @JavascriptInterface
+        public void otomatis() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent().setClassName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"));
+                } catch (ActivityNotFoundException | SecurityException e) {
+                    info();
+                }
+            });
         }
 
         /** Halaman "Izin lainnya" di HP Xiaomi/POCO/Redmi; kalau tidak ada, buka Info aplikasi. */
@@ -275,7 +288,8 @@ public final class MainActivity extends Activity {
         public String status() {
             try {
                 Simpan s = new Simpan(MainActivity.this);
-                return new JSONObject().put("notif", Notif.boleh(MainActivity.this))
+                Jadwal.periksa(MainActivity.this);
+                return new JSONObject().put("lolos", s.objek("lolos")).put("notif", Notif.boleh(MainActivity.this))
                         .put("bat", getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
                         .put("layar", Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager.class).canUseFullScreenIntent())
                         .put("mi", Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("xiaomi"))
