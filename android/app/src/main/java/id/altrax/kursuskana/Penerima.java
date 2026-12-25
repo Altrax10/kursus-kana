@@ -9,7 +9,9 @@ public final class Penerima extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         String a = String.valueOf(i.getAction());
-        if (a.equals("ingat")) {
+        Jadwal.tiba(c, a);
+        if (a.equals("uji")) Notif.mulai(c, true);
+        else if (a.equals("ingat")) {
             Jadwal.pasang(c);
             Notif.mulai(c, false);
         } else if (a.startsWith("telepon")) {

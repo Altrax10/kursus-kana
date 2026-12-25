@@ -13,7 +13,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Panggilan dari Sensei: berdering seperti telepon masuk, sekali semalam, hanya kalau target XP belum tercapai. */
+/** Panggilan dari Sensei: berdering seperti telepon masuk, sekali semalam, juga setelah target XP tercapai kecuali set.h = 0. */
 final class Telepon {
     static final int ID = 8;
     static final long DERING = 45_000;
@@ -24,7 +24,7 @@ final class Telepon {
     private static NotificationManager nm(Context c) {
         NotificationManager n = c.getSystemService(NotificationManager.class);
         NotificationChannel k = new NotificationChannel(KANAL, "Panggilan dari Sensei", NotificationManager.IMPORTANCE_HIGH);
-        k.setDescription("Berdering malam hari kalau target belum tercapai");
+        k.setDescription("Berdering malam hari untuk 3 soal dengar kata");
         k.setSound(Notif.bunyi(c, "dering"), Notif.audio(AudioAttributes.USAGE_NOTIFICATION_RINGTONE));
         k.enableVibration(true);
         k.setVibrationPattern(new long[] {0, 500, 250, 500, 1200});
@@ -44,7 +44,7 @@ final class Telepon {
     }
 
     static void masuk(Context c, boolean coba) {
-        if (!coba && (Notif.sisa(c) == 0 || sudahDiangkat(c))) return;
+        if (!coba && (Notif.diam(c) || sudahDiangkat(c))) return;
         // Sedang menelepon sungguhan, atau belum ada bahan soal: jangan berdering.
         if (c.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL || !adaSoal(c)) {
             Notif.mulai(c, coba);

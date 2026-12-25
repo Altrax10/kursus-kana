@@ -130,6 +130,7 @@ public class NotifTest {
     @Test public void diamKalauTargetTercapaiDanTunda() throws Exception {
         pool("[]", "[1,1,1,1,1]");
         s.tulis("st", s.objek("st").put("hot", true));
+        s.tulis("set", s.objek("set").put("h", 0));
         Notif.mulai(c, false);
         assertNull(notif());
         Notif.mulai(c, true); // tombol Coba tetap tampil
@@ -145,6 +146,40 @@ public class NotifTest {
         assertNotNull(notif());
         Jadwal.pasang(c); // ingat + tunda; set di uji ini tanpa acara malam
         assertEquals(2, am.getScheduledAlarms().size());
+    }
+
+    /** Alarm sungguhan lewat AlarmManager, bukan tombol coba, padahal target hari itu sudah tercapai. */
+    @Test public void terjadwalTetapMunculSetelahTargetTercapai() throws Exception {
+        pool("[]", "[1,1,1,1,1]");
+        s.tulis("st", s.objek("st").put("hot", true));
+        Jadwal.pasang(c);
+        kirimAlarm();
+        lihat("target-tercapai");
+        assertEquals("Target hari ini tercapai", isi(R.id.jp));
+        assertTrue("alarm berikutnya terpasang", s.objek("alarm").getLong("ingat") > System.currentTimeMillis());
+    }
+
+    private void kirimAlarm() throws Exception {
+        shadowOf(c.getSystemService(AlarmManager.class)).peekNextScheduledAlarm().operation.send();
+        shadowOf(Looper.getMainLooper()).idle();
+    }
+
+    @Test public void alarmYangTidakSampaiKetahuan() throws Exception {
+        pool("[]", "[1,1,1,1,1]");
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofDays(2)); // HP sudah lama menyala
+        long now = System.currentTimeMillis(), t = now - 10 * 60_000L;
+        s.tulis("alarm", new JSONObject().put("ingat", now - 60_000L));
+        Jadwal.periksa(c);
+        assertEquals("terlambat sebentar masih wajar", 0, s.objek("lolos").length());
+        s.tulis("alarm", new JSONObject().put("ingat", t).put("telepon", now + 60_000L));
+        Jadwal.pasang(c);
+        assertEquals("ingat", s.objek("lolos").getString("a"));
+        assertEquals(t, s.objek("lolos").getLong("t"));
+        kirimAlarm();
+        assertEquals("alarm sampai: peringatan hilang", 0, s.objek("lolos").length());
+        s.tulis("alarm", new JSONObject().put("ingat", now - android.os.SystemClock.elapsedRealtime() - 1000));
+        Jadwal.periksa(c);
+        assertEquals("HP sedang mati: bukan ditahan", 0, s.objek("lolos").length());
     }
 
     @Test public void tamaMerajuk() throws Exception {

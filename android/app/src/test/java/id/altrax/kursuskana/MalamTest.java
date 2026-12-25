@@ -129,10 +129,16 @@ public class MalamTest {
         assertNotNull("diganti notifikasi biasa", notif(7));
         c.getSystemService(AudioManager.class).setMode(AudioManager.MODE_NORMAL);
         s.tulis("st", s.objek("st").put("hot", true));
+        s.tulis("set", new JSONObject().put("h", 0));
         Telepon.masuk(c, false);
         Sekarat.mulai(c, false);
         assertNull(notif(Telepon.ID));
         assertNull(notif(Sekarat.ID));
+        s.hapus("set");
+        Telepon.masuk(c, false);
+        Sekarat.mulai(c, false);
+        assertNotNull("bawaan: Sensei tetap menelepon", notif(Telepon.ID));
+        assertNull("streak sudah aman", notif(Sekarat.ID));
     }
 
     @Test public void streakSekarat() throws Exception {
