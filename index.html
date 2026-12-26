@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-26.159: Menu Partikel: semua teks ditulis ulang dengan bahasa sehari-hari (permintaan pemilik: gampang dimengerti, lewat skill humanizer); perumpamaan di atas contoh diganti penjelasan biasa. Enam pasangan di QBP ikut ditulis ulang, jadi kalimat "Bedanya" di kuis juga berubah.
 - 2026-12-26.158: Menu baru Partikel (v-partikel, window.partikel, blok RANGKUMAN-PARTIKEL): rangkuman 17 partikel Bab 1-25 dengan fungsi singkat, kunci ingatan, contoh per fungsi (ketuk untuk mendengar), yang sering tertukar (dari QBP), dan tombol Tutup fungsi untuk menguji ingatan (P.ptk). Nomor bab dari pengetahuan umum Minna, belum dicocokkan dengan buku pemilik. Di HP isi Lainnya jadi 5 tombol sebaris; di aplikasi Android 2 baris berisi 3.
 - 2026-12-26.157: Huruf Jepang memakai satu font di semua layar, yaitu font pilihan kuis (Noto Sans JP); Klee One dan Mincho dilepas (permintaan pemilik). Sumbernya hanya variabel --font-kana; jangan menulis nama font Jepang langsung di aturan lain. Tema Famicom Piksel mengisi --font-kana dengan DotGothic16, jadi soal dan pilihannya juga sama.
 - 2026-12-25.156: Pengingat Android tetap muncul walau target XP hari itu sudah tercapai (P.pr.nt.h, bawaan 1; 0 = ikut diam seperti dulu; Streak sekarat selalu ikut target). Aplikasi mencatat alarm yang tidak pernah sampai (KK.status().lolos = {a,t}) dan halaman Pengingat menampilkan peringatan, tombol Mulai otomatis (KK.otomatis()), serta uji 1 menit saat aplikasi tertutup (KK.tes('uji')). Perlu APK .156, dikenali dari KK.otomatis.
@@ -257,7 +258,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-26.158"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-26.159"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -4637,26 +4638,26 @@ var QBF={
 'ください':['tolong / minta','setelah を artinya minta; setelah bentuk て artinya tolong.','かいて ください','tolong tulis']
 };
 var QBP={
-'は|が':'は mengangkat topik yang sudah jelas, lalu keterangannya menyusul. が menunjuk langsung siapa atau apa yang ada, disukai, atau dimengerti.',
+'は|が':'は untuk orang atau benda yang sedang dibicarakan. が untuk bilang ada apa, suka apa, atau siapa yang melakukannya.',
 'は|も':'は menyebut topik biasa. も menambahkan arti “juga” dan menggantikan は.',
 'は|を':'は menandai topik, を menandai benda yang dikenai kata kerja.',
 'は|の':'は memisahkan topik dari keterangannya. の menempelkan dua kata benda, misalnya pemilik dan barangnya.',
-'が|を':'を untuk benda yang dikenai kata kerja, misalnya たべます. が untuk yang ada (あります, います) dan untuk すき, じょうず, ほしい, わかります.',
+'が|を':'Pakai を untuk benda yang kamu makan, beli, atau baca. Pakai が kalau kata kerjanya あります, います, すき, じょうず, ほしい, atau わかります.',
 'が|から':'Setelah kalimat, が artinya tetapi, から artinya karena.',
-'に|で':'に untuk jam, penerima, dan tempat sesuatu berada (あります, います). で untuk tempat melakukan sesuatu dan untuk alat.',
+'に|で':'に untuk tempat sesuatu berada: “ada di kamar”. で untuk tempat melakukan sesuatu: “makan di kamar”. に juga untuk jam, で juga untuk alat.',
 'に|を':'に menandai jam, penerima, atau tujuan. を menandai benda yang dikenai kata kerja.',
-'に|へ':'Untuk tujuan keduanya bisa dipakai. に juga menandai jam dan penerima, へ hanya arah.',
+'に|へ':'Untuk “pergi ke …” dua-duanya boleh. Untuk jam dan orang yang diberi sesuatu, cuma に yang bisa.',
 'に|と':'に menandai penerima atau tujuan. と menandai orang yang melakukan sesuatu bersama.',
 'に|から':'に menandai satu titik waktu atau tujuan. から menandai titik awal, sering dilanjutkan まで.',
 'に|が':'に menandai tempat, waktu, atau penerima. が menandai yang ada atau yang melakukan.',
 'に|まで':'に menunjuk satu titik waktu atau tujuan, まで menunjuk batas akhirnya.',
 'で|へ':'へ menunjuk tempat yang dituju. で menunjuk kendaraan, alat, atau tempat melakukan sesuatu.',
-'で|を':'を menandai benda yang dikenai kata kerja. で menandai tempat melakukan sesuatu atau alatnya.',
+'で|を':'を untuk bendanya: makan roti. で untuk tempat atau alatnya: makan di stasiun, makan pakai sumpit.',
 'で|と':'と untuk orang yang menemani. で untuk alat, kendaraan, atau tempat.',
 'で|が':'が menandai yang ada, disukai, atau melakukan. で menandai tempat melakukan sesuatu atau alat.',
 'へ|を':'へ menandai tempat yang dituju, を menandai benda yang dikenai kata kerja.',
 'へ|と':'へ menandai tempat yang dituju, と menandai orang yang menemani.',
-'と|や':'と menyebut semua anggota daftar. や hanya menyebut beberapa contoh.',
+'と|や':'Dua-duanya artinya “dan”. と kalau semuanya disebut, や kalau cuma sebagian yang disebut.',
 'と|も':'と artinya “dan” atau “bersama”, も artinya “juga”.',
 'と|の':'と menjajarkan dua benda (“A dan B”), の membuat yang pertama menerangkan yang kedua (“B milik A”).',
 'から|まで':'から titik awal, まで titik akhir.',
@@ -5200,29 +5201,29 @@ h+=secs.map(function(sec,si){var dy=function(t,i){return tb[0]==='hari'&&!si?yb(
 A.innerHTML='<div class="agh0"><h2>🔢 Angka & Hari</h2><p>Hafalkan angka, hari, tanggal, dan bulan. Ketuk baris untuk mendengar bacaannya.</p></div><div class="agtabs">'+AGT.map(function(x){return '<button type="button" class="'+(x[0]===S.t?'on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="agmode"><div><b>🙈 '+AGH[S.h]+'</b><small>Ketuk baris atau kartu untuk membuka jawabannya. Tanda ⚠ berarti bacaan khusus yang perlu dihafal.</small></div><div class="agdots"><i class="'+(S.h>=0?'on':'')+'"></i><i class="'+(S.h>=1?'on':'')+'"></i><i class="'+(S.h>=2?'on':'')+'"></i></div><button type="button" data-h="1">Ganti mode</button></div><div class="agm'+S.h+'">'+h+'</div>';
 A.onclick=function(ev){var b=ev.target.closest('button'),r=ev.target.closest('.agr,.agd');if(b&&b.dataset.t){S.t=b.dataset.t;sv();draw();return}if(b&&b.dataset.h){S.h=(S.h+1)%3;sv();draw();return}if(r){r.classList.add('op');say(r.dataset.s)}}};
 draw()};
-/*RANGKUMAN-PARTIKEL-START (v.158): menu Partikel, satu halaman untuk menghafal fungsi partikel. PTD = [kelompok, [[partikel, fungsi singkat, kunci ingatan, [fungsi|contoh|arti|bab Minna, ...]], ...]]; partikel yang dibahas ditulis [di dalam kurung siku] dan diwarnai.
+/*RANGKUMAN-PARTIKEL-START (v.158): menu Partikel, satu halaman untuk menghafal fungsi partikel. PTD = [kelompok, [[partikel, fungsi singkat, penjelasan sehari-hari, [fungsi|contoh|arti|bab Minna, ...]], ...]]; partikel yang dibahas ditulis [di dalam kurung siku] dan diwarnai.
 Kartu perbandingan di bawah memakai QBP (blok BEDA-JAWABAN). Mode hafalan disimpan di P.ptk (1 = fungsi ditutup).*/
-var PTD=[['Inti kalimat',[
-['は','topik','Bayangkan “kalau soal …”. Sebut dulu topiknya, keterangannya menyusul.',['Menandai hal yang dibicarakan|わたし [は] がくせい です|Saya pelajar|1']],
-['が','yang ada, yang disukai','Jari yang menunjuk: “ini dia!”',['Yang ada, sebelum あります dan います|ねこ [が] います|Ada kucing|10','Yang disukai, dikuasai, atau dimengerti|すし [が] すき です|Suka sushi|9','Di akhir kalimat pertama: tetapi|たかい です [が]、おいしい です|Mahal, tetapi enak|8']],
-['を','yang dikenai aksi','Sasaran panah: kata kerjanya mengenai benda ini.',['Benda yang dikenai kata kerja|パン [を] たべます|Makan roti|6','Yang ditinggalkan, misalnya turun dari kendaraan|でんしゃ [を] おります|Turun dari kereta|16','Jalan yang dilewati|はし [を] わたります|Menyeberangi jembatan|23']],
-['の','milik, dari','Lem: menempelkan dua kata benda. Yang diterangkan selalu di belakang.',['Pemilik|わたし [の] ほん|Buku saya|2','Asal atau jenis|にほん [の] くるま|Mobil Jepang|3','Pengganti benda yang sudah jelas|これ は わたし [の] です|Ini punya saya|2']],
-['も','juga','Ikut-ikutan: menggantikan は, が, atau を.',['Hal yang sama berlaku juga|ミラーさん [も] かいしゃいん です|Miller juga karyawan|1','Kata tanya + も + bentuk negatif: tidak sama sekali|なに [も] たべません|Tidak makan apa-apa|6']]]],
-['Tempat, waktu, dan alat',[
-['に','titik: jam, tujuan, letak','Paku yang menancap di satu titik.',['Jam atau tanggal|ろくじ [に] おきます|Bangun jam 6|4','Tempat sesuatu berada|へや [に] ねこ が います|Di kamar ada kucing|10','Orang yang menerima|ともだち [に] プレゼント を あげます|Memberi hadiah ke teman|7','Yang dimasuki atau dinaiki|でんしゃ [に] のります|Naik kereta|16','Tujuan kegiatan: pergi untuk …|かいもの [に] いきます|Pergi untuk belanja|13','Berapa kali dalam satu jangka waktu|いっしゅうかん [に] にかい|Dua kali seminggu|11','Hasil perubahan|せんせい [に] なります|Menjadi guru|19']],
-['で','tempat aksi, alat','Panggung dan peralatannya: di mana dan pakai apa.',['Tempat melakukan sesuatu|えき [で] かいます|Membeli di stasiun|6','Kendaraan|バス [で] いきます|Pergi naik bus|5','Alat atau bahasa|はし [で] たべます|Makan dengan sumpit|7','Lingkup saat memilih yang paling …|くだもの [で] りんご が いちばん すき です|Di antara buah, paling suka apel|12']],
-['へ','ke arah','Rambu jalan: hanya menunjukkan arah. Dibaca e.',['Arah tujuan, untuk いきます, きます, かえります|うち [へ] かえります|Pulang ke rumah|5']],
-['から','dari, karena','Garis start.',['Titik awal waktu atau tempat|くじ [から] はたらきます|Bekerja dari jam 9|4','Setelah alasan: karena|いそがしい です [から]、いきません|Karena sibuk, tidak pergi|9']],
-['まで','sampai','Garis finis, pasangan から.',['Batas akhir waktu atau tempat|ごじ [まで] はたらきます|Bekerja sampai jam 5|4']]]],
-['Penghubung dan pembanding',[
-['と','dan, bersama','Rantai: semua anggotanya disebut.',['Menyambung dua benda, daftarnya lengkap|パン [と] たまご|Roti dan telur|4','Orang yang menemani|ともだち [と] いきます|Pergi bersama teman|5','Isi pikiran atau ucapan: bahwa|あした あめ が ふる [と] おもいます|Saya kira besok hujan|21','Setelah bentuk kamus: kalau … pasti …|ボタン を おす [と]、おつり が でます|Kalau tombol ditekan, kembalian keluar|23']],
-['や','dan lain-lain','Rantai yang belum selesai: hanya contoh.',['Menyebut beberapa contoh saja|ほん [や] ペン|Buku, pulpen, dan lain-lain|10']],
-['より','daripada','Timbangan: benda sebelum より adalah pembandingnya.',['Pembanding|でんしゃ は バス [より] はやい です|Kereta lebih cepat daripada bus|12']],
-['だけ','hanya','Pagar: cuma sebatas ini.',['Membatasi jumlah atau benda|ひとつ [だけ] かいます|Membeli satu saja|11']]]],
-['Akhir kalimat',[
-['か','tanda tanya','Tanda tanya yang diucapkan.',['Membuat pertanyaan|がくせい です [か]|Apakah pelajar?|1']],
-['ね','ya, kan?','Mencari teman yang setuju.',['Meminta persetujuan|あつい です [ね]|Panas, ya|4']],
-['よ','lho','Memberi kabar baru.',['Memberi tahu hal yang belum diketahui lawan bicara|おいしい です [よ]|Enak, lho|5']]]]],
+var PTD=[['Partikel dasar',[
+['は','yang dibicarakan','Dipasang setelah orang atau benda yang mau kamu ceritakan. Dibaca wa, bukan ha.',['Siapa atau apa yang dibicarakan|わたし [は] がくせい です|Saya pelajar (yang dibicarakan: saya)|1']],
+['が','ada apa, suka apa','Dipakai waktu bilang ada sesuatu, atau suka sesuatu.',['Apa yang ada|ねこ [が] います|Ada kucing|10','Apa yang disukai, jago dilakukan, atau dimengerti|すし [が] すき です|Suka sushi|9','Artinya “tapi” kalau ada di antara dua kalimat|たかい です [が]、おいしい です|Mahal, tapi enak|8']],
+['を','makan apa, beli apa','Dipasang setelah benda yang kamu makan, minum, beli, baca, dan sebagainya. Dibaca o.',['Benda yang kamu makan, beli, baca, …|パン [を] たべます|Makan roti|6','Kendaraan yang kamu turuni|でんしゃ [を] おります|Turun dari kereta|16','Jalan atau tempat yang kamu lewati|はし [を] わたります|Menyeberangi jembatan|23']],
+['の','punya siapa, dari mana','Menyambung dua kata benda. Urutannya kebalikan bahasa Indonesia: “buku saya” jadi “saya の buku”.',['Punya siapa|わたし [の] ほん|Buku saya|2','Dari mana atau jenis apa|にほん [の] くるま|Mobil Jepang|3','Bendanya tidak perlu disebut lagi kalau sudah jelas|これ は わたし [の] です|Ini punya saya|2']],
+['も','juga','Artinya “juga”. Kalau sudah pakai も, は, が, dan を tidak dipakai lagi.',['Sama seperti yang sebelumnya|ミラーさん [も] かいしゃいん です|Miller juga karyawan|1','Tidak … sama sekali, setelah kata tanya|なに [も] たべません|Tidak makan apa-apa|6']]]],
+['Waktu, tempat, dan alat',[
+['に','jam berapa, ada di mana, ke siapa','Fungsinya paling banyak. Mulai dari tiga yang pertama dulu.',['Jam berapa atau tanggal berapa|ろくじ [に] おきます|Bangun jam 6|4','Ada di mana|へや [に] ねこ が います|Di kamar ada kucing|10','Dikasih ke siapa|ともだち [に] プレゼント を あげます|Memberi hadiah ke teman|7','Naik apa atau masuk ke mana|でんしゃ [に] のります|Naik kereta|16','Pergi untuk apa|かいもの [に] いきます|Pergi belanja|13','Berapa kali seminggu, sebulan, setahun|いっしゅうかん [に] にかい|Dua kali seminggu|11','Jadi apa|せんせい [に] なります|Jadi guru|19']],
+['で','melakukannya di mana, pakai apa','Dipakai untuk tempat kamu melakukan sesuatu, dan untuk alat yang kamu pakai.',['Melakukan sesuatu di mana|えき [で] かいます|Membeli di stasiun|6','Pergi naik apa|バス [で] いきます|Pergi naik bus|5','Pakai alat apa|はし [で] たべます|Makan pakai sumpit|7','Paling … di antara apa saja|くだもの [で] りんご が いちばん すき です|Dari semua buah, paling suka apel|12']],
+['へ','ke mana','Dipasang setelah tempat yang kamu tuju. Dibaca e, bukan he.',['Pergi, datang, atau pulang ke mana|うち [へ] かえります|Pulang ke rumah|5']],
+['から','dari, karena','Artinya “dari”. Setelah kalimat alasan, artinya “karena”.',['Mulai dari kapan atau dari mana|くじ [から] はたらきます|Bekerja dari jam 9|4','Karena apa|いそがしい です [から]、いきません|Tidak pergi karena sibuk|9']],
+['まで','sampai','Artinya “sampai”. Sering dipakai bareng から: dari … sampai ….',['Sampai kapan atau sampai mana|ごじ [まで] はたらきます|Bekerja sampai jam 5|4']]]],
+['Menyambung dan membandingkan',[
+['と','dan, sama siapa','Artinya “dan” di antara dua benda. Setelah orang, artinya “sama” atau “bersama”.',['Dan, kalau semuanya disebut|パン [と] たまご|Roti dan telur|4','Sama siapa|ともだち [と] いきます|Pergi sama teman|5','Isi pikiran atau ucapan|あした あめ が ふる [と] おもいます|Saya kira besok hujan|21','Kalau begini, pasti begitu|ボタン を おす [と]、おつり が でます|Kalau tombolnya ditekan, uang kembaliannya keluar|23']],
+['や','dan, dan lain-lain','Artinya “dan” juga, tapi yang disebut cuma sebagian.',['Menyebut beberapa contoh saja|ほん [や] ペン|Buku, pulpen, dan lain-lain|10']],
+['より','daripada','Artinya “daripada”. Dipasang setelah yang kalah: “bus より cepat” artinya lebih cepat daripada bus.',['Lebih … daripada apa|でんしゃ は バス [より] はやい です|Kereta lebih cepat daripada bus|12']],
+['だけ','cuma','Artinya “cuma” atau “hanya”.',['Cuma berapa atau cuma apa|ひとつ [だけ] かいます|Beli satu saja|11']]]],
+['Di akhir kalimat',[
+['か','buat bertanya','Tambahkan di akhir kalimat supaya jadi pertanyaan.',['Mengubah kalimat jadi pertanyaan|がくせい です [か]|Apakah kamu pelajar?|1']],
+['ね','ya, kan?','Seperti “ya” atau “kan” di akhir kalimat bahasa Indonesia.',['Mengajak orang setuju|あつい です [ね]|Panas, ya|4']],
+['よ','lho','Seperti “lho” di akhir kalimat bahasa Indonesia.',['Memberi tahu hal yang orang lain belum tahu|おいしい です [よ]|Enak, lho|5']]]]],
 PTP=['は|が','が|を','に|で','に|へ','で|を','と|や'];
 window.partikel=function(){var A=document.getElementById('v-partikel');if(!A)return;
 if(!A.dataset.k){A.dataset.k=1;var st=document.createElement('style');st.textContent=[
@@ -5239,14 +5240,14 @@ if(!A.dataset.k){A.dataset.k=1;var st=document.createElement('style');st.textCon
 '.ptk-j{font-family:var(--font-kana);font-size:1.15rem;margin-top:4px}.ptk-j mark{background:var(--ac2);color:var(--ac);font-weight:700;border-radius:6px;padding:0 5px}',
 '.ptk-r,.ptk-a{font-size:.86rem;color:var(--mu)}.ptk-a{color:var(--tx)}',
 '.ptk-p{padding:12px 14px;line-height:1.5}.ptk-p b{display:block;font-family:var(--font-kana);color:var(--ac);font-size:1.25rem}',
-'.ptk-on .ptk-x{filter:blur(7px)}.ptk-on .op .ptk-x{filter:none}',
+'.ptk-on .ptk-x{filter:blur(7px)}.ptk-on .op .ptk-x,.ptk-on .ptk-c:has(.op) .ptk-h .ptk-x{filter:none}',
 '#v-partikel button:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}'
 ].join('');document.head.appendChild(st)}
 var ro=function(t){return hro(t).replace(/,(?=\S)/g,', ')},jp=function(s){return kesc(s).replace(/\[(.+?)\]/g,'<mark>$1</mark>')},n=0,on=P.ptk?1:0,x=function(c){return on?' aria-label="Buka jawaban '+c+'"':''};
 var all=PTD.reduce(function(a,g){return a.concat(g[1])},[]);
-A.innerHTML='<h2 class="pg-t">🔗 Partikel</h2><p>Hafalkan satu fungsi bersama satu kalimat, bukan partikelnya sendirian.</p><div class="ptk-m"><small>'+(on?'Ingat dulu fungsinya, lalu ketuk untuk membuka.':'Ketuk partikel untuk ke penjelasannya. Ketuk contoh untuk mendengar.')+'</small><button type="button" class="btn" id="ptk-b" aria-pressed="'+!!on+'">'+(on?'Buka semua':'🙈 Tutup fungsi')+'</button></div>'+
+A.innerHTML='<h2 class="pg-t">🔗 Partikel</h2><p>Partikel adalah kata pendek yang ditempel setelah kata lain. Paling gampang diingat lewat contoh kalimatnya.</p><div class="ptk-m"><small>'+(on?'Tebak dulu fungsinya, lalu ketuk untuk melihat jawabannya.':'Ketuk partikel untuk melihat contohnya. Ketuk contoh untuk mendengar suaranya.')+'</small><button type="button" class="btn" id="ptk-b" aria-pressed="'+!!on+'">'+(on?'Buka semua':'🙈 Tutup fungsi')+'</button></div>'+
 '<div class="'+(on?'ptk-on':'')+'"><div class="ptk-g">'+all.map(function(p,i){return '<button type="button" data-i="'+i+'"'+x(p[0])+'><b>'+p[0]+'</b><span class="ptk-x">'+p[1]+'</span></button>'}).join('')+'</div>'+
-PTD.map(function(g){return '<h3>'+g[0]+'</h3>'+g[1].map(function(p){return '<div class="ptk-c" id="ptk-'+(n++)+'"><div class="ptk-h"><b>'+p[0]+'</b><div><i>'+ro(p[0])+'</i><p>'+p[2]+'</p></div></div>'+p[3].map(function(r){var f=r.split('|'),s=f[1].replace(/[\[\]]/g,'');return '<button type="button" class="ptk-f" data-s="'+kesc(s)+'"><span class="ptk-t"><small>Bab '+f[3]+'</small><span class="ptk-x">'+f[0]+'</span></span><span class="ptk-j">'+jp(f[1])+'</span><span class="ptk-r">'+ro(s)+'</span><span class="ptk-a ptk-x">'+f[2]+'</span></button>'}).join('')+'</div>'}).join('')}).join('')+
+PTD.map(function(g){return '<h3>'+g[0]+'</h3>'+g[1].map(function(p){return '<div class="ptk-c" id="ptk-'+(n++)+'"><div class="ptk-h"><b>'+p[0]+'</b><div><i>'+ro(p[0])+'</i><p class="ptk-x">'+p[2]+'</p></div></div>'+p[3].map(function(r){var f=r.split('|'),s=f[1].replace(/[\[\]]/g,'');return '<button type="button" class="ptk-f" data-s="'+kesc(s)+'"><span class="ptk-t"><small>Bab '+f[3]+'</small><span class="ptk-x">'+f[0]+'</span></span><span class="ptk-j">'+jp(f[1])+'</span><span class="ptk-r">'+ro(s)+'</span><span class="ptk-a ptk-x">'+f[2]+'</span></button>'}).join('')+'</div>'}).join('')}).join('')+
 '</div><h3>Yang sering tertukar</h3>'+PTP.map(function(k){return '<div class="ptk-c ptk-p"><b>'+k.replace('|',' dan ')+'</b>'+QBP[k]+'</div>'}).join('');
 A.querySelector('#ptk-b').onclick=function(){P.ptk=on?0:1;save();window.partikel()};
 A.querySelectorAll('.ptk-g button').forEach(function(b){b.onclick=function(){if(on){b.classList.toggle('op');return}document.getElementById('ptk-'+b.dataset.i).scrollIntoView({behavior:document.documentElement.dataset.rm=='1'?'auto':'smooth',block:'start'})}});
