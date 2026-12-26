@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-26.160: Menu Partikel dibuat ulang dengan bahasa sehari-hari dan gaya visual (permintaan pemilik: gampang dimengerti, contoh video rangkuman partikel dari pemilik). Tiap partikel punya satu warna, satu kata kunci, satu gambar (PTG), dan satu kalimat utama; fungsi lain dilipat. Ditambah tabel contekan di atas dan kuis cepat 12 soal (PTQ) di bawah.
 - 2026-12-26.159: Menu Partikel: semua teks ditulis ulang dengan bahasa sehari-hari (permintaan pemilik: gampang dimengerti, lewat skill humanizer); perumpamaan di atas contoh diganti penjelasan biasa. Enam pasangan di QBP ikut ditulis ulang, jadi kalimat "Bedanya" di kuis juga berubah.
 - 2026-12-26.158: Menu baru Partikel (v-partikel, window.partikel, blok RANGKUMAN-PARTIKEL): rangkuman 17 partikel Bab 1-25 dengan fungsi singkat, kunci ingatan, contoh per fungsi (ketuk untuk mendengar), yang sering tertukar (dari QBP), dan tombol Tutup fungsi untuk menguji ingatan (P.ptk). Nomor bab dari pengetahuan umum Minna, belum dicocokkan dengan buku pemilik. Di HP isi Lainnya jadi 5 tombol sebaris; di aplikasi Android 2 baris berisi 3.
 - 2026-12-26.157: Huruf Jepang memakai satu font di semua layar, yaitu font pilihan kuis (Noto Sans JP); Klee One dan Mincho dilepas (permintaan pemilik). Sumbernya hanya variabel --font-kana; jangan menulis nama font Jepang langsung di aturan lain. Tema Famicom Piksel mengisi --font-kana dengan DotGothic16, jadi soal dan pilihannya juga sama.
@@ -258,7 +259,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-26.159"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-26.160"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -5201,57 +5202,108 @@ h+=secs.map(function(sec,si){var dy=function(t,i){return tb[0]==='hari'&&!si?yb(
 A.innerHTML='<div class="agh0"><h2>🔢 Angka & Hari</h2><p>Hafalkan angka, hari, tanggal, dan bulan. Ketuk baris untuk mendengar bacaannya.</p></div><div class="agtabs">'+AGT.map(function(x){return '<button type="button" class="'+(x[0]===S.t?'on':'')+'" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="agmode"><div><b>🙈 '+AGH[S.h]+'</b><small>Ketuk baris atau kartu untuk membuka jawabannya. Tanda ⚠ berarti bacaan khusus yang perlu dihafal.</small></div><div class="agdots"><i class="'+(S.h>=0?'on':'')+'"></i><i class="'+(S.h>=1?'on':'')+'"></i><i class="'+(S.h>=2?'on':'')+'"></i></div><button type="button" data-h="1">Ganti mode</button></div><div class="agm'+S.h+'">'+h+'</div>';
 A.onclick=function(ev){var b=ev.target.closest('button'),r=ev.target.closest('.agr,.agd');if(b&&b.dataset.t){S.t=b.dataset.t;sv();draw();return}if(b&&b.dataset.h){S.h=(S.h+1)%3;sv();draw();return}if(r){r.classList.add('op');say(r.dataset.s)}}};
 draw()};
-/*RANGKUMAN-PARTIKEL-START (v.158): menu Partikel, satu halaman untuk menghafal fungsi partikel. PTD = [kelompok, [[partikel, fungsi singkat, penjelasan sehari-hari, [fungsi|contoh|arti|bab Minna, ...]], ...]]; partikel yang dibahas ditulis [di dalam kurung siku] dan diwarnai.
-Kartu perbandingan di bawah memakai QBP (blok BEDA-JAWABAN). Mode hafalan disimpan di P.ptk (1 = fungsi ditutup).*/
-var PTD=[['Partikel dasar',[
-['は','yang dibicarakan','Dipasang setelah orang atau benda yang mau kamu ceritakan. Dibaca wa, bukan ha.',['Siapa atau apa yang dibicarakan|わたし [は] がくせい です|Saya pelajar (yang dibicarakan: saya)|1']],
-['が','ada apa, suka apa','Dipakai waktu bilang ada sesuatu, atau suka sesuatu.',['Apa yang ada|ねこ [が] います|Ada kucing|10','Apa yang disukai, jago dilakukan, atau dimengerti|すし [が] すき です|Suka sushi|9','Artinya “tapi” kalau ada di antara dua kalimat|たかい です [が]、おいしい です|Mahal, tapi enak|8']],
-['を','makan apa, beli apa','Dipasang setelah benda yang kamu makan, minum, beli, baca, dan sebagainya. Dibaca o.',['Benda yang kamu makan, beli, baca, …|パン [を] たべます|Makan roti|6','Kendaraan yang kamu turuni|でんしゃ [を] おります|Turun dari kereta|16','Jalan atau tempat yang kamu lewati|はし [を] わたります|Menyeberangi jembatan|23']],
-['の','punya siapa, dari mana','Menyambung dua kata benda. Urutannya kebalikan bahasa Indonesia: “buku saya” jadi “saya の buku”.',['Punya siapa|わたし [の] ほん|Buku saya|2','Dari mana atau jenis apa|にほん [の] くるま|Mobil Jepang|3','Bendanya tidak perlu disebut lagi kalau sudah jelas|これ は わたし [の] です|Ini punya saya|2']],
-['も','juga','Artinya “juga”. Kalau sudah pakai も, は, が, dan を tidak dipakai lagi.',['Sama seperti yang sebelumnya|ミラーさん [も] かいしゃいん です|Miller juga karyawan|1','Tidak … sama sekali, setelah kata tanya|なに [も] たべません|Tidak makan apa-apa|6']]]],
-['Waktu, tempat, dan alat',[
-['に','jam berapa, ada di mana, ke siapa','Fungsinya paling banyak. Mulai dari tiga yang pertama dulu.',['Jam berapa atau tanggal berapa|ろくじ [に] おきます|Bangun jam 6|4','Ada di mana|へや [に] ねこ が います|Di kamar ada kucing|10','Dikasih ke siapa|ともだち [に] プレゼント を あげます|Memberi hadiah ke teman|7','Naik apa atau masuk ke mana|でんしゃ [に] のります|Naik kereta|16','Pergi untuk apa|かいもの [に] いきます|Pergi belanja|13','Berapa kali seminggu, sebulan, setahun|いっしゅうかん [に] にかい|Dua kali seminggu|11','Jadi apa|せんせい [に] なります|Jadi guru|19']],
-['で','melakukannya di mana, pakai apa','Dipakai untuk tempat kamu melakukan sesuatu, dan untuk alat yang kamu pakai.',['Melakukan sesuatu di mana|えき [で] かいます|Membeli di stasiun|6','Pergi naik apa|バス [で] いきます|Pergi naik bus|5','Pakai alat apa|はし [で] たべます|Makan pakai sumpit|7','Paling … di antara apa saja|くだもの [で] りんご が いちばん すき です|Dari semua buah, paling suka apel|12']],
-['へ','ke mana','Dipasang setelah tempat yang kamu tuju. Dibaca e, bukan he.',['Pergi, datang, atau pulang ke mana|うち [へ] かえります|Pulang ke rumah|5']],
-['から','dari, karena','Artinya “dari”. Setelah kalimat alasan, artinya “karena”.',['Mulai dari kapan atau dari mana|くじ [から] はたらきます|Bekerja dari jam 9|4','Karena apa|いそがしい です [から]、いきません|Tidak pergi karena sibuk|9']],
-['まで','sampai','Artinya “sampai”. Sering dipakai bareng から: dari … sampai ….',['Sampai kapan atau sampai mana|ごじ [まで] はたらきます|Bekerja sampai jam 5|4']]]],
-['Menyambung dan membandingkan',[
-['と','dan, sama siapa','Artinya “dan” di antara dua benda. Setelah orang, artinya “sama” atau “bersama”.',['Dan, kalau semuanya disebut|パン [と] たまご|Roti dan telur|4','Sama siapa|ともだち [と] いきます|Pergi sama teman|5','Isi pikiran atau ucapan|あした あめ が ふる [と] おもいます|Saya kira besok hujan|21','Kalau begini, pasti begitu|ボタン を おす [と]、おつり が でます|Kalau tombolnya ditekan, uang kembaliannya keluar|23']],
-['や','dan, dan lain-lain','Artinya “dan” juga, tapi yang disebut cuma sebagian.',['Menyebut beberapa contoh saja|ほん [や] ペン|Buku, pulpen, dan lain-lain|10']],
-['より','daripada','Artinya “daripada”. Dipasang setelah yang kalah: “bus より cepat” artinya lebih cepat daripada bus.',['Lebih … daripada apa|でんしゃ は バス [より] はやい です|Kereta lebih cepat daripada bus|12']],
-['だけ','cuma','Artinya “cuma” atau “hanya”.',['Cuma berapa atau cuma apa|ひとつ [だけ] かいます|Beli satu saja|11']]]],
-['Di akhir kalimat',[
-['か','buat bertanya','Tambahkan di akhir kalimat supaya jadi pertanyaan.',['Mengubah kalimat jadi pertanyaan|がくせい です [か]|Apakah kamu pelajar?|1']],
-['ね','ya, kan?','Seperti “ya” atau “kan” di akhir kalimat bahasa Indonesia.',['Mengajak orang setuju|あつい です [ね]|Panas, ya|4']],
-['よ','lho','Seperti “lho” di akhir kalimat bahasa Indonesia.',['Memberi tahu hal yang orang lain belum tahu|おいしい です [よ]|Enak, lho|5']]]]],
-PTP=['は|が','が|を','に|で','に|へ','で|を','と|や'];
+/*RANGKUMAN-PARTIKEL-START (v.158, gaya baru v.160): menu Partikel. Satu partikel = satu warna, satu kata kunci, satu gambar, satu kalimat; fungsi lainnya dilipat. PTD = [kelompok, [[partikel, warna, kata kunci, penjelasan, [fungsi|contoh|arti|bab Minna, ...]], ...]]; baris pertama = contoh utama. Partikel yang dibahas ditulis [di dalam kurung siku].
+PTG = gambar SVG per partikel (240 x 110). PTQ = soal kuis cepat: soal|jawaban|pilihan lain|pilihan lain|arti|alasan.
+Kartu perbandingan memakai QBP (blok BEDA-JAWABAN). Mode hafalan disimpan di P.ptk (1 = fungsi ditutup).*/
+var PTD=[['9 partikel utama',[
+['は','#c93636','topik','Siapa atau apa yang lagi dibicarakan. Ditulis ha, dibaca wa.',['|わたし [は] がくせい です|Saya pelajar|1']],
+['が','#2b6cb8','pelaku','Siapa atau apa yang ada, datang, atau melakukan sesuatu.',['|ねこ [が] います|Ada kucing|10','Yang disukai, jago dilakukan, atau dimengerti|すし [が] すき です|Suka sushi|9','“Tapi”, di antara dua kalimat|たかい です [が]、おいしい です|Mahal, tapi enak|8']],
+['を','#b35c0c','objek','Benda yang kamu makan, minum, beli, atau baca. Dibaca o.',['|パン [を] たべます|Makan roti|6','Kendaraan yang kamu turuni|でんしゃ [を] おります|Turun dari kereta|16','Jalan atau tempat yang kamu lewati|はし [を] わたります|Menyeberangi jembatan|23']],
+['に','#b03f86','tujuan','Mau ke mana. Dipakai juga untuk jam dan tempat sesuatu berada.',['|にほん [に] いきます|Pergi ke Jepang|5','Jam berapa atau tanggal berapa|ろくじ [に] おきます|Bangun jam 6|4','Ada di mana|へや [に] ねこ が います|Di kamar ada kucing|10','Dikasih ke siapa|ともだち [に] プレゼント を あげます|Memberi hadiah ke teman|7','Naik apa atau masuk ke mana|でんしゃ [に] のります|Naik kereta|16','Pergi untuk apa|かいもの [に] いきます|Pergi belanja|13','Berapa kali seminggu, sebulan, setahun|いっしゅうかん [に] にかい|Dua kali seminggu|11','Jadi apa|せんせい [に] なります|Jadi guru|19']],
+['で','#6650c4','tempat kegiatan','Di mana kamu melakukan sesuatu. Dipakai juga untuk alat dan kendaraan.',['|うち [で] たべます|Makan di rumah|6','Pergi naik apa|バス [で] いきます|Pergi naik bus|5','Pakai alat apa|はし [で] たべます|Makan pakai sumpit|7','Paling … di antara apa saja|くだもの [で] りんご が いちばん すき です|Dari semua buah, paling suka apel|12']],
+['へ','#1f7a4a','arah','Menuju ke mana. Ditulis he, dibaca e.',['|うち [へ] かえります|Pulang ke rumah|5']],
+['と','#0c7780','bareng','Sama siapa kamu melakukannya. Di antara dua benda, artinya “dan”.',['|ともだち [と] いきます|Pergi bareng teman|5','“Dan”, kalau semuanya disebut|パン [と] たまご|Roti dan telur|4','Isi pikiran atau ucapan|あした あめ が ふる [と] おもいます|Saya kira besok hujan|21','Kalau begini, pasti begitu|ボタン を おす [と]、おつり が でます|Kalau tombolnya ditekan, uang kembaliannya keluar|23']],
+['も','#8a6500','juga','Sama seperti yang lain. Kalau sudah pakai も, は, が, dan を tidak dipakai lagi.',['|わたし [も] いきます|Saya juga pergi|5','Tidak … sama sekali, setelah kata tanya|なに [も] たべません|Tidak makan apa-apa|6']],
+['の','#87522a','punya','Pemiliknya disebut dulu, baru bendanya.',['|わたし [の] ほん|Buku saya|2','Dari mana atau jenis apa|にほん [の] くるま|Mobil Jepang|3','Bendanya tidak disebut lagi karena sudah jelas|これ は わたし [の] です|Ini punya saya|2']]]],
+['Partikel lainnya',[
+['から','#3d659c','dari','Mulai dari kapan atau dari mana.',['|くじ [から] はたらきます|Bekerja dari jam 9|4','“Karena”, setelah kalimat alasan|いそがしい です [から]、いきません|Tidak pergi karena sibuk|9']],
+['まで','#77499c','sampai','Sampai kapan atau sampai mana. Pasangannya から.',['|ごじ [まで] はたらきます|Bekerja sampai jam 5|4']],
+['や','#1b7467','dan lain-lain','Artinya “dan”, tapi yang disebut cuma sebagian.',['|ほん [や] ペン|Buku, pulpen, dan lain-lain|10']],
+['より','#a04a1c','daripada','Dipasang setelah yang kalah.',['|でんしゃ は バス [より] はやい です|Kereta lebih cepat daripada bus|12']],
+['だけ','#59626e','cuma','Cuma segitu, tidak ada yang lain.',['|ひとつ [だけ] かいます|Beli satu saja|11']],
+['か','#bd3473','tanya','Ditaruh di akhir supaya kalimatnya jadi pertanyaan.',['|がくせい です [か]|Apakah kamu pelajar?|1']],
+['ね','#4a731b','ya, kan?','Mengajak orang setuju.',['|あつい です [ね]|Panas, ya|4']],
+['よ','#ad4129','lho','Memberi tahu hal yang orang lain belum tahu.',['|おいしい です [よ]|Enak, lho|5']]]]],
+PTP=['は|が','が|を','に|で','に|へ','で|を','と|や'],
+PTQ=['わたし ＿ インドネシアじん です|は|を|に|Saya orang Indonesia|Yang dibicarakan: saya.','こうえん に いぬ ＿ います|が|を|で|Di taman ada anjing|Yang ada: anjing.','みず ＿ のみます|を|に|で|Minum air|Yang diminum: air.','しちじ ＿ おきます|に|で|を|Bangun jam 7|Untuk jam, pakai に.','としょかん ＿ ほん を よみます|で|に|と|Baca buku di perpustakaan|Baca buku itu kegiatan, jadi tempatnya pakai で.','バス ＿ いきます|で|を|が|Pergi naik bus|Kendaraan yang dipakai: bus.','うち ＿ かえります|へ|を|で|Pulang ke rumah|Arah pulangnya: rumah.','ともだち ＿ えいが を みます|と|を|へ|Nonton film bareng teman|Bareng siapa: teman.','わたし ＿ いきます|も|を|で|Saya juga pergi|Ada kata “juga”.','これ は せんせい ＿ かばん です|の|を|に|Ini tas guru|Tasnya punya guru.','くじ ＿ ごじ まで はたらきます|から|より|と|Kerja dari jam 9 sampai jam 5|Mulainya dari jam 9.','ひらがな が わかります ＿|か|を|へ|Apakah kamu mengerti hiragana?|Kalimatnya pertanyaan.'];
+var PTG=(function(){var K='#24302D',S=' stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',
+o=function(x,y,c){return '<g transform="translate('+x+' '+y+')"'+S+' fill="none"><path d="M-6 44v14M6 44v14"/><path fill="'+c+'" d="M-11 46V28q0-8 11-8t11 8v18z"/><circle cy="9" r="11" fill="#fff"/><path d="M-4 8v1M4 8v1M-3 13q3 2 6 0"/></g>'},
+b=function(x,y,w,h,s){return '<g'+S+' fill="#fff"><path d="M'+(x+14)+' '+(y+h-2)+'l-6 12 14-12"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12"/><path stroke="#fff" d="M'+(x+16)+' '+(y+h)+'h4"/></g>'+s},
+a=function(x1,x2,y){return '<path d="M'+x1+' '+y+'H'+x2+'m-9-8 9 8-9 8" fill="none" stroke="#e08a1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'},
+t=function(x,y,z,s,c){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'" font-weight="800" text-anchor="middle" fill="'+(c||K)+'">'+s+'</text>'},
+rm=function(x,y){return '<g'+S+'><path fill="#f6e2b8" d="M'+x+' '+(y+26)+'h52v34h-52z"/><path fill="#c93636" d="M'+(x-7)+' '+(y+27)+'l33-27 33 27z"/><path fill="#87522a" d="M'+(x+20)+' '+(y+40)+'h13v20h-13z"/></g>'},
+bk=function(x,y,c){return '<g'+S+'><path fill="'+(c||'#c93636')+'" d="M'+x+' '+y+'h28v38h-28z"/><path d="M'+(x+6)+' '+y+'v38M'+(x+12)+' '+(y+10)+'h10"/></g>'},
+pn=function(x,y){return '<path transform="translate('+x+' '+y+') rotate(20)" fill="#2b6cb8"'+S+' d="M0 0h9v32l-4.500 9L0 32z"/>'},
+ap=function(x,y,f){return '<g'+S+(f?' opacity=".22"':'')+'><path fill="#d8452f" d="M'+x+' '+y+'q-20-9-20 11 2 21 20 17 18 4 20-17 0-20-20-11z"/><path fill="none" d="M'+x+' '+y+'q0-8 6-11"/></g>'},
+rt=function(x,y){return '<g'+S+'><path fill="#e7b066" d="M'+x+' '+y+'q-9-14 8-16h30q17 2 8 16v22h-46z"/><path fill="none" d="M'+(x+12)+' '+(y+2)+'v10M'+(x+24)+' '+(y+2)+'v10"/></g>'},
+jm=function(x,h){var r=(h*30-90)*Math.PI/180;return '<g'+S+' fill="#fff"><circle cx="'+x+'" cy="55" r="30"/><path fill="none" d="M'+x+' 55V34M'+x+' 55l'+(14*Math.cos(r)).toFixed(1)+' '+(14*Math.sin(r)).toFixed(1)+'"/></g>'},
+kr=function(x,y,w,c){var s='<g'+S+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="26" rx="7" fill="'+c+'"/>';for(var i=x+9;i<x+w-12;i+=18)s+='<path fill="#fff" d="M'+i+' '+(y+7)+'h10v7h-10z"/>';return s+'<circle cx="'+(x+14)+'" cy="'+(y+28)+'" r="5" fill="#fff"/><circle cx="'+(x+w-14)+'" cy="'+(y+28)+'" r="5" fill="#fff"/></g>'},
+kc='<g'+S+' fill="#f0a24a"><path fill="none" d="M176 74q20-2 15-24"/><path d="M126 88V68q0-12 14-12h24q14 0 14 12v20h-10v-9h-32v9z"/><path d="M104 60V30l12 9h12l12-9v30q-4 13-18 13t-18-13z"/><path fill="none" d="M115 52v2M129 52v2M118 60q4 4 8 0"/></g>',
+mt=function(x,y){return '<g stroke="#e08a1e" stroke-width="3.500" stroke-linecap="round" fill="#f7c948"><circle cx="'+x+'" cy="'+y+'" r="8"/><path d="M'+x+' '+(y-13)+'v-3M'+x+' '+(y+13)+'v3M'+(x-13)+' '+y+'h-3M'+(x+13)+' '+y+'h3"/></g>'};
+return{
+'は':o(62,42,'#c9d6df')+b(98,12,96,72,'<path fill="#f7c948" opacity=".45" d="M146 16l28 64h-56z"/>'+'<g transform="translate(74 12) scale(.98)">'+o(74,10,'#c93636')+'</g>'),
+'が':'<path d="M122 4v14m-7-6 7 8 7-8" fill="none" stroke="#2b6cb8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+kc,
+'を':o(50,38,'#c9d6df')+a(82,132,62)+rt(160,56),
+'に':'<path d="M44 78Q112 0 176 56" fill="none" stroke="'+K+'" stroke-width="2.500" stroke-dasharray="6 7"/><g transform="translate(98 33) rotate(8)"'+S+'><path fill="#fff" d="M-22 -4h34q12 1 14 6-2 5-14 5h-34z"/><path fill="#b03f86" d="M-4 4l-12 16h9L8 4zM-22 -4l-8-11h8l9 11z"/></g>'+o(36,46,'#c9d6df')+'<path'+S+' fill="#b03f86" d="M186 90q-19-22-19-36a19 19 0 0 1 38 0q0 14-19 36z"/><circle cx="186" cy="54" r="7" fill="#fff"/>',
+'で':'<g'+S+'><path fill="#f6e2b8" d="M62 40h116v62H62z"/><path fill="#6650c4" d="M50 42l70-36 70 36z"/></g>'+o(96,44,'#c9d6df')+'<g'+S+'><path fill="#87522a" d="M118 78h48v7h-48z"/><path d="M124 85v16M160 85v16"/><path fill="#fff" d="M130 66h24q-2 12-12 12t-12-12z"/></g><path d="M137 60q-3-4 0-8M146 60q-3-4 0-8" fill="none" stroke="#8b938f" stroke-width="2.500" stroke-linecap="round"/>',
+'へ':o(46,40,'#c9d6df')+a(78,140,66)+rm(168,34),
+'と':o(98,38,'#0c7780')+o(142,38,'#e7b066')+'<path d="M108 74q12 9 24 0" fill="none"'+S+'/>',
+'も':[60,120,180].map(function(x,i){return o(x,42,i<2?'#c9d6df':'#e0ad1c')+'<path d="M'+(x-8)+' 24l6 6 11-13" fill="none" stroke="#1f7a4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}).join(''),
+'の':o(62,38,'#c9d6df')+'<path d="M76 74h72" fill="none" stroke="#87522a" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>'+bk(160,48,'#87522a'),
+'から':jm(66,9)+a(108,196,55),
+'まで':'<path d="M40 55h86" stroke="#e08a1e" stroke-width="5" stroke-linecap="round"/>'+jm(158,5)+'<path'+S+' fill="#c93636" d="M206 88V26l22 9-22 9"/>',
+'や':bk(56,38)+pn(122,34)+'<g fill="'+K+'"><circle cx="156" cy="66" r="4"/><circle cx="172" cy="66" r="4"/><circle cx="188" cy="66" r="4"/></g>',
+'より':kr(92,14,110,'#1f7a4a')+'<path d="M34 24h44M50 34h28" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/>'+kr(40,66,58,'#c9a06a'),
+'だけ':ap(66,42,1)+ap(120,42)+ap(174,42,1),
+'か':o(76,42,'#c9d6df')+b(108,14,56,50,t(136,51,34,'?','#bd3473')),
+'ね':o(64,44,'#4a731b')+o(176,44,'#e7b066')+mt(120,28),
+'よ':o(76,42,'#c9d6df')+b(108,14,56,50,t(136,51,34,'!','#ad4129'))
+}})();
 window.partikel=function(){var A=document.getElementById('v-partikel');if(!A)return;
 if(!A.dataset.k){A.dataset.k=1;var st=document.createElement('style');st.textContent=[
 '.ptk-m{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.ptk-m small{color:var(--mu);line-height:1.45}.ptk-m .btn{flex:none}',
-'.ptk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 20px}',
-'.ptk-g button,.ptk-f{border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;text-align:left;font:inherit}',
-'.ptk-g button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:12px;font-size:.88rem;line-height:1.3}',
-'.ptk-g b,.ptk-h b{font-family:var(--font-kana);color:var(--ac);font-weight:700;white-space:nowrap;flex:none}.ptk-g b{font-size:1.4rem}',
-'#v-partikel h3{margin:22px 0 8px;font-size:1.05rem}',
-'.ptk-c{border:1px solid var(--bd);border-radius:14px;background:var(--card);margin:0 0 12px;overflow:hidden;scroll-margin-top:12px}',
-'.ptk-h{display:flex;align-items:center;gap:14px;padding:12px 14px}.ptk-h b{font-size:2.3rem;line-height:1.15}.ptk-h i{font-style:normal;color:var(--mu);font-size:.85rem}.ptk-h p{margin:2px 0 0;font-size:.9rem;line-height:1.45}',
-'.ptk-f{display:block;width:100%;border-width:1px 0 0;background:none;padding:10px 14px;line-height:1.45}',
-'.ptk-f>span{display:block}.ptk-t{font-weight:700;font-size:.92rem}.ptk-t small{float:right;margin-left:10px;color:var(--mu);font-weight:600}',
-'.ptk-j{font-family:var(--font-kana);font-size:1.15rem;margin-top:4px}.ptk-j mark{background:var(--ac2);color:var(--ac);font-weight:700;border-radius:6px;padding:0 5px}',
-'.ptk-r,.ptk-a{font-size:.86rem;color:var(--mu)}.ptk-a{color:var(--tx)}',
-'.ptk-p{padding:12px 14px;line-height:1.5}.ptk-p b{display:block;font-family:var(--font-kana);color:var(--ac);font-size:1.25rem}',
-'.ptk-on .ptk-x{filter:blur(7px)}.ptk-on .op .ptk-x,.ptk-on .ptk-c:has(.op) .ptk-h .ptk-x{filter:none}',
-'#v-partikel button:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}'
+':where(#v-partikel button){font:inherit;cursor:pointer}#v-partikel h3{margin:24px 0 10px;font-size:1.05rem}',
+'.ptk-k{display:inline-grid;place-items:center;flex:none;min-width:44px;height:44px;padding:0 9px;border-radius:12px;background:var(--pc);color:#fff;font-family:var(--font-kana);font-weight:700;font-size:1.5rem;line-height:1;white-space:nowrap}',
+'.ptk-g{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card)}',
+'.ptk-g button{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:10px;width:100%;padding:7px 10px;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);text-align:left;line-height:1.35}.ptk-g button:first-child{border-top:0}',
+'.ptk-g .ptk-k{height:36px;min-width:36px;justify-self:start;font-size:1.15rem;border-radius:9px;padding:0 7px}.ptk-g b{font-size:.92rem}.ptk-g i,.ptk-j{word-break:keep-all}.ptk-g i{font-style:normal;font-family:var(--font-kana);font-size:.92rem;display:block}.ptk-g small{color:var(--mu)}',
+'.ptk-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;align-items:start}',
+'.ptk-c{border:1px solid var(--bd);border-radius:16px;background:var(--card);overflow:hidden;scroll-margin-top:12px}',
+'.ptk-h{display:flex;align-items:center;gap:10px;padding:12px}.ptk-h .ptk-k{min-width:52px;height:52px;font-size:1.9rem}.ptk-h i{font-style:normal;color:var(--mu);font-weight:600}',
+'.ptk-h strong{margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--ac2);color:var(--tx);font-size:1rem;text-align:center}',
+'.ptk-c svg{display:block;width:100%;height:auto;max-height:150px;background:#f8f3e4}',
+'.ptk-f{display:block;width:100%;border:0;background:none;color:var(--tx);text-align:left;padding:12px;line-height:1.45}.ptk-f>span{display:block}.ptk-u{text-align:center}',
+'.ptk-c details .ptk-f{border-top:1px solid var(--bd)}.ptk-t{font-weight:700;font-size:.92rem}.ptk-t small{float:right;margin-left:10px;color:var(--mu);font-weight:600}',
+'.ptk-j{font-family:var(--font-kana);font-size:1.12rem;margin-top:3px}.ptk-u .ptk-j{font-size:1.4rem;font-weight:600;margin:0}.ptk-j mark{background:var(--pc);color:#fff;font-weight:700;border-radius:7px;padding:0 6px}',
+'.ptk-r{font-size:.86rem;color:var(--mu)}.ptk-a{font-size:.9rem}.ptk-u .ptk-a{font-size:1rem;font-weight:600}',
+'.ptk-c>p{margin:0;padding:10px 12px;border-top:1px solid var(--bd);font-size:.9rem;line-height:1.5}',
+'.ptk-c summary{padding:12px;border-top:1px solid var(--bd);cursor:pointer;font-weight:600;font-size:.9rem;color:var(--ac)}',
+'.ptk-p{padding:12px;line-height:1.5}.ptk-p>div{display:flex;align-items:center;gap:8px;margin-bottom:8px}',
+'.ptk-q{padding:16px 14px;text-align:center}.ptk-q .ptk-j{font-size:1.4rem;font-weight:600;line-height:1.6}.ptk-q p{margin:4px 0 14px;border:0;padding:0}.ptk-o{display:flex;justify-content:center;gap:12px}',
+'.ptk-o .ptk-k{border:3px solid transparent;min-width:72px;height:60px;border-radius:14px;font-size:1.7rem;padding:0 14px}.ptk-o button:disabled{opacity:.35;cursor:default}.ptk-o button.y{opacity:1;border-color:var(--tx)}.ptk-q output{display:block;margin-top:14px;line-height:1.5}.ptk-q output .btn{margin-top:10px}',
+'.ptk-on .ptk-x{filter:blur(7px)}.ptk-on .op .ptk-x,.ptk-on .ptk-c:has(>.op) :is(.ptk-h,p) .ptk-x{filter:none}',
+'#v-partikel :is(button,summary):focus-visible{outline:3px solid var(--ac);outline-offset:-3px}'
 ].join('');document.head.appendChild(st)}
-var ro=function(t){return hro(t).replace(/,(?=\S)/g,', ')},jp=function(s){return kesc(s).replace(/\[(.+?)\]/g,'<mark>$1</mark>')},n=0,on=P.ptk?1:0,x=function(c){return on?' aria-label="Buka jawaban '+c+'"':''};
-var all=PTD.reduce(function(a,g){return a.concat(g[1])},[]);
-A.innerHTML='<h2 class="pg-t">🔗 Partikel</h2><p>Partikel adalah kata pendek yang ditempel setelah kata lain. Paling gampang diingat lewat contoh kalimatnya.</p><div class="ptk-m"><small>'+(on?'Tebak dulu fungsinya, lalu ketuk untuk melihat jawabannya.':'Ketuk partikel untuk melihat contohnya. Ketuk contoh untuk mendengar suaranya.')+'</small><button type="button" class="btn" id="ptk-b" aria-pressed="'+!!on+'">'+(on?'Buka semua':'🙈 Tutup fungsi')+'</button></div>'+
-'<div class="'+(on?'ptk-on':'')+'"><div class="ptk-g">'+all.map(function(p,i){return '<button type="button" data-i="'+i+'"'+x(p[0])+'><b>'+p[0]+'</b><span class="ptk-x">'+p[1]+'</span></button>'}).join('')+'</div>'+
-PTD.map(function(g){return '<h3>'+g[0]+'</h3>'+g[1].map(function(p){return '<div class="ptk-c" id="ptk-'+(n++)+'"><div class="ptk-h"><b>'+p[0]+'</b><div><i>'+ro(p[0])+'</i><p class="ptk-x">'+p[2]+'</p></div></div>'+p[3].map(function(r){var f=r.split('|'),s=f[1].replace(/[\[\]]/g,'');return '<button type="button" class="ptk-f" data-s="'+kesc(s)+'"><span class="ptk-t"><small>Bab '+f[3]+'</small><span class="ptk-x">'+f[0]+'</span></span><span class="ptk-j">'+jp(f[1])+'</span><span class="ptk-r">'+ro(s)+'</span><span class="ptk-a ptk-x">'+f[2]+'</span></button>'}).join('')+'</div>'}).join('')}).join('')+
-'</div><h3>Yang sering tertukar</h3>'+PTP.map(function(k){return '<div class="ptk-c ptk-p"><b>'+k.replace('|',' dan ')+'</b>'+QBP[k]+'</div>'}).join('');
+var ro=function(t){return hro(t).replace(/,(?=\S)/g,', ')},jp=function(s){return kesc(s).replace(/\[(.+?)\]/g,'<mark>$1</mark>')},n=0,on=P.ptk?1:0,
+all=PTD.reduce(function(a,g){return a.concat(g[1])},[]),wn={};all.forEach(function(p){wn[p[0]]=p[1]});
+var kt=function(k,tag,at){return '<'+(tag||'span')+' class="ptk-k" style="--pc:'+wn[k]+'"'+(at||'')+'>'+k+'</'+(tag||'span')+'>'},
+rw=function(r,u){var f=r.split('|'),s=f[1].replace(/[\[\]]/g,'');return '<button type="button" class="ptk-f'+(u?' ptk-u':'')+'" data-s="'+kesc(s)+'">'+(u?'':'<span class="ptk-t"><small>Bab '+f[3]+'</small><span class="ptk-x">'+f[0]+'</span></span>')+'<span class="ptk-j">'+jp(f[1])+'</span><span class="ptk-r">'+ro(s)+'</span><span class="ptk-a ptk-x">'+f[2]+'</span></button>'};
+A.innerHTML='<h2 class="pg-t">🔗 Partikel</h2><p>Partikel ditaruh di belakang kata, buat ngasih tahu tugas kata itu. Hafalkan kata kuncinya dulu.</p><div class="ptk-m"><small>'+(on?'Tebak dulu kata kuncinya, lalu ketuk untuk melihat jawabannya.':'Ketuk baris di tabel untuk ke gambarnya. Ketuk kalimat untuk mendengar suaranya.')+'</small><button type="button" class="btn" id="ptk-b" aria-pressed="'+!!on+'">'+(on?'Buka semua':'🙈 Tutup kunci')+'</button></div>'+
+'<div class="'+(on?'ptk-on':'')+'"><div class="ptk-g">'+all.map(function(p,i){var f=p[4][0].split('|');return '<button type="button" data-i="'+i+'"'+(on?' aria-label="Buka jawaban '+p[0]+'"':'')+'>'+kt(p[0])+'<b class="ptk-x">'+p[2]+'</b><span><i>'+f[1].replace(/[\[\]]/g,'')+'</i><small class="ptk-x">'+f[2]+'</small></span></button>'}).join('')+'</div>'+
+PTD.map(function(g){return '<h3>'+g[0]+'</h3><div class="ptk-l">'+g[1].map(function(p){return '<div class="ptk-c" id="ptk-'+(n++)+'" style="--pc:'+p[1]+'"><div class="ptk-h">'+kt(p[0])+'<i>'+ro(p[0])+'</i><strong><span class="ptk-x">'+p[2]+'</span></strong></div><svg viewBox="0 0 240 110" aria-hidden="true">'+PTG[p[0]]+'</svg>'+rw(p[4][0],1)+'<p><span class="ptk-x">'+p[3]+'</span></p>'+(p[4].length>1?'<details><summary>Fungsi lain ('+(p[4].length-1)+')</summary>'+p[4].slice(1).map(function(r){return rw(r)}).join('')+'</details>':'')+'</div>'}).join('')+'</div>'}).join('')+
+'</div><h3>Yang sering tertukar</h3><div class="ptk-l">'+PTP.map(function(k){return '<div class="ptk-c ptk-p"><div>'+k.split('|').map(function(z){return kt(z)}).join('dan')+'</div>'+QBP[k]+'</div>'}).join('')+'</div><h3>Kuis cepat</h3><div class="ptk-c ptk-q" id="ptk-q"></div>';
+var ucap=function(s){say(s.replace(/ は /g,' わ ').replace(/ へ /g,' え '))};/* say() mengubah teks jadi katakana, jadi は dan へ ditulis sesuai bunyinya */
 A.querySelector('#ptk-b').onclick=function(){P.ptk=on?0:1;save();window.partikel()};
 A.querySelectorAll('.ptk-g button').forEach(function(b){b.onclick=function(){if(on){b.classList.toggle('op');return}document.getElementById('ptk-'+b.dataset.i).scrollIntoView({behavior:document.documentElement.dataset.rm=='1'?'auto':'smooth',block:'start'})}});
-A.querySelectorAll('.ptk-f').forEach(function(b){b.onclick=function(){b.classList.add('op');say(b.dataset.s.replace(/ は /g,' わ ').replace(/ へ /g,' え '))}})};/* say() mengubah teks jadi katakana, jadi は dan へ ditulis sesuai bunyinya */
+A.querySelectorAll('.ptk-f').forEach(function(b){b.onclick=function(){b.classList.add('op');ucap(b.dataset.s)}});
+var qs=shf(PTQ.slice()),qi=0,ok=0,qb=A.querySelector('#ptk-q'),soal=function(){
+if(qi>=qs.length){qb.innerHTML='<div class="ptk-j">'+ok+' dari '+qs.length+' benar</div><p>Yang salah, lihat lagi gambarnya di atas.</p><button type="button" class="btn">Ulangi kuis</button>';qb.querySelector('.btn').onclick=function(){qs=shf(PTQ.slice());qi=ok=0;soal()};return}
+var f=qs[qi].split('|');qb.innerHTML='<small>Soal '+(qi+1)+' dari '+qs.length+'</small><div class="ptk-j">'+f[0]+'</div><p>'+f[4]+'</p><div class="ptk-o">'+shf(f.slice(1,4)).map(function(k){return kt(k,'button',' type="button" data-k="'+k+'"')}).join('')+'</div><output></output>';
+qb.querySelectorAll('.ptk-o button').forEach(function(b){b.onclick=function(){var y=b.dataset.k==f[1],u=qb.querySelector('output');if(y)ok++;
+qb.querySelectorAll('.ptk-o button').forEach(function(z){z.disabled=true;if(z.dataset.k==f[1])z.classList.add('y')});
+qb.querySelector('.ptk-j').innerHTML=f[0].replace('＿','<mark style="--pc:'+wn[f[1]]+'">'+f[1]+'</mark>');
+u.innerHTML='<b>'+(y?'✓ Benar.':'✗ Belum tepat, jawabannya '+f[1]+'.')+'</b> '+f[5]+'<br><button type="button" class="btn">'+(qi+1<qs.length?'Lanjut':'Lihat hasil')+'</button>';
+ucap(f[0].replace('＿',f[1]));u.querySelector('.btn').onclick=function(){qi++;soal()}}})};soal()};
 /*RANGKUMAN-PARTIKEL-END*/
 window.peta=render;
 var _lat=window.latihan;window.latihan=function(){_lat.apply(this,arguments);var h=document.getElementById('v-peta');if(h&&app===h){h.insertAdjacentHTML('afterbegin',salRow());var sb=h.querySelector('#sal-go');if(sb)sb.onclick=function(){open({sal:1})}}};
