@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-27.165: Teks semua kuis dan latihan di luar isi bab Minna ditulis ulang dengan bahasa sehari-hari (permintaan pemilik, lewat skill humanizer): kuis huruf, gambar huruf, belajar menulis, layar kuis Minna, penjelasan jawaban salah (QBF, QBP, qbD), kuis partikel, hafalan. Perbaikan: di Gambar huruf, tombol Periksa tulisan mati terus setelah menekan Belum benar; daftar huruf yang salah menampilkan "= undefined"; Belajar menulis tidak menyebut huruf mana yang harus ditulis. Soal lama di P.wr memakai kalimat "memakai pola yang mana", jadi regex di qbHtml menerima dua-duanya.
 - 2026-12-27.164: Warna arti di bab Minna dicocokkan dengan arti kata, bukan urutan kata (dulu mis. Bab 7 pola 3: はな dan ともだち tertukar). Satu jalur: IDC() -> bkcol(), ditambah tabel SYN (blok WARNA-ARTI) untuk arti yang tidak ada di kosakata; tag warna manual di AR tidak dipakai lagi. Perbaikan: beberapa arti contoh Bab 4 tertukar kalimat karena AR[3] tidak ikut contoh baru (mis. 'jam setengah tujuh' tampil 'jam 7').
 - 2026-12-27.163: Bahasa Indonesia di semua bab Minna (1-25) ditulis ulang supaya santai dan gampang dimengerti: contoh, penjelasan, tanya-jawab, kuis bab, dan penjelasan jawaban salah. Tanpa istilah topik/objek/lampau/negatif di kalimat penjelasan. Label kecil di bawah は/を/が (TG) sekarang 'yang dibahas', 'bendanya', 'siapa/apa'. Kalimat Jepang, romaji, dan jawaban kuis tidak berubah. qbIndo() sekarang juga mengenali pertanyaan dari tanda tanya (bukan cuma kata 'apakah'), PEL f harus huruf kecil karena dibaca setelah 'Dipakai untuk', dan BONG() tidak lagi menampilkan tag <n>/<v> mentah.
 - 2026-12-27.162: Hafalan kata: Lupa mengulang ronde dari kata pertama (hfAgain), selesai hanya kalau tidak ada yang lupa (permintaan pemilik). Kata yang dilupakan tetap tercatat lupa; nilai kata lain di ronde itu dibatalkan dulu supaya jaraknya tidak naik dua kali. Tulisan di tombol Lupa/Ingat/Gampang sekarang tetap (dulu berisi jarak hari yang berubah setelah Lupa) dan arah kartu tiap kata tetap selama ronde. Berlaku juga di Latihan santai. Perbaikan: ronde Latihan santai sekarang menyelesaikan tugas harian Hafalan kata; dulu tidak tercatat, jadi tugas tidak bisa selesai kalau kartu hari itu sudah habis (terutama pukul 00.00-04.00, karena hari hafalan berganti pukul 04.00).
@@ -263,7 +264,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-27.164"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-27.165"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1598,7 +1599,7 @@ const B=[
 ["Baris N (na ni nu ne no)",pr("な na biarawati (nun) berlutut berdoa, salib kecil di kiri atas|に ni satu garis tegak dan dua garis datar: ni = dua (二)|ぬ nu seperti mi (noo-dle) yang digulung, ujungnya berputar|ね ne kucing (ne-ko) dengan ekor melingkar|の no lingkaran larangan: “no!” = tidak")],
 ["Baris H (ha hi fu he ho)",pr("は ha kiri seperti “h” tegak, kanan seperti “a” bergelung|ひ hi senyum lebar berbentuk U, tertawa “hi-hi-hi”|ふ fu gunung Fuji: puncak di tengah, salju di kiri dan kanan|へ he satu goresan seperti helm atau atap kecil “^”|ほ ho は ditambah satu palang, tawa Sinterklas “ho-ho-ho”")],
 ["Baris M (ma mi mu me mo)",pr("ま ma ibu (mama) duduk bersimpuh: dua tangan, badan tegak, lipatan kaki|み mi satu helai mi yang meliuk, ujungnya berputar|む mu sapi “muuu”: tanduk di kiri atas, ekor di kanan|め me mata (me = 目) dengan bola mata di dalam|も mo kail dengan dua umpan: “mo-re fish” (lebih banyak ikan)")],
-["Baris Y, R, W, N (ya yu yo, ra ri ru re ro, wa wo n)",pr("や ya yak (ya-k) bertanduk berlari miring|ゆ yu ikan yu (hiu) dengan badan melingkar|よ yo yo-yo: tali tegak dan gulungan di bawah|ら ra kelinci (ra-bbit): telinga kecil di atas, badan melengkung|り ri dua batang buluh (ri-ed): kiri pendek, kanan panjang|る ru rute (ru-te) jalan berkelok dengan simpul di ujung|れ re kiri seperti “r” tegak, kanan melengkung keluar seperti kaki|ろ ro seperti る tetapi tanpa simpul: jalan (ro-ad) lurus|わ wa lengkung kanan seperti “w” setengah, “wah!” kagum|を wo dibaca “o” (sama dengan お); hanya dipakai sebagai partikel objek|ん n huruf “n” dengan ekor, satu-satunya bunyi konsonan sendirian")]
+["Baris Y, R, W, N (ya yu yo, ra ri ru re ro, wa wo n)",pr("や ya yak (ya-k) bertanduk berlari miring|ゆ yu ikan yu (hiu) dengan badan melingkar|よ yo yo-yo: tali tegak dan gulungan di bawah|ら ra kelinci (ra-bbit): telinga kecil di atas, badan melengkung|り ri dua batang buluh (ri-ed): kiri pendek, kanan panjang|る ru rute (ru-te) jalan berkelok dengan simpul di ujung|れ re kiri seperti “r” tegak, kanan melengkung keluar seperti kaki|ろ ro seperti る tetapi tanpa simpul: jalan (ro-ad) lurus|わ wa lengkung kanan seperti “w” setengah, “wah!” kagum|を wo dibaca “o” (sama dengan お); cuma dipakai setelah benda, misalnya パン を たべます|ん n huruf “n” dengan ekor, satu-satunya bunyi konsonan sendirian")]
 ];
 const G=[
 ["Dakuten 1: G, Z, D",pr("が ga|ぎ gi|ぐ gu|げ ge|ご go|ざ za|じ ji|ず zu|ぜ ze|ぞ zo|だ da|ぢ ji|づ zu|で de|ど do")],
@@ -1714,7 +1715,7 @@ YOON.forEach(c=>{const b=c.k[0];c.a=[`Ucapkan ${(byK(b)||{}).r} dan ${SM[c.k[1]]
 DAK.forEach(c=>{if(c.k==='ぢ'||c.k==='づ')return;const n=c.k.normalize('NFD'),b=n[0],p=n[1]==='\u309A';c.a.push(p?`Lingkaran (゜) = “p”: hanya baris H yang berubah. ${b} (${RM[b]}) jadi ${c.r}, bibir meletup`:`Dua titik (゛) = suara “berat”: k→g, s→z, t→d, h→b. ${b} (${RM[b]}) jadi ${c.r}`)});
 YOON.forEach(c=>{c.a.push(`ゃ ゅ ょ kecil seperti anak yang menempel pada ibunya (huruf besar): satu napas, satu ketukan. ${c.r}`)});
 const bi=c=>{if(!c)return'';const dk=DAK.includes(c);if(!dk&&!YOON.includes(c))return'';
-  const k=String(c.k).normalize('NFC'),row=(ch,add)=>{const x=byK(ch);if(!x)return'';const h=hint(x);return `<span class="bsl">🔤 <b>${ch}</b> (${x.r}) ${esc(add)}${h?' — '+esc(h):''}</span>`};
+  const k=String(c.k).normalize('NFC'),row=(ch,add)=>{const x=byK(ch);if(!x)return'';const h=hint(x);return `<span class="bsl">🔤 <b>${ch}</b> (${x.r}) ${esc(add)}${h?': '+esc(h):''}</span>`};
   if(dk){const n=k.normalize('NFD');return row(n[0],'+ '+(n[1]==='\u309A'?'゜':'゛'))}
   return row(k[0].normalize('NFD')[0],'+ '+k[1]+' kecil ('+(SM[toHira(k[1])]||'')+')')};
 const cellH=c=>c?`<button class="cell" onclick="say('${c.k}')"><div class="k">${c.k}</div><div class="r">${c.r}</div></button>`:'<div class="cell e"></div>';
@@ -3265,14 +3266,14 @@ function fm(s){return s.t.map(function(w){return w.x}).join(' ')+s.e}
 function up(i){return Math.min(24,Math.max(i,3))}
 function pl(g,u){var a=[];for(var k=0;k<=u;k++)CH(k).pats.forEach(function(p){p.S.forEach(function(s){s.t.forEach(function(w){if(GR[w.c]==g&&a.indexOf(w.x)<0)a.push(w.x)})})});return a}
 function sl(i,f,not){var a=[];for(var k=0;k<=up(i);k++)CH(k).pats.forEach(function(p){p.S.forEach(function(s){var v=f(s);if(v!=not&&a.indexOf(v)<0)a.push(v)})});return a}
-function qPo(s,i,h){var T=TT[i][s.p],o=[T];shf(TT[i].filter(function(x){return x!=T})).concat(shf([].concat.apply([],TT.slice(0,up(i)+1)).filter(function(x){return TT[i].indexOf(x)<0}))).forEach(function(x){if(o.length<(h?5:4)&&o.indexOf(x)<0)o.push(x)});return {k:'mc',st:fm(s),sb:'Kalimat ini memakai pola yang mana?',o:shf(o),a:T,ex:'Artinya: '+s.id}}
+function qPo(s,i,h){var T=TT[i][s.p],o=[T];shf(TT[i].filter(function(x){return x!=T})).concat(shf([].concat.apply([],TT.slice(0,up(i)+1)).filter(function(x){return TT[i].indexOf(x)<0}))).forEach(function(x){if(o.length<(h?5:4)&&o.indexOf(x)<0)o.push(x)});return {k:'mc',st:fm(s),sb:'Kalimat ini pakai pola yang mana?',o:shf(o),a:T,ex:'Artinya: '+s.id}}
 function qAr(s,i,h){var o=[s.id].concat(shf(sl(i,function(x){return x.id},s.id)).slice(0,h?4:3));return {k:'mc',st:fm(s),sb:'Apa artinya?',o:shf(o),a:s.id,ex:''}}
 function qJ(s,i,h){var c=fm(s),v=[];s.t.forEach(function(w,n){if(PT.indexOf(w.x)>=0)shf(PT).slice(0,3).forEach(function(x){if(x!=w.x&&x!=BAD[w.x]){var t=s.t.map(function(y,m){return m==n?x:y.x}).join(' ')+s.e;if(t!=c&&v.indexOf(t)<0)v.push(t)}})});
  var n=h?4:3,o=[c].concat(shf(v).slice(0,n));if(o.length<n+1)o=o.concat(shf(sl(i,fm,c)).filter(function(x){return o.indexOf(x)<0}).slice(0,n+1-o.length));return {k:'mc',st:s.id,sb:'Pilih kalimat Jepang yang benar.',o:shf(o),a:c,ex:'Kalimat benar: '+c}}
 function qCl(s,i,h){var ix=[];s.t.forEach(function(w,n){if(w.c=='x'&&PT.indexOf(w.x)>=0)ix.push(n)});var n=(ix.length&&Math.random()<.65)?rnd(ix):Math.random()*s.t.length|0,w=s.t[n],c=w.x,isP=PT.indexOf(c)>=0,pool=isP?PT:pl(GR[w.c],up(i)),o=[c].concat(shf(pool.filter(function(x){return x!=c&&x!=(isP?BAD[c]:'')})).slice(0,h?4:3));
  if(o.length<3)return qAr(s,i,h);return {k:'mc',st:s.t.map(function(v,m){return m==n?'＿＿':v.x}).join(' ')+s.e,sb:s.id,o:shf(o),a:c,ex:'Kalimat lengkap: '+fm(s)}}
 function qSu(s,i,h){var tk=s.t.map(function(w){return w.x});if(tk.length>7||tk.length<3)return qAr(s,i,h);var xt=[];if(h){var a=shf(PT).filter(function(x){return tk.indexOf(x)<0&&x!=BAD[x]}).slice(0,1),b=shf(pl('N',up(i))).filter(function(x){return tk.indexOf(x)<0}).slice(0,1);xt=a.concat(b)}
- return {k:'ord',st:'Susun kata-kata ini jadi kalimat yang benar.'+(h?' (ada kata yang tidak terpakai)':''),sb:s.id,ch:shf(tk.concat(xt)),a:tk.join(' '),ex:'Urutan di buku: '+fm(s)}}
+ return {k:'ord',st:'Susun kata-kata ini jadi kalimat yang benar.'+(h?' (ada kata yang tidak dipakai)':''),sb:s.id,ch:shf(tk.concat(xt)),a:tk.join(' '),ex:'Kalimat lengkap: '+fm(s)}}
 function nr(s){return s.toLowerCase().replace(/ā/g,'a').replace(/ī/g,'i').replace(/ū/g,'u').replace(/ē/g,'e').replace(/ō/g,'o').replace(/[^a-z]/g,'').replace(/ou|oo/g,'o').replace(/uu/g,'u').replace(/aa/g,'a').replace(/ii/g,'i').replace(/ee/g,'e')}
 function qKo(v,i,h){var all=[];for(var k=0;k<=up(i);k++)all=all.concat(CH(k).vo);var typ=h&&Math.random()<.5;if(typ)return {k:'typ',st:v.jp,sb:'Ketik romaji kata ini (arti: '+v.id+')',a:v.ro,ex:v.jp+' = '+v.id};
  var rev=Math.random()<.5,sj={},si={},d=[];shf(all.filter(function(x){return x.jp!=v.jp&&x.id!=v.id})).forEach(function(x){if(d.length<(h?4:3)&&!sj[x.jp]&&!si[x.id]){sj[x.jp]=1;si[x.id]=1;d.push(x)}});var o=[rev?v.jp:v.id].concat(d.map(function(x){return rev?x.jp:x.id}));return {k:'mc',st:rev?v.id:v.jp,sb:rev?'Kata Jepangnya?':'Artinya?',o:shf(o),a:o[0],ex:v.jp+' ('+v.ro+') = '+v.id}}
@@ -3427,8 +3428,8 @@ function pgo(i,b,m,re){window.__mnRe=re;if(window.RPG&&RPG.go)RPG.go(i,b,m)}
 /* pengaturan kuis berlaku untuk semua bab: segarkan kartu bab lain juga */
 function menuAll(card,i){menu(card,i);R.querySelectorAll('[data-mq]').forEach(function(x){if(x!==card)x.mqRe()})}
 function menu(card,i){var p=mnS(),c=CH(i),m=(i>0&&p.lm==2)?2:1;card.innerHTML='';card.appendChild(E('div','ti','⚔️ Latihan & Ujian Bab '+(i+1)));
- var re=function(){if(card.isConnected)menu(card,i)};card.mqRe=re;card.dataset.mq=1;card.appendChild(E('div','f','Soal diacak tiap kali, dari '+c.pats.length+' pola'+(c.vo.length?' dan kosakata':'')+' bab ini. Lulus Ujian Akhir Bab = bab ini selesai. '+(p.ok[i]?'Ujian lulus: '+p.ok[i]+'% ✅':'Ujian belum lulus.')+(p.runs[i]?' · '+p.runs[i]+' ronde.':'')));
- if(i>0){card.appendChild(E('div','f','Cakupan soal latihan:'));var sm=E('div','mlm');[[1,'📘 Bab '+(i+1)+' saja'],[2,'📚 Bab 1–'+(i+1)+' (dengan semua bab sebelumnya)']].forEach(function(o){var b=E('button','op'+(m==o[0]?' on':''),o[1]);b.setAttribute('aria-pressed',m==o[0]?'true':'false');b.onclick=function(){p.lm=o[0];save();menuAll(card,i);var nb=card.querySelector('.mlm .op.on');if(nb)nb.focus()};sm.appendChild(b)});card.appendChild(sm);card.appendChild(E('div','f','Ujian Akhir Bab tetap mencakup soal dari bab-bab sebelumnya.'))}
+ var re=function(){if(card.isConnected)menu(card,i)};card.mqRe=re;card.dataset.mq=1;card.appendChild(E('div','f','Soalnya diacak, diambil dari '+c.pats.length+' pola'+(c.vo.length?' dan kosakata':'')+' bab ini. Bab ini selesai kalau kamu lulus Ujian Akhir Bab. '+(p.ok[i]?'Ujian lulus: '+p.ok[i]+'% ✅':'Ujian belum lulus.')+(p.runs[i]?' · '+p.runs[i]+' ronde.':'')));
+ if(i>0){card.appendChild(E('div','f','Soal latihan diambil dari:'));var sm=E('div','mlm');[[1,'📘 Bab '+(i+1)+' saja'],[2,'📚 Bab 1–'+(i+1)+' (dengan semua bab sebelumnya)']].forEach(function(o){var b=E('button','op'+(m==o[0]?' on':''),o[1]);b.setAttribute('aria-pressed',m==o[0]?'true':'false');b.onclick=function(){p.lm=o[0];save();menuAll(card,i);var nb=card.querySelector('.mlm .op.on');if(nb)nb.focus()};sm.appendChild(b)});card.appendChild(sm);card.appendChild(E('div','f','Di Ujian Akhir Bab, soal dari bab sebelumnya tetap ikut keluar.'))}
  var J=mnJ(),jml=function(k,lb,v,a){card.appendChild(E('div','f',lb));var w=E('div','mlm');w.dataset.j=k;w.setAttribute('role','group');w.setAttribute('aria-label',lb);a.forEach(function(n){var b=E('button','op'+(v==n?' on':''),n?String(n):'Semua');b.setAttribute('aria-pressed',v==n?'true':'false');b.onclick=function(){p[k]=n;save();menuAll(card,i);var z=card.querySelector('[data-j='+k+'] .on');if(z)z.focus()};w.appendChild(b)});card.appendChild(w)};
  jml('nl','Jumlah soal latihan:',J.l,[5,10,15,20]);jml('nu','Jumlah soal ujian:',J.u,[20,30,0]);
  var r=E('div','mbt');function bt(t,f){var b=E('button','op',t);b.onclick=f;r.appendChild(b)}
@@ -3511,12 +3512,12 @@ R.querySelectorAll('section').forEach(function(sc,i){var n=document.createElemen
 function lk(arr){const out=[];arr.forEach(c=>{const kc=kbMap().get(toHira(c.k));if(CH.h)out.push(c);if(CH.k&&kc){if(!kc.h&&c.h)kc.h=toKata(c.h);out.push(kc)}});return out}
 function kursus(){
   const n=Object.keys(P.done||{}).length;
-  app.innerHTML=`<p class="sub">Selesai: <b>${n}</b> dari ${L.length} pelajaran. Selesaikan kuis dengan skor 8/10 atau lebih untuk menandai pelajaran selesai.</p><div class="grid one">`+
+  app.innerHTML=`<p class="sub">Selesai: <b>${n}</b> dari ${L.length} pelajaran. Pelajaran dianggap selesai kalau skor kuisnya minimal 8/10.</p><div class="grid one">`+
   L.map((l,i)=>{const d=(P.done||{})[i];return `<button class="les row ${d!=null?'done':''}" onclick="lesson(${i})"><div><small>Pelajaran ${i+1}</small><b>${l[0].split(' (')[0]}</b><small>${d!=null?'✓ skor terbaik '+d+'/10':'Belum selesai'}${(P.wd||{})[i]!=null?' · ✍️ menulis '+P.wd[i]+'%':''}</small></div><span class="k">${CH.h&&CH.k?l[1].slice(0,3).map(c=>c.k+toKata(c.k)).join(''):l[1].slice(0,5).map(c=>CH.k?toKata(c.k):c.k).join('')}</span></button>`}).join('')+'</div>';
 }
 function lesson(i){
   const l=L[i];
-  app.innerHTML=`<button class="btn alt" onclick="kursus()">← Semua pelajaran</button><h2>Pelajaran ${i+1}: ${l[0]}</h2><p class="sub">Klik kartu untuk mendengar pelafalan. Ucapkan setiap huruf keras-keras sambil menulisnya 5 kali di kertas.</p><div class="cards">`+
+  app.innerHTML=`<button class="btn alt" onclick="kursus()">← Semua pelajaran</button><h2>Pelajaran ${i+1}: ${l[0]}</h2><p class="sub">Ketuk kartu untuk mendengar bunyinya. Ucapkan tiap huruf keras-keras sambil menulisnya 5 kali di kertas.</p><div class="cards">`+
   lk(l[1]).map(c=>`<div class="card" data-k="${c.k}" onclick="say('${c.k}')" style="cursor:pointer"><div class="big">${c.k}</div><div class="ro">${c.r}</div><div class="h">${esc(hint(c))}</div>${bi(c)}<div class="ea">${EA(c.k)}</div></div>`).join('')+
   `</div><button class="btn" onclick="startQuiz(${i})">Mulai kuis pelajaran</button> <button class="btn" onclick="startWriteQuiz(${i})">✍️ Kuis menulis</button> <button class="btn alt" onclick="rfAll();lesson(${i})">🔄 Petunjuk lain (semua)</button>`;
 }
@@ -3544,7 +3545,7 @@ function quiz(pool,title,back,fin,scope,nav,str){
   let ch=[],ops=[];/* ch[i] = jawaban terpilih, ops[i] = urutan opsi (tetap saat kembali) */
   const bad=()=>!!str&&ch.some((k,j)=>k!==q[j].c.k),again=()=>{const o=q.slice();q.splice(0,q.length,...sh(o));i=0;s=0;ch=[];ops=[];go();window.scrollTo({top:0})};
   const go=()=>{
-    if(i>=q.length){const pass=s>=8;fin&&fin(s);PRG.quizEnd(s);A.innerHTML=`<div class="q"><h2>${title}</h2><div class="big">${s}/10</div><p>${pass?'Bagus sekali! 🎉':'Terus berlatih, kamu pasti bisa.'}</p>${nav?`<div class="row qn"><button class="btn alt" id="lp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="ln"${nav.next?'':' disabled'}>${nav.next?(pass?'Pelajaran berikutnya ›':'Lewati ke berikutnya ›'):'Pelajaran terakhir'}</button></div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn alt" id="pv">Tinjau</button><button class="btn alt" id="ag">Ulangi</button><button class="btn alt" id="bk">${nav?'Ke pelajaran ini':'Kembali'}</button></div></div>`;
+    if(i>=q.length){const pass=s>=8;fin&&fin(s);PRG.quizEnd(s);A.innerHTML=`<div class="q"><h2>${title}</h2><div class="big">${s}/10</div><p>${pass?'Bagus! 🎉':'Belum sampai 8 benar. Coba sekali lagi, ya.'}</p>${nav?`<div class="row qn"><button class="btn alt" id="lp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="ln"${nav.next?'':' disabled'}>${nav.next?(pass?'Pelajaran berikutnya ›':'Lewati ke berikutnya ›'):'Pelajaran terakhir'}</button></div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn alt" id="pv">Lihat jawaban</button><button class="btn alt" id="ag">Ulangi</button><button class="btn alt" id="bk">${nav?'Ke pelajaran ini':'Kembali'}</button></div></div>`;
       A.querySelector('#pv').onclick=()=>{i=q.length-1;go()};A.querySelector('#ag').onclick=()=>quiz(pool,title,back,fin,scope,nav,str);A.querySelector('#bk').onclick=back;
       if(nav){const lp=A.querySelector('#lp'),ln=A.querySelector('#ln');if(nav.prev)lp.onclick=nav.prev;if(nav.next)ln.onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}return}
     const {c,d}=q[i],op=ops[i]||(ops[i]=sh([c,...distract(c,scope,3)])),last=i===q.length-1;
@@ -3666,7 +3667,7 @@ function latihan(){
   const sg=(at,v,on,h)=>`<button type="button" ${at}="${v}" class="${on?'on':''}" aria-pressed="${!!on}">${h}</button>`,row=(id,i,b,sm)=>`<button type="button" class="hm-q now" id="${id}"><i aria-hidden="true">${i}</i><span><b>${b}</b><small>${sm}</small></span><em>Mulai</em></button>`;
   app.innerHTML=`<div class="lt-pick"><div class="seg" role="group" aria-label="Jenis huruf">${sg('data-c','h',CH.h,'<span class="jp">ひ</span> Hiragana')}${sg('data-c','k',CH.k,'<span class="jp">カ</span> Katakana')}</div>
   <div class="seg lt-gs" role="group" aria-label="Kelompok huruf">${K.map(k=>sg('data-lg',k,k===g,`<span class="jp" aria-hidden="true">${T[k][2]}</span>${T[k][3]}`)).join('')}</div></div>
-  <section class="hm-b lt-do">${row('learn-write','書','Belajar menulis','Urutan goresan hiragana')}${row('lt-tebak','読','Tebak','Pilih bunyi atau huruf yang benar')}${row('lt-gambar','画','Gambar','Tulis dari ingatan')}</section>`;
+  <section class="hm-b lt-do">${row('learn-write','書','Belajar menulis','Tulis hiragana dulu, lalu lihat urutan goresannya')}${row('lt-tebak','読','Tebak','Pilih bunyi atau huruf yang benar')}${row('lt-gambar','画','Gambar','Gambar hurufnya tanpa melihat contoh')}</section>`;
   const host=app,redo=q=>{app=host;latihan();const b=host.querySelector(q);if(b)b.focus()};
   host.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tgl(b.dataset.c);redo(`[data-c=${b.dataset.c}]`)});
   host.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{P.lg=b.dataset.lg;save();redo(`[data-lg=${b.dataset.lg}]`)});
@@ -4069,7 +4070,7 @@ function strokes(k){
   ${nv?`<div class="so-lt"><button class="btn alt" id="sopk">⏮ Huruf sebelumnya</button><span class="so-pos">${ni+1} / ${NL.length}</span><button class="btn" id="sonk">Huruf berikutnya ⏭</button></div>`:''}
   <div class="so-cv"><svg viewBox="0 0 ${W} 109" xmlns="${NSV}"></svg></div>
   <div class="so-ct"><button class="btn" id="sopl">▶ Putar</button><button class="btn alt" id="sopv">‹</button><button class="btn alt" id="sonx">Berikutnya ›</button><button class="btn alt" id="soal">Semua</button></div>
-  <ol class="so-ls" id="sols"></ol><div class="so-cr">Penjelasan teks dibuat otomatis dari bentuk garis; jadikan animasi dan nomor sebagai acuan utama. Data urutan goresan: KanjiVG © Ulrich Apel, lisensi CC BY-SA 3.0 (kanjivg.tagaini.net).</div></div>`;
+  <ol class="so-ls" id="sols"></ol><div class="so-cr">Penjelasannya dibuat otomatis, jadi kalau beda, ikuti animasi dan nomornya. Data urutan goresan: KanjiVG © Ulrich Apel, lisensi CC BY-SA 3.0 (kanjivg.tagaini.net).</div></div>`;
   document.body.appendChild(ov);const svg=ov.querySelector('.so-cv svg');
   const el=[];parts.forEach((pt,pi)=>{const g=document.createElementNS(NSV,'g');g.setAttribute('transform','translate('+109*pi+')');
     g.innerHTML='<path class="gd" d="M54.5 2V107M2 54.5H107"/>'+pt.st.map(d=>`<path class="gh" d="${d}"/>`).join('')+pt.st.map(d=>`<path class="lv" pathLength="1" d="${d}"/>`).join('');
@@ -4114,12 +4115,12 @@ function learnAll(si){si=si>0?si:0;
    <div class="la-cap" id="lac"></div>
    <div class="la-row" id="lanav"><button class="btn alt la-big" id="lapv">⏮ Sebelumnya</button><button class="btn alt la-big" id="lare">🔁 Ulangi</button><button class="btn la-big" id="lanx">Berikutnya ⏭</button></div>
    <div class="la-row"><button class="btn" id="latrace">✍️ Mulai menulis</button></div>
-   <div class="la-trace-tools" id="latracetools"><div class="la-trace-status" id="latracestatus">Gambar huruf dari ingatanmu tanpa contoh yang terlihat.</div><button class="btn alt" id="latraceguide">🙈 Matikan overlay</button><button class="btn alt" id="latraceclear">↶ Hapus tulisan</button><button class="btn" id="latracecheck">Periksa tulisan</button><button class="btn alt" id="latraceexit">Keluar latihan</button></div>
+   <div class="la-trace-tools" id="latracetools"><div class="la-trace-status" id="latracestatus">Tulis hurufnya tanpa melihat contoh.</div><button class="btn alt" id="latraceguide">🙈 Tutup contoh</button><button class="btn alt" id="latraceclear">↶ Hapus tulisan</button><button class="btn" id="latracecheck">Periksa tulisan</button><button class="btn alt" id="latraceexit">Keluar latihan</button></div>
    <p class="la-kb"><kbd>Spasi</kbd> / <kbd>Enter</kbd> / <kbd>→</kbd> / <kbd>3</kbd> = berikutnya · <kbd>←</kbd> / <kbd>1</kbd> = sebelumnya · <kbd>2</kbd> / <kbd>R</kbd> = ulangi animasi · <kbd>Esc</kbd> = tutup</p>
    <div class="la-row"><select id="last" aria-label="Kumpulan huruf">${SETS.map((x,i)=>`<option value="${i}"${i===si?' selected':''}>${x[0]}</option>`).join('')}</select><select id="lajm" aria-label="Loncat ke huruf"></select>
     <select id="lasp" aria-label="Kecepatan animasi"><option value="0.6">Animasi lambat</option><option value="1" selected>Animasi normal</option><option value="1.5">Animasi cepat</option></select>
     <button class="btn alt" id="lasn">🔊 Suara: nyala</button></div>
-   <div class="so-cr">Animasi tiap huruf berjalan otomatis; pindah ke huruf berikutnya kamu yang atur. Data goresan: KanjiVG © Ulrich Apel, CC BY-SA 3.0 (kanjivg.tagaini.net).</div></div>`;
+   <div class="so-cr">Data goresan: KanjiVG © Ulrich Apel, CC BY-SA 3.0 (kanjivg.tagaini.net).</div></div>`;
   document.body.appendChild(ov);
   const $$=q=>ov.querySelector(q),svg=$$('#lasv'),cv=$$('#lacv'),cap=$$('#lac'),pg=$$('#lap');
   function fillJump(){$$('#lajm').innerHTML=list.map((c,i)=>`<option value="${i}">${c.k}  ${c.r}</option>`).join('')}
@@ -4140,25 +4141,25 @@ function learnAll(si){si=si>0?si:0;
     [...traceDone,...(traceCurrent.length?[traceCurrent]:[])].forEach((pts)=>{if(pts.length<2)return;traceCtx.beginPath();traceCtx.strokeStyle='rgba(22,163,106,.95)';traceCtx.lineWidth=4.5;traceCtx.moveTo(pts[0].x,pts[0].y);pts.slice(1).forEach(p=>traceCtx.lineTo(p.x,p.y));traceCtx.stroke()})}
   function tracePoint(e){const r=traceCanvas.getBoundingClientRect(),width=109*[...String(list[idx].k).normalize('NFC')].length;return{x:(e.clientX-r.left)/r.width*width,y:(e.clientY-r.top)/r.height*109}}
   function focusArea(el){if(!el)return;try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(_){}}}
-  function traceStart(){traceMode=true;traceStep=0;traceCurrent=[];traceDone=[];tok++;reset();els.forEach(x=>{x.lv.style.opacity=0;x.lv.style.strokeDashoffset=1;x.m.classList.remove('on')});cv.classList.remove('hold');cv.classList.add('trace-mode');cv.classList.toggle('hide-guide',!guideVisible);traceCanvas.style.display='block';$$('#latracetools').classList.add('on');$$('#latrace').disabled=true;$$('#latraceguide').textContent=guideVisible?'🙈 Matikan overlay':'👁 Tampilkan overlay';$$('#latracestatus').textContent=guideVisible?'Contoh huruf terlihat samar. Bandingkan saat menggambar, atau matikan overlay untuk menguji ingatanmu.':'Gambar huruf dari ingatanmu. Tekan “Berikutnya” untuk menampilkan contoh dan mengecek hasilnya.';$$('#latracecheck').disabled=false;traceDraw();requestAnimationFrame(()=>focusArea(cv))}
-  function traceExit(){traceMode=false;traceCanvas.style.display='none';cv.classList.remove('trace-mode');$$('#latracetools').classList.remove('on');$$('#latrace').disabled=false;traceCurrent=[];traceDone=[];reset();els.forEach(drawNow);cv.classList.add('hold');cap.textContent='Latihan menulis '+list[idx].k+' selesai. Tekan “Mulai menulis” untuk mencoba lagi.'}
+  function traceStart(){traceMode=true;traceStep=0;traceCurrent=[];traceDone=[];tok++;reset();els.forEach(x=>{x.lv.style.opacity=0;x.lv.style.strokeDashoffset=1;x.m.classList.remove('on')});cv.classList.remove('hold');cv.classList.add('trace-mode');cv.classList.toggle('hide-guide',!guideVisible);traceCanvas.style.display='block';$$('#latracetools').classList.add('on');$$('#latrace').disabled=true;$$('#latraceguide').textContent=guideVisible?'🙈 Tutup contoh':'👁 Lihat contoh';$$('#latracestatus').textContent=guideVisible?'Contohnya terlihat samar. Ikuti garisnya, atau tutup contohnya kalau mau menguji ingatan.':'Sudah selesai? Tekan “Berikutnya” untuk melihat contohnya.';$$('#latracecheck').disabled=false;traceDraw();requestAnimationFrame(()=>focusArea(cv))}
+  function traceExit(){traceMode=false;traceCanvas.style.display='none';cv.classList.remove('trace-mode');$$('#latracetools').classList.remove('on');$$('#latrace').disabled=false;traceCurrent=[];traceDone=[];reset();els.forEach(drawNow);cv.classList.add('hold');cap.textContent='Tekan “Mulai menulis” kalau mau menulis '+list[idx].k+' lagi.'}
   function pointSegDist(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/l));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)}
-  function traceCheck(){if(traceCurrent.length>1){traceDone.push(traceCurrent.slice());traceCurrent=[];traceDraw()}const user=traceDone.flat();if(user.length<8){$$('#latracestatus').textContent='Tulisan masih terlalu sedikit. Coba gambar hurufnya terlebih dahulu.';focusArea(cv);return}
+  function traceCheck(){if(traceCurrent.length>1){traceDone.push(traceCurrent.slice());traceCurrent=[];traceDraw()}const user=traceDone.flat();if(user.length<8){$$('#latracestatus').textContent='Tulisanmu masih terlalu sedikit. Tulis hurufnya dulu, ya.';focusArea(cv);return}
     const target=[];els.forEach(x=>{for(let i=0;i<=Math.max(24,Math.ceil(x.len/2));i++){const p=x.lv.getPointAtLength(x.len*i/Math.max(24,Math.ceil(x.len/2)));target.push({x:p.x+x.offset,y:p.y})}});
     let covered=0;target.forEach(p=>{let d=Infinity;for(let j=1;j<user.length;j++)d=Math.min(d,pointSegDist(p,user[j-1],user[j]));if(d<14)covered++});const ratio=covered/target.length;
-    if(ratio>=.48){$$('#latracestatus').textContent='🎉 Bagus! Tulisanmu sudah cukup mengikuti bentuk '+list[idx].k+'. Kamu bisa hapus dan coba lagi atau lanjut ke huruf berikutnya.'}
-    else{$$('#latracestatus').textContent='Bentuknya belum cukup mendekati. Coba gambar lagi dengan lebih teliti.'}revealAnim()}
-  async function revealAnim(){const t=++tok;guideVisible=true;cv.classList.remove('trace-mode','hide-guide');$$('#latraceguide').textContent='🙈 Matikan overlay';reset();requestAnimationFrame(()=>focusArea(cv));for(let i=0;i<els.length;i++){const ms=(350+els[i].len*9)/speed;drawAnim(els[i],ms);if(!await wait(ms+300/speed,t))return;els[i].lv.classList.remove('cur')}if(t===tok&&!closed){const nextBtn=$$('#lanx');requestAnimationFrame(()=>focusArea(nextBtn))}}
+    if(ratio>=.48){$$('#latracestatus').textContent='🎉 Bagus, tulisanmu sudah mirip '+list[idx].k+'. Lanjut ke huruf berikutnya, atau hapus dan coba lagi.'}
+    else{$$('#latracestatus').textContent='Belum mirip. Lihat contohnya, lalu coba tulis lagi.'}revealAnim()}
+  async function revealAnim(){const t=++tok;guideVisible=true;cv.classList.remove('trace-mode','hide-guide');$$('#latraceguide').textContent='🙈 Tutup contoh';reset();requestAnimationFrame(()=>focusArea(cv));for(let i=0;i<els.length;i++){const ms=(350+els[i].len*9)/speed;drawAnim(els[i],ms);if(!await wait(ms+300/speed,t))return;els[i].lv.classList.remove('cur')}if(t===tok&&!closed){const nextBtn=$$('#lanx');requestAnimationFrame(()=>focusArea(nextBtn))}}
   traceCanvas.addEventListener('pointerdown',e=>{if(!traceMode||traceStep>=els.length)return;e.preventDefault();traceCanvas.setPointerCapture(e.pointerId);traceCurrent=[tracePoint(e)];traceDraw()});
   traceCanvas.addEventListener('pointermove',e=>{if(!traceMode||!traceCanvas.hasPointerCapture(e.pointerId)||!traceCurrent.length)return;e.preventDefault();traceCurrent.push(tracePoint(e));traceDraw()});
   const traceStop=e=>{if(traceMode&&traceCurrent.length>1){traceDone.push(traceCurrent.slice());traceCurrent=[];traceDraw()}};traceCanvas.addEventListener('pointerup',traceStop);traceCanvas.addEventListener('pointercancel',traceStop);
   const wait=async(ms,t)=>{await sleep(ms);return t===tok&&!closed};
   function run(t){
-    const c=list[idx],k=c.k;$$('#lak').textContent='✍️';$$('#lar').textContent='Latihan menulis';$$('#lan').textContent=(idx+1)+' / '+list.length;pg.style.width=((idx+1)/list.length*100)+'%';$$('#lajm').value=idx;
-    const built=build(k);if(!built){cap.textContent='Data urutan tulis belum ada untuk '+k;return}els=built;cv.classList.remove('hold');cap.textContent='Gambar huruf dari ingatanmu. Tekan “Berikutnya” untuk melihat contoh dan memeriksa bentuknya.';if(snd)say(k);traceStart()
+    const c=list[idx],k=c.k;$$('#lak').textContent='✍️';$$('#lar').textContent='Tulis “'+c.r+'”'+(k==='ぢ'?' (dari ち)':k==='づ'?' (dari つ)':k==='を'?' (dibaca o)':'');$$('#lan').textContent=(idx+1)+' / '+list.length;pg.style.width=((idx+1)/list.length*100)+'%';$$('#lajm').value=idx;
+    const built=build(k);if(!built){cap.textContent='Data urutan tulis belum ada untuk '+k;return}els=built;cv.classList.remove('hold');cap.textContent='Tulis huruf yang dibaca “'+c.r+'” tanpa melihat contoh.';if(snd)say(k);traceStart()
   }
   function start(){if(traceMode){traceMode=false;traceCanvas.style.display='none';cv.classList.remove('trace-mode');$$('#latracetools').classList.remove('on');$$('#latrace').disabled=false;traceCurrent=[];traceDone=[]}tok++;run(tok)}
-  function next(){if(traceMode&&!guideVisible){guideVisible=true;cv.classList.remove('hide-guide');$$('#latraceguide').textContent='🙈 Matikan overlay';$$('#latracestatus').textContent='👀 Ini contoh yang benar. Bandingkan dengan tulisanmu, lalu tekan “Berikutnya” sekali lagi untuk lanjut.';revealAnim();return}if(idx<list.length-1){guideVisible=false;idx++;start()}else cap.textContent='Ini huruf terakhir di kumpulan ini 🎉 Pilih kumpulan lain atau tekan “Sebelumnya”.'}
+  function next(){if(traceMode&&!guideVisible){guideVisible=true;cv.classList.remove('hide-guide');$$('#latraceguide').textContent='🙈 Tutup contoh';$$('#latracestatus').textContent='👀 Ini yang benar. Bandingkan dengan tulisanmu, lalu tekan “Berikutnya” sekali lagi.';revealAnim();return}if(idx<list.length-1){guideVisible=false;idx++;start()}else cap.textContent='Ini huruf terakhir di kumpulan ini 🎉 Pilih kumpulan lain atau tekan “Sebelumnya”.'}
   function prev(){if(idx>0){idx--;start()}}
   const close=()=>{closed=true;tok++;ov.remove();document.removeEventListener('keydown',key);try{speechSynthesis.cancel()}catch(e){}};
   const key=e=>{if(e.key==='Escape'){close();return}const tg=e.target&&e.target.tagName;if(traceMode&&e.key!=='Escape')return;if(tg==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -4171,7 +4172,7 @@ function learnAll(si){si=si>0?si:0;
   $$('#last').onchange=e=>{list=SETS[+e.target.value][1]();idx=0;fillJump();start();e.target.blur()};
   $$('#lajm').onchange=e=>{idx=+e.target.value;start();e.target.blur()};
   btn('#lasn',()=>{snd=!snd;$$('#lasn').textContent='🔊 Suara: '+(snd?'nyala':'mati');if(!snd){try{speechSynthesis.cancel()}catch(e){}}});
-  btn('#latrace',traceStart);btn('#latraceguide',()=>{guideVisible=!guideVisible;cv.classList.toggle('hide-guide',!guideVisible);$$('#latraceguide').textContent=guideVisible?'🙈 Matikan overlay':'👁 Tampilkan overlay';$$('#latracestatus').textContent=guideVisible?'Overlay contoh ditampilkan.':'Overlay contoh disembunyikan. Kamu tetap bisa menggambar bebas.'});btn('#latraceclear',()=>{traceCurrent=[];traceDone=[];traceDraw();$$('#latracestatus').textContent='Tulisan dihapus. Silakan gambar lagi dari awal.'});btn('#latracecheck',traceCheck);btn('#latraceexit',traceExit);
+  btn('#latrace',traceStart);btn('#latraceguide',()=>{guideVisible=!guideVisible;cv.classList.toggle('hide-guide',!guideVisible);$$('#latraceguide').textContent=guideVisible?'🙈 Tutup contoh':'👁 Lihat contoh';$$('#latracestatus').textContent=guideVisible?'Contohnya sudah tampil, tipis di belakang tulisanmu.':'Contohnya ditutup. Coba tulis sendiri.'});btn('#latraceclear',()=>{traceCurrent=[];traceDone=[];traceDraw();$$('#latracestatus').textContent='Tulisan dihapus. Tulis lagi dari awal.'});btn('#latracecheck',traceCheck);btn('#latraceexit',traceExit);
   fillJump();start()}
 
 /* ===== Kata: latihan menebak (pilihan ganda) & menulis hiragana ===== */
@@ -4197,9 +4198,9 @@ function r2k(s){s=String(s).toLowerCase();let o='',i=0;
     o+=c;i++}
   return o}
 const fin=s=>r2k(s).replace(/n$/,'ん').replace(/\s/g,'');
-function resView(A,title,p,n,ms,again,back){A.innerHTML=`<div class="tg"><div class="tc"><div class="tl">${title}</div><div class="tgw" style="cursor:default">${p}%</div><div class="tl">akurasi · ${n} kata selesai</div>${ms.length?'<div class="tans" style="text-align:left"><b>Perlu diulang</b><br>'+ms.map(w=>`<span style="color:var(--ac)">${w.k}</span> · ${w.r} = ${w.m}`).join('<br>')+'</div>':'<div class="tans">Semua benar tanpa salah! 🎉</div>'}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="ag">Main lagi</button><button class="btn alt" id="bk">Kembali</button></div></div></div>`;A.querySelector('#ag').onclick=again;A.querySelector('#bk').onclick=back}
+function resView(A,title,p,n,ms,again,back,u){A.innerHTML=`<div class="tg"><div class="tc"><div class="tl">${title}</div><div class="tgw" style="cursor:default">${p}%</div><div class="tl">benar · ${n} ${u||'kata'} selesai</div>${ms.length?'<div class="tans" style="text-align:left"><b>Yang masih salah</b><br>'+ms.map(w=>`<span style="color:var(--ac)">${w.k}</span> · ${w.r}${w.m?' = '+w.m:''}`).join('<br>')+'</div>':'<div class="tans">Semua benar! 🎉</div>'}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="ag">Ulangi</button><button class="btn alt" id="bk">Kembali</button></div></div></div>`;A.querySelector('#ag').onclick=again;A.querySelector('#bk').onclick=back}
 const strokeBtns=k=>'<div class="row" style="justify-content:center;margin-top:10px">'+[...new Set([...k])].filter(ch=>typeof SO!=='undefined'&&SO[ch]).map(ch=>`<button class="btn alt" style="padding:4px 10px;font-size:1.5rem" title="Urutan tulis ${ch}" onclick="strokes('${ch}')">${gl(ch)}</button>`).join('')+'</div><small style="color:var(--mu)">Ketuk huruf untuk melihat urutan menulisnya</small>';
-const gHead=(n,q,c,x,miss)=>`<div class="bar"><i style="width:${(n-q.length)*100/n}%"></i></div><div class="tst"><div><small>Akurasi</small><b id="ak">${c+x?Math.round(c*100/(c+x)):0}%</b></div><div><small>Sisa</small><b>${q.length}</b></div><div><small>Salah</small><b id="sl">${miss.size}</b></div></div>`;
+const gHead=(n,q,c,x,miss)=>`<div class="bar"><i style="width:${(n-q.length)*100/n}%"></i></div><div class="tst"><div><small>Benar</small><b id="ak">${c+x?Math.round(c*100/(c+x)):0}%</b></div><div><small>Sisa</small><b>${q.length}</b></div><div><small>Salah</small><b id="sl">${miss.size}</b></div></div>`;
 const noHira=(A,back)=>{A.innerHTML='<p class="sub">Tema ini belum punya kata yang ditulis dengan hiragana murni.</p><div class="row"><button class="btn" id="bk">Kembali</button></div>';A.querySelector('#bk').onclick=back};
 
 /* Tebak: pilihan ganda. jp = hiragana → arti, id = arti → hiragana. Tombol 1–4 untuk memilih, Enter/Spasi lanjut. */
@@ -4243,35 +4244,35 @@ function soWatch(A,k){const r=A.querySelector('#hw-ref'),st=A.querySelector('.so
   if(rp)rp.onclick=()=>play&&play();
   new MutationObserver(()=>{if(!r.hidden){play=soUnder(st,k);if(rp)rp.hidden=!play}else{st.innerHTML='';play=null;if(rp)rp.hidden=true}}).observe(r,{attributes:true,attributeFilter:['hidden']})}
 /* Bunyi kembar: ji = じ/ぢ, zu = ず/づ (juga katakana). Beri petunjuk huruf mana yang diminta. */
-function ambHint(v){const AM={'じ':['し','umum','ぢ'],'ぢ':['ち','jarang dipakai','じ'],'ず':['す','umum','づ'],'づ':['つ','jarang dipakai','ず']},h=toHira(v.k),a=AM[h];if(!a)return '';return `<div class="amb" style="margin:6px 0 2px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);font-size:.92rem;line-height:1.5;text-align:left">⚠️ Bunyi “${v.r}” punya 2 huruf. Yang diminta: <b>versi ${a[1]}</b>. Coba ingat sendiri bentuknya.</div>`}
+function ambHint(v){const AM={'じ':['し','sering dipakai','ぢ'],'ぢ':['ち','jarang dipakai','じ'],'ず':['す','sering dipakai','づ'],'づ':['つ','jarang dipakai','ず']},h=toHira(v.k),a=AM[h];if(!a)return '';return `<div class="amb" style="margin:6px 0 2px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);font-size:.92rem;line-height:1.5;text-align:left">⚠️ Ada 2 huruf yang dibaca “${v.r}”. Yang ditanya di sini yang <b>${a[1]}</b>.</div>`}
 /* str=1 (kuis harian): sama seperti quiz(); 'Belum benar' dan 'Lewati' dihitung salah. */
 function charDrawGame(chars,title,back,fin,nav,str){
   document.body.classList.add('kana-draw-active');
   const A=app,base=kp(chars),q=sh(base).slice(0,Math.min(KN,base.length)),n=q.length,miss=new Set(),set=q.slice();let c=0,x=0;
   const again=()=>{q.splice(0,q.length,...sh(set));miss.clear();c=0;x=0;go();window.scrollTo({top:0})};
   const go=()=>{
-    if(!q.length){document.body.classList.remove('kana-draw-active');const pc=c+x?Math.round(c*100/(c+x)):0;fin&&fin(pc);resView(A,title,pc,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back,fin,nav,str),back);
+    if(!q.length){document.body.classList.remove('kana-draw-active');const pc=c+x?Math.round(c*100/(c+x)):0;fin&&fin(pc);resView(A,title,pc,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back,fin,nav,str),back,'huruf');
       if(nav){const r=document.createElement('div');r.className='row qn';r.style.cssText='justify-content:center;margin-top:12px';r.innerHTML=`<button class="btn alt" id="wlp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="wln"${nav.next?'':' disabled'}>${nav.next?'Pelajaran berikutnya ›':'Pelajaran terakhir'}</button>`;A.appendChild(r);if(nav.prev)r.querySelector('#wlp').onclick=nav.prev;if(nav.next)r.querySelector('#wln').onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}
       return}
     document.body.classList.add('kana-draw-active');
     const v=q[0],kt=kScr(v.k)=='katakana';let strokes=[],drawing=false,current=null,shown=false;
-    A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title,n-q.length)}<div class="tc sk-${kt?'k':'h'}"><div class="tl">${title}</div><div class="sk-badge ${kt?'k':'h'}" role="status" aria-live="polite"><i>${kt?'カ':'ひ'}</i><span><b>${kt?'KATAKANA':'HIRAGANA'}</b><small>${kt?'bersudut &amp; tegas':'melengkung &amp; lembut'}</small></span></div><div class="tgw" style="font-size:2.2rem">${v.r}</div>${ambHint(v)}<div class="scb ${kScr(v.k)=='katakana'?'k':'h'}"><b>${kScr(v.k)=='katakana'?'カ KATAKANA':'ひ HIRAGANA'}</b><span>Gambar huruf <b>${kScr(v.k)}</b> untuk bunyi “${v.r}”. ${kScr(v.k)=='katakana'?'Katakana bentuknya bersudut dan tegas, dipakai untuk kata serapan dan nama asing, misalnya コーヒー (kopi).':'Hiragana bentuknya melengkung dan lembut, dipakai untuk kata asli Jepang dan akhiran kata, misalnya ありがとう.'}</span></div>
-      <div class="hw-wrap"><div class="hw-top"><span>✍️ Gambar <b class="sk-w ${kt?'k':'h'}">${kt?'KATAKANA':'HIRAGANA'}</b></span><span id="hw-count">0 goresan</span></div><div class="hw-stage" id="hw-stage" tabindex="-1" data-sk="${kt?'カ KATAKANA':'ひ HIRAGANA'}"><div class="so-ul"></div><canvas id="hw-pad" tabindex="0" aria-label="Kanvas menggambar satu huruf ${kScr(v.k)}"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Undo</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${v.k}</div><div class="hw-note">${v.r} · ${kScr(v.k)} — contoh bentuk huruf yang benar</div></div><div class="hw-note">Tulis sendiri dari ingatan. Gunakan mouse atau jari pada touchscreen.</div></div>
+    A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title,n-q.length)}<div class="tc sk-${kt?'k':'h'}"><div class="tl">${title}</div><div class="sk-badge ${kt?'k':'h'}" role="status" aria-live="polite"><i>${kt?'カ':'ひ'}</i><span><b>${kt?'KATAKANA':'HIRAGANA'}</b><small>${kt?'garisnya lurus dan kaku':'garisnya melengkung'}</small></span></div><div class="tgw" style="font-size:2.2rem">${v.r}</div>${ambHint(v)}<div class="scb ${kScr(v.k)=='katakana'?'k':'h'}"><b>${kScr(v.k)=='katakana'?'カ KATAKANA':'ひ HIRAGANA'}</b><span>Gambar huruf <b>${kScr(v.k)}</b> yang dibaca “${v.r}”. ${kScr(v.k)=='katakana'?'Katakana dipakai untuk kata dari bahasa asing dan nama orang asing, misalnya コーヒー (kopi).':'Hiragana dipakai untuk kata asli Jepang dan akhiran kata, misalnya ありがとう.'}</span></div>
+      <div class="hw-wrap"><div class="hw-top"><span>✍️ Gambar <b class="sk-w ${kt?'k':'h'}">${kt?'KATAKANA':'HIRAGANA'}</b></span><span id="hw-count">0 goresan</span></div><div class="hw-stage" id="hw-stage" tabindex="-1" data-sk="${kt?'カ KATAKANA':'ひ HIRAGANA'}"><div class="so-ul"></div><canvas id="hw-pad" tabindex="0" aria-label="Kanvas menggambar satu huruf ${kScr(v.k)}"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Batal</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${v.k}</div><div class="hw-note">${v.r} · ${kScr(v.k)}. Ini bentuk yang benar.</div></div><div class="hw-note">Tulis tanpa melihat contoh, pakai jari atau mouse.</div></div>
       <div class="tmsg" id="msg"></div><div class="row hw-ctl" id="ctl" style="justify-content:center"><button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button></div><div id="fb"></div></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn alt" id="bk">Keluar</button></div></div>`;
-    soWatch(A,v.k);const canvas=A.querySelector('#hw-pad'),ctx=canvas.getContext('2d'),msg=A.querySelector('#msg'),check=A.querySelector('#sb');
+    soWatch(A,v.k);const canvas=A.querySelector('#hw-pad'),ctx=canvas.getContext('2d'),msg=A.querySelector('#msg'),check=A.querySelector('#sb'),sbOn=on=>{const b=A.querySelector('#sb');if(b)b.disabled=!on};
     A.querySelector('#bk').onclick=()=>{document.body.classList.remove('kana-draw-active');back()};
     function setup(){const r=canvas.getBoundingClientRect(),d=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;redraw()}
     function redraw(){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height;ctx.clearRect(0,0,w,h);ctx.save();ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--bd').trim()||'#ccc';ctx.lineWidth=1;ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(w/2,8);ctx.lineTo(w/2,h-8);ctx.moveTo(8,h/2);ctx.lineTo(w-8,h/2);ctx.stroke();ctx.restore();ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--tx').trim()||'#222';ctx.lineWidth=5;strokes.forEach(a=>{if(!a.length)return;ctx.beginPath();ctx.moveTo(a[0].x,a[0].y);a.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));if(a.length===1)ctx.lineTo(a[0].x+.1,a[0].y+.1);ctx.stroke()})}
     const pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-    canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;current=[pos(e)];strokes.push(current);redraw();check.disabled=false;A.querySelector('#hw-count').textContent=strokes.length+' goresan'});
+    canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;current=[pos(e)];strokes.push(current);redraw();sbOn(true);A.querySelector('#hw-count').textContent=strokes.length+' goresan'});
     canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();current.push(pos(e));redraw()});
     const stop=()=>{drawing=false;current=null};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
-    A.querySelector('#hw-clear').onclick=()=>{strokes=[];redraw();check.disabled=true;A.querySelector('#hw-count').textContent='0 goresan'};
-    A.querySelector('#hw-undo').onclick=()=>{strokes.pop();redraw();check.disabled=!strokes.length;A.querySelector('#hw-count').textContent=strokes.length+' goresan'};
+    A.querySelector('#hw-clear').onclick=()=>{strokes=[];redraw();sbOn(false);A.querySelector('#hw-count').textContent='0 goresan'};
+    A.querySelector('#hw-undo').onclick=()=>{strokes.pop();redraw();sbOn(strokes.length);A.querySelector('#hw-count').textContent=strokes.length+' goresan'};
     A.querySelector('#hw-show').onclick=()=>{shown=!shown;A.querySelector('#hw-ref').hidden=!shown;A.querySelector('#hw-show').textContent=shown?'🙈 Sembunyikan contoh':'👁 Lihat contoh'};
     const scrollToNext=()=>{const nx=A.querySelector('#nx');if(!nx)return;requestAnimationFrame(()=>{try{nx.scrollIntoView({block:'center',behavior:document.documentElement.dataset.rm==='1'?'auto':'smooth'})}catch(e){}})};
-    const finish=(ok,lbl)=>{const rs=!ok&&str;document.body.classList.remove('kana-draw-active');if(ok){c++;q.shift()}else{x++;miss.add(v.k);q.shift()}A.querySelector('#ctl').style.display='none';msg.textContent='';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':lbl||'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r} · ${kt?'katakana':'hiragana'}</b></div><button class="btn" id="nx" style="margin-top:12px">${rs?'↻ Ulang dari soal 1':'Lanjut ›'}</button>`;say(v.k);A.querySelector('#nx').onclick=rs?again:go;scrollToNext()};
-    check.onclick=()=>{if(!strokes.length)return;shown=true;A.querySelector('#hw-ref').hidden=false;A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.textContent='Bandingkan tulisanmu dengan contoh. Jika sudah sesuai, tekan “Sudah benar”.';A.querySelector('#ctl').innerHTML='<button class="btn" id="yes">✅ Sudah benar</button><button class="btn alt" id="no">↻ Belum benar</button>';A.querySelector('#yes').onclick=()=>finish(true);A.querySelector('#no').onclick=()=>{if(str)return finish(false,'Belum benar');x++;miss.add(v.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button>';const b=A.querySelector('#sb');b.disabled=true;b.onclick=check.onclick;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Coba gambar ulang huruf ini.'}};
+    const finish=(ok,lbl)=>{const rs=!ok&&str;document.body.classList.remove('kana-draw-active');if(ok){c++;q.shift()}else{x++;miss.add(v.k);q.shift()}A.querySelector('#ctl').style.display='none';msg.textContent='';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Benar! ✅':lbl||'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r} · ${kt?'katakana':'hiragana'}</b></div><button class="btn" id="nx" style="margin-top:12px">${rs?'↻ Ulang dari soal 1':'Lanjut ›'}</button>`;say(v.k);A.querySelector('#nx').onclick=rs?again:go;scrollToNext()};
+    check.onclick=()=>{if(!strokes.length)return;shown=true;A.querySelector('#hw-ref').hidden=false;A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.textContent='Bandingkan tulisanmu dengan contoh. Kalau sudah mirip, tekan “Sudah benar”.';A.querySelector('#ctl').innerHTML='<button class="btn" id="yes">✅ Sudah benar</button><button class="btn alt" id="no">↻ Belum benar</button>';A.querySelector('#yes').onclick=()=>finish(true);A.querySelector('#no').onclick=()=>{if(str)return finish(false,'Belum benar');x++;miss.add(v.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button>';const b=A.querySelector('#sb');b.disabled=true;b.onclick=check.onclick;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Coba gambar lagi, ya.'}};
     A.querySelector('#gv').onclick=()=>finish(false);requestAnimationFrame(()=>{setup();try{canvas.focus({preventScroll:true})}catch(e){}});
   };go();
 }
@@ -4284,7 +4285,7 @@ function hgame(pool,title,back,mode){
     if(!q.length){resView(A,title,c+x?Math.round(c*100/(c+x)):0,n,base.filter(w=>miss.has(w.k)),()=>hgame(pool,title,back,mode),back);return}
     const w=q[0];let tr=0,strokes=[],drawing=false,current=null,shown=false;
     A.innerHTML=`<div class="tg">${gHead(n,q,c,x,miss,title)}<div class="tc"><div class="tl">${title}</div>${em(w)}<div class="tgw" style="${ro?'':'font-size:2rem'}">${ro?w.r:w.m}</div><div class="tl">Tulis hiragana secara manual di area di bawah menggunakan mouse atau jari</div>
-      <div class="hw-wrap"><div class="hw-top"><span>✍️ Area menulis</span><span id="hw-count">0 goresan</span></div><div class="hw-stage"><div class="so-ul"></div><canvas id="hw-pad" aria-label="Area untuk menulis hiragana dengan tangan"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Undo</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${w.k}</div><div class="hw-note">Contoh jawaban — perhatikan bentuk tulisanmu, lalu nilai sendiri.</div></div><div class="hw-note">Gunakan satu jari atau mouse. Layar sentuh tidak akan ikut scroll saat menggambar.</div></div>
+      <div class="hw-wrap"><div class="hw-top"><span>✍️ Area menulis</span><span id="hw-count">0 goresan</span></div><div class="hw-stage"><div class="so-ul"></div><canvas id="hw-pad" aria-label="Area untuk menulis hiragana dengan tangan"></canvas></div><div class="hw-tools"><button class="btn alt" id="hw-undo">↶ Batal</button><button class="btn alt" id="hw-clear">🧹 Hapus</button><button class="btn alt" id="hw-show">👁 Lihat contoh</button><button class="btn alt" id="hw-replay" hidden>🔁 Ulangi animasi</button></div><div id="hw-ref" hidden><div class="hw-answer">${w.k}</div><div class="hw-note">Contoh jawaban — perhatikan bentuk tulisanmu, lalu nilai sendiri.</div></div><div class="hw-note">Gunakan satu jari atau mouse. Layar sentuh tidak akan ikut scroll saat menggambar.</div></div>
       <div class="tmsg" id="msg"></div><div class="row hw-ctl" id="ctl" style="justify-content:center"><button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="hn">💡 Petunjuk</button><button class="btn alt" id="gv">🏳️ Menyerah</button></div><div id="fb"></div></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn alt" id="bk">Keluar</button></div></div>`;
     soWatch(A,w.k);const canvas=A.querySelector('#hw-pad'),ctx=canvas.getContext('2d'),msg=A.querySelector('#msg'),checkBtn=A.querySelector('#sb');
     A.querySelector('#bk').onclick=back;
@@ -4298,7 +4299,7 @@ function hgame(pool,title,back,mode){
     A.querySelector('#hw-undo').onclick=()=>{strokes.pop();redraw();checkBtn.disabled=!strokes.length;A.querySelector('#hw-count').textContent=strokes.length+' goresan'};
     A.querySelector('#hw-show').onclick=()=>{shown=!shown;A.querySelector('#hw-ref').hidden=!shown;A.querySelector('#hw-show').textContent=shown?'🙈 Sembunyikan contoh':'👁 Lihat contoh'};
     const hint=()=>{msg.style.color='var(--mu)';msg.textContent=`Petunjuk: ${[...w.k].length} karakter, dimulai dengan “${w.k[0]}”. Coba tulis dari ingatan dulu.`};
-    const finish=ok=>{A.querySelector('#ctl').style.display='none';if(ok){c++;q.shift()}else{miss.add(w.k);q.push(q.shift())}msg.textContent='';A.querySelector('#fb').innerHTML=`<div class="tans"><b style="color:${ok?'var(--ok)':'var(--mu)'}">${ok?'Dinilai benar! ✅':'Perlu latihan lagi'}</b><div class="jp">${w.k}</div><b>${w.r}</b><div>${w.m}</div></div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;sayW(w.k);const nx=A.querySelector('#nx');nx.onclick=go;nx.focus()};
+    const finish=ok=>{A.querySelector('#ctl').style.display='none';if(ok){c++;q.shift()}else{miss.add(w.k);q.push(q.shift())}msg.textContent='';A.querySelector('#fb').innerHTML=`<div class="tans"><b style="color:${ok?'var(--ok)':'var(--mu)'}">${ok?'Benar! ✅':'Perlu latihan lagi'}</b><div class="jp">${w.k}</div><b>${w.r}</b><div>${w.m}</div></div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;sayW(w.k);const nx=A.querySelector('#nx');nx.onclick=go;nx.focus()};
     checkBtn.onclick=()=>{if(!strokes.length)return;A.querySelector('#hw-ref').hidden=false;shown=true;A.querySelector('.hw-stage').scrollIntoView({block:'nearest',behavior:'smooth'});A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.style.color='var(--mu)';msg.textContent='Bandingkan tulisanmu dengan contoh. Penilaian bentuk tulisan dilakukan olehmu, bukan otomatis oleh aplikasi.';A.querySelector('#ctl').innerHTML='<button class="btn" id="hw-yes">✅ Sudah benar</button><button class="btn alt" id="hw-no">↻ Coba lagi</button>';A.querySelector('#hw-yes').onclick=()=>finish(true);A.querySelector('#hw-no').onclick=()=>{x++;tr++;miss.add(w.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="hn">💡 Petunjuk</button><button class="btn alt" id="gv">🏳️ Menyerah</button>';A.querySelector('#sb').disabled=true;A.querySelector('#sb').onclick=checkBtn.onclick;A.querySelector('#hn').onclick=hint;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Silakan tulis ulang. Semangat!';};};
     A.querySelector('#hn').onclick=hint;A.querySelector('#gv').onclick=()=>finish(false);
     requestAnimationFrame(setup);
@@ -4360,7 +4361,7 @@ const wkK=()=>key(-((new Date().getDay()+6)%7));
 const wkS=()=>{const p=S(),k=wkK();if(!p.wk||p.wk.k!==k){p.wk={k,mn:0,mnc:{},done:{}};save()}if(!p.wk.mnc)p.wk.mnc={};return p.wk};
 const wkMn=(i,pct)=>{if(!(pct>=80))return;const w=wkS();if(w.mnc[i])return;w.mnc[i]=1;w.mn++;save();wkCheck()};
 const WM=()=>[['⛩️','Lulus 2 bab Minna (nilai ≥80%)',wkS().mn,2,'mn']]; const wkCheck=()=>{const w=wkS(),p=S();let nw=[];WM().forEach(m=>{if(m[2]>=m[3]&&!w.done[m[4]]){w.done[m[4]]=1;p.xp+=(m[4]==='mn'?60:25);nw.push(m[1])}});if(nw.length){let b='';if(w.done.mn&&!w.all){w.all=1;if(p.fz<5){p.fz++;b=' + ❄️ pembeku streak'}}save();toast('🎯 Misi selesai: <b>'+nw.join(', ')+'</b><br>+60 XP'+b,'big');chime();pill()}};
-const wkPace=()=>{const w=wkS(),wd=(new Date().getDay()+6)%7,dl=7-wd,need=w.mn>=2?0:(wd>=5?2-w.mn:(wd>=2&&w.mn<1?1:0)),pace=w.mn>=2?'🎉 Target 2 bab Minna minggu ini tercapai!':(need?`⚠️ Kamu tertinggal: butuh ${2-w.mn} bab lagi, sisa ${dl} hari. Ambil Ujian Akhir Bab sekarang.`:`🎯 Target: 2 bab Minna per minggu. Sudah ${w.mn}/2, sisa ${dl} hari.`);return `<div class="wmc"><div class="wm-pace ${need?'warn':w.mn>=2?'ok':''}">${pace}</div><div class="pbar"><i style="width:${Math.min(w.mn,2)*50}%"></i></div></div>`};
+const wkPace=()=>{const w=wkS(),wd=(new Date().getDay()+6)%7,dl=7-wd,need=w.mn>=2?0:(wd>=5?2-w.mn:(wd>=2&&w.mn<1?1:0)),pace=w.mn>=2?'🎉 Target 2 bab Minna minggu ini tercapai!':(need?`⚠️ Masih kurang ${2-w.mn} bab lagi, sisa ${dl} hari. Kerjakan Ujian Akhir Bab sekarang, yuk.`:`🎯 Target: 2 bab Minna per minggu. Sudah ${w.mn}/2, sisa ${dl} hari.`);return `<div class="wmc"><div class="wm-pace ${need?'warn':w.mn>=2?'ok':''}">${pace}</div><div class="pbar"><i style="width:${Math.min(w.mn,2)*50}%"></i></div></div>`};
 {const cs=document.createElement('style');cs.textContent='.wm{margin-bottom:10px}.wm.ok .pbar i{background:var(--ok)}.pg-card{border-radius:18px;box-shadow:var(--sh);border:1px solid var(--bd);background:var(--card)}.pg-t{letter-spacing:.2px;display:flex;align-items:center;gap:8px}.pg-t::after{content:\'\';flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}.pg-h{font-size:.95rem}.pbar{height:10px;border-radius:99px;overflow:hidden}.pbar i{border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}.wmc .wm{padding:10px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--card)}.wmc .wm.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}.wm-pace{padding:10px 12px;border-radius:14px;margin-bottom:10px;font-weight:600;font-size:.9rem;background:var(--ac2);color:var(--tx)}.wm-pace.warn{background:color-mix(in srgb,#e8590c 16%,var(--card));border:1px solid #e8590c}.wm-pace.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));border:1px solid var(--ok)}.pgb{border-radius:16px;transition:transform .15s,box-shadow .15s}.pgb:active{transform:scale(.97)}.pgb.main{box-shadow:0 6px 18px var(--glow,#0003)}html[data-rm="1"] .pbar i,html[data-rm="1"] .pgb{transition:none}.pg-set{gap:12px}.pg-set>label{padding:10px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);justify-content:space-between;gap:10px}.pg-set>label select,.pg-set>label input[type=time]{border-radius:10px}.pg-set>small{color:var(--mu);padding:0 6px;line-height:1.45}.pg-set .btn{border-radius:14px}.pg-set h3.pg-t{margin-top:16px}';document.head.appendChild(cs)}
 
 /* dashboard */
@@ -4491,7 +4492,7 @@ q=shf(due.slice(0,15).concat(nw.slice(0,6))).map(function(w){return{w:w,need:1,f
 hard=0;if(opt&&opt.sal){hard=1;q=shf(P.wr||[]).slice(0,20).map(function(e){var x=JSON.parse(JSON.stringify(e.x));if(x.o)x.o=shf(x.o);if(x.ch)x.ch=shf(x.ch);return{hq:x,c:e.c}})}
 else if(city>=0){var hq=hardQ(city,boss,opt&&opt.mm);if(hq&&hq.length){hard=1;q=hq.map(function(z){return{hq:z}})}}
 combo=0;total=q.length;qMax=Math.max(total,1);okc=0;wr=0;lim=boss?Math.min(12,Math.max(5,Math.ceil(total*.25))):0}
-function open(opt){if(!ens())return;paused=0;cur=opt||null;lab();build(cur);ov.classList.toggle('nor',!G().rom);ov.classList.add('on');if(hard&&!(cur&&cur.sal))note(boss?'Ujian Akhir Bab '+(city+1)+': '+total+' soal. Belum lulus kalau salah '+lim+' kali.':total+' soal tata bahasa dan kosakata '+(cur&&cur.mm==2?'Bab 1–':'Bab ')+(city+1)+'');if(hard&&!boss&&!(cur&&cur.sal)&&q.length&&qwIntro())return;next()}
+function open(opt){if(!ens())return;paused=0;cur=opt||null;lab();build(cur);ov.classList.toggle('nor',!G().rom);ov.classList.add('on');if(hard&&!(cur&&cur.sal))note(boss?'Ujian Akhir Bab '+(city+1)+': '+total+' soal. Ujiannya berhenti kalau kamu salah '+lim+' kali.':total+' soal dari '+(cur&&cur.mm==2?'Bab 1–':'Bab ')+(city+1)+'');if(hard&&!boss&&!(cur&&cur.sal)&&q.length&&qwIntro())return;next()}
 function close(){paused=0;ov.classList.remove('on');window.speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();lab();if(document.getElementById('v-peta')&&!document.getElementById('v-peta').hidden)render();try{window.__mnRe&&window.__mnRe()}catch(e){}if(window.harianRefresh)window.harianRefresh()}
 btn.onclick=function(){if(paused){paused=0;ov.classList.add('on');lab();next();return}open()};
 function study(ch){paused=1;ov.classList.remove('on');try{window.speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel()}catch(e){}lab();var nv=document.querySelector('#nav button[data-t=minna]');if(nv)nv.click();if(window.minnaOpen)window.minnaOpen(ch);window.scrollTo(0,0)}
@@ -4499,7 +4500,7 @@ function pct(){if(q.length>qMax)qMax=q.length;return Math.max(0,Math.min(100,Mat
 function info(){return 'Sisa '+q.length+(lim?' · Salah '+wr+'/'+lim:'')}
 function head(){return '<div class="ulh"><button style="border:0;background:none;color:var(--mu);font-size:1rem;cursor:pointer" id="ulx">✕ Tutup</button><button type="button" class="ulrm" aria-label="Tampilkan atau sembunyikan romaji">'+(G().rom?'🙈 Romaji':'👁 Romaji')+'</button><span id="uli">'+info()+'</span></div><div class="ulp" role="progressbar" aria-label="Kemajuan ronde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct()+'"><i style="width:'+pct()+'%"></i></div>'}
 function setBar(){var p=pct(),b=ov.querySelector('.ulp'),t=ov.querySelector('#uli');if(b){b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',p)}if(t)t.textContent=info()}
-function empty(){ov.innerHTML=head()+'<div class="ulc"><h2>Belum ada soal</h2><p class="ulr">Tidak ada kata yang perlu diulas. Pelajari bab baru atau kembali nanti.</p></div>';ov.querySelector('#ulx').onclick=close}
+function empty(){ov.innerHTML=head()+'<div class="ulc"><h2>Belum ada soal</h2><p class="ulr">Belum ada kata yang perlu diulang. Pelajari bab baru dulu, atau balik lagi nanti.</p></div>';ov.querySelector('#ulx').onclick=close}
 function salBtn(){var n=(P.wr||[]).length;return n&&wr?'<button id="ulr" style="margin-top:8px">Ulangi yang salah ('+n+')</button>':''}
 function salBind(){var b=ov.querySelector('#ulr');if(b)b.onclick=function(){open({sal:1})}}
 function win(){var g=G(),sal=!!(cur&&cur.sal),left=(P.wr||[]).length,tt=okc+wr,pp=tt?Math.round(okc*100/tt):100,x=15,lt='';
@@ -4510,11 +4511,11 @@ addX(x);snd(boss?'boss':'win');save();
 ov.innerHTML=head()+'<div class="ulc"><h2>'+(boss?'Lulus!':'Selesai!')+'</h2><ul class="rpsum">'+lt+'<li>Benar <b>'+okc+'</b>, salah <b>'+wr+'</b></li><li>Bonus: +'+x+' XP</li></ul>'+(sal?(left?'<button id="uls">Lanjut ulangi</button>':''):'<button id="uls">'+(boss?'Ulangi ujian':'Satu ronde lagi')+'</button>'+salBtn())+(boss&&city<nb()-1?'<button id="ulp" style="margin-top:8px">Lanjut ke Bab '+(city+2)+'</button>':'')+'</div>';
 ov.querySelector('#ulx').onclick=close;var us=ov.querySelector('#uls');if(us)us.onclick=function(){open(cur)};salBind();
 var pb=ov.querySelector('#ulp');if(pb)pb.onclick=function(){var n=city+1;close();study(n);paused=0;lab()}}
-function lose(){snd('lose');save();ov.innerHTML=head()+'<div class="ulc"><h2>Belum lulus</h2><p>Sisa '+q.length+' soal lagi. Progres belajarmu tidak hilang.</p><p class="ulr">Benar '+okc+', salah '+wr+'</p><button id="uls">Coba lagi</button>'+salBtn()+'<button id="ulsw" style="margin-top:8px">📖 Pelajari Bab '+(city+1)+'</button></div>';
+function lose(){snd('lose');save();ov.innerHTML=head()+'<div class="ulc"><h2>Belum lulus</h2><p>Sisa '+q.length+' soal lagi. Hasil belajarmu tetap tersimpan.</p><p class="ulr">Benar '+okc+', salah '+wr+'</p><button id="uls">Coba lagi</button>'+salBtn()+'<button id="ulsw" style="margin-top:8px">📖 Pelajari Bab '+(city+1)+'</button></div>';
 ov.querySelector('#ulx').onclick=close;ov.querySelector('#uls').onclick=function(){open(cur)};salBind();ov.querySelector('#ulsw').onclick=function(){var n=city;close();study(n);paused=0;lab()}}
 function hro(t){try{t=String(t||'').replace(/<[^>]*>/g,'').replace(/[＿_]+/g,' ___ ');if(!/[\u3040-\u30ff]/.test(t))return '';return t.split(/[\s\u3000]+/).map(function(p){if(p=='は')return 'wa';if(p=='を')return 'o';if(p=='へ')return 'e';return p.replace(/[\u3040-\u30ff]+/g,function(z){return toRomaji(z)||z})}).join(' ').replace(/。/g,'.').replace(/、/g,',').replace(/？/g,'?').trim()}catch(e){return ''}}
 function hroOK(x){try{if(x.k!='mc')return 0;var r=hro(hqv(x).m);if(!r)return 0;var n=gen().nr;return !(x.o||[]).some(function(o){return n(o)==n(r)||n(o)==n(hro(o))&&/^[\x00-\x7f]+$/.test(o)&&/[\u3040-\u30ff]/.test(hqv(x).m)&&n(r).indexOf(n(o))>=0})}catch(e){return 0}}
-function hqv(x){var bl=x.st.indexOf('＿')>=0;return{l:x.k=='ord'?x.st:(bl?'Lengkapi bagian yang kosong':(x.sb||'')),m:(x.k=='ord'?(x.sb||x.st):x.st).replace(/＿＿/g,'<span class="hqb2">＿＿</span>'),h:(bl&&x.k!='ord')?(x.sb||''):''}}
+function hqv(x){var bl=x.st.indexOf('＿')>=0;return{l:x.k=='ord'?x.st:(bl?'Isi bagian yang kosong':(x.sb||'')),m:(x.k=='ord'?(x.sb||x.st):x.st).replace(/＿＿/g,'<span class="hqb2">＿＿</span>'),h:(bl&&x.k!='ord')?(x.sb||''):''}}
 var st3=document.createElement('style');st3.textContent='.hqs{font-size:1.5rem;line-height:1.6;font-weight:800;margin:8px 0}.hqsl{min-height:44px;border-bottom:1.5px dashed var(--bd);padding:6px 0;font-size:1.3rem;margin-bottom:8px}.hqr{display:flex;gap:8px;margin-top:10px}.hqr button,#hqb>button{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:12px;font-size:1rem;cursor:pointer}.hqi{width:100%;font:inherit;font-size:1.2rem;padding:10px 12px;margin-bottom:8px;border-radius:12px;border:1.5px dashed var(--bd);background:transparent;color:var(--tx)}#hqb.uld button:disabled{opacity:.75}.hqsl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px}.hqsl .hqph{color:var(--mu);font-size:.9rem;font-weight:400}.hqsl .hqc{position:relative;border:2px solid var(--ac);background:var(--ac2);color:var(--tx);border-radius:12px;padding:6px 12px 6px 28px;font:inherit;font-size:1.15rem;font-weight:700;cursor:pointer}.hqsl .hqc i{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-style:normal;font-size:.7rem;background:var(--ac);color:var(--onac,#fff);border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center}.uld button.used{opacity:.45;border-style:dashed}.uld button.used::after{content:"✓ urutan " attr(data-n);display:block;margin-top:2px;font-size:.68rem;font-weight:700}';document.head.appendChild(st3);var st4=document.createElement('style');st4.textContent='#ulo{height:100dvh;overscroll-behavior:contain}#ulo.hqm{padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))}#ulo.hqm .ulh{font-size:.8rem}#ulo.hqm .hqs{font-size:clamp(1.05rem,4.6vw,1.5rem);margin:4px 0}#ulo.hqm .ulr{min-height:0;font-size:.85rem}#ulo.hqm .uld{gap:7px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}#ulo.hqm .uld button{padding:10px 8px;font-size:clamp(.9rem,3.8vw,1.05rem);min-height:44px}#ulo.hqm .ulf{position:sticky;bottom:0;z-index:5;background:var(--bg);margin-top:8px;padding:6px 0;min-height:0;max-height:40dvh;overflow:auto;border-top:1px solid var(--bd);font-size:.9rem}#ulo.hqm .ulf:empty{display:none}#ulo.hqm .ulc>button.ulst{display:inline-block;width:auto;margin:8px 4px 0;padding:7px 12px;font-size:.82rem}@media (max-height:520px) and (orientation:landscape){#ulo.hqm{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:center;column-gap:14px}#ulo.hqm .ulh{flex:1 1 100%;max-width:none}#ulo.hqm .ulc{flex:1 1 52%;max-width:520px}}';document.head.appendChild(st4);var st5=document.createElement('style');st5.textContent='.hql{display:inline-block;margin:6px 0 4px;padding:3px 12px;border-radius:99px;background:var(--ac2);color:var(--tx);font-size:.85rem;font-weight:700}#ulo .hqs,#ulo.hqm .hqs{font-family:var(--font-kana);font-size:clamp(1.25rem,5.4vw,1.7rem);font-weight:600;line-height:1.75;letter-spacing:.03em;word-spacing:.18em;padding:10px;margin:4px 0;background:var(--card);border:1px solid var(--bd);border-radius:14px;color:var(--tx)}.hqb2{color:var(--ac);border-bottom:3px solid var(--ac);padding:0 .3em;font-weight:800}.hqh{margin:8px 0 0;font-size:.98rem;line-height:1.5;color:var(--tx)}#ulo.hqm .uld button{font-size:clamp(1rem,4.2vw,1.15rem);line-height:1.5}';st5.textContent+='.hqro{margin:-2px 2px 6px;font-size:.95rem;color:var(--mu,#888);font-style:italic;line-height:1.4}.hqact{position:relative;z-index:8;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#ulo.hqm .hqact>button.ulst{display:inline-block;width:auto;margin:0;min-height:40px;padding:8px 14px;font-size:.88rem;touch-action:manipulation;pointer-events:auto;cursor:pointer}.hqn{margin-top:8px;border:0;background:var(--ac);color:var(--onac,#fff);border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;min-height:44px}';document.head.appendChild(st5);
 function gen(){if(!window.MNGEN){try{minna()}catch(e){}}return window.MNGEN}
 function dd(a){var s={};return a.filter(function(x){var k=x.k+x.st+(x.sb||'');if(s[k])return 0;s[k]=1;return 1})}
@@ -4569,7 +4570,7 @@ function qwMean(x){if(x.k!='mc'||x.au)return '';var m=String(x.ex||'').match(/^A
 function qwInit(it,x){it.hp=0;if(boss)return;qwWrap(ov.querySelector('.hqs'),x,0);var act=ov.querySelector('.hqact'),mk=function(t,f){var b=document.createElement('button');b.type='button';b.className='ulst qwa';b.textContent=t;b.onclick=function(){f(b)};act.appendChild(b)};
 var src=x.j=='G'?'':x.k=='ord'?x.ch.join(' '):x.k=='mc'&&qwJP(x.a)&&x.a.split(' ').length>2?x.o.join(' '):'';
 if(src)mk('💡 Arti kata',function(b){b.remove();var sn={},r=document.createElement('div');r.className='qwr';r.innerHTML='<small>Ketuk kata untuk melihat artinya:</small> ';qwT(src,0).forEach(function(z){if(!z.i||sn[z.w]||z.i.g&&x.k!='ord')return;sn[z.w]=1;var c=document.createElement('button');c.type='button';c.className='qw';c.textContent=z.w;c.onclick=function(){qwShow(z.w,z.i,0)};r.appendChild(c)});act.insertAdjacentElement('beforebegin',r)});
-var mn=qwMean(x);if(mn&&!it.nh)mk('💡 Arti kalimat',function(b){b.remove();it.hp=1;qwPanel('Artinya: <b>'+escv(mn)+'</b><small>Soal ini akan muncul sekali lagi tanpa bantuan ini.</small>')})}
+var mn=qwMean(x);if(mn&&!it.nh)mk('💡 Arti kalimat',function(b){b.remove();it.hp=1;qwPanel('Artinya: <b>'+escv(mn)+'</b><small>Nanti soal ini muncul sekali lagi tanpa bantuan.</small>')})}
 function qwDone(x){ov.querySelectorAll('.qwp,.qwr,.qwa').forEach(function(e){e.remove()});var s=ov.querySelector('.hqs');s.innerHTML=hqv(x).m;qwWrap(s,x,1);var h=qwBongkar(x);if(h){var a=ov.querySelector('.hqh')||s;a.insertAdjacentHTML('afterend',h)}}
 /* pemanasan: 5-8 kata dari soal ronde ini; kata yang pernah diketuk dan yang belum dihafal didahulukan */
 function qwWarm(){var c={},o=[],r=R(),pw=pwR(),hm=P.hfm||{},d=qwDic();q.forEach(function(it){var x=it.hq,t=qwFull(x)||(x.sb=='Artinya?'||x.k=='typ'?x.st:x.sb=='Kata Jepangnya?'?x.a:''),sn={};qwT(t,0).forEach(function(z){var i=z.i;if(!i||i.g||i.n||i.am||sn[i.b])return;sn[i.b]=1;if(!c[i.b]){c[i.b]={jp:i.b,r:d[i.b][0],a:d[i.b][1],n:0};o.push(c[i.b])}c[i.b].n++})});
@@ -4588,21 +4589,21 @@ var QBF={
 'で':['di / pakai / naik','dipakai setelah tempat melakukan sesuatu, alat, atau kendaraan.','えき で かいます','beli di stasiun'],
 'へ':['ke','dipakai setelah tempat tujuan. Dibaca e.','がっこう へ いきます','pergi ke sekolah'],
 'と':['dan / bareng','menyambung dua benda, atau dipakai setelah orang yang ikut. Setelah kata kerja bentuk kamus artinya kalau. Sebelum おもいます, yang disebut adalah isi pikirannya.','ともだち と いきます','pergi bareng teman'],
-'も':['juga','menggantikan は atau が saat hal yang sama berlaku juga.','ミラーさん も かいしゃいん です','Miller juga karyawan'],
-'の':['milik / dari','menghubungkan dua kata benda.','わたし の ほん','buku saya'],
-'や':['dan (antara lain)','menyebut beberapa contoh saja, daftarnya belum lengkap.','ほん や ペン','buku, pulpen, dan lain-lain'],
-'か':['apakah / atau','di akhir kalimat membuat pertanyaan.','がくせい です か','apakah pelajar?'],
+'も':['juga','dipakai kalau yang ini sama seperti yang tadi. は atau が-nya dilepas.','ミラーさん も かいしゃいん です','Miller juga karyawan'],
+'の':['milik / dari','menyambung dua kata benda.','わたし の ほん','buku saya'],
+'や':['dan (antara lain)','dipakai kalau yang disebut cuma sebagian.','ほん や ペン','buku, pulpen, dan lain-lain'],
+'か':['(tanya) / atau','ditaruh di akhir supaya kalimatnya jadi pertanyaan.','がくせい です か','kamu pelajar?'],
 'から':['dari / karena','dipakai setelah waktu atau tempat mulainya. Setelah alasan artinya karena.','くじ から はたらきます','bekerja dari jam 9'],
 'まで':['sampai','dipakai setelah waktu atau tempat selesainya.','ごじ まで はたらきます','bekerja sampai jam 5'],
 'より':['daripada','dipakai setelah yang kalah waktu dibandingkan.','バス より はやい です','lebih cepat daripada bus'],
-'ね':['ya, kan','meminta persetujuan lawan bicara.','あつい です ね','panas, ya'],
-'よ':['lho','memberi tahu hal yang belum diketahui lawan bicara.','おいしい です よ','enak, lho'],
+'ね':['ya, kan','mengajak orang setuju.','あつい です ね','panas, ya'],
+'よ':['lho','memberi tahu hal yang belum orang lain tahu.','おいしい です よ','enak, lho'],
 'だけ':['cuma','bilang jumlahnya atau bendanya cuma itu.','ひとつ だけ','cuma satu'],
 'です':['(penutup sopan)','menutup kalimat dengan sopan setelah kata benda atau kata sifat.','がくせい です','(saya) pelajar'],
-'ですか':['apakah …?','bentuk tanya dari です.','がくせい ですか','apakah pelajar?'],
+'ですか':['(tanya)','です + か, dipakai untuk bertanya.','がくせい ですか','kamu pelajar?'],
 'でした':['(penutup, sudah lewat)','です untuk hal yang sudah lewat, dipakai setelah kata benda dan kata sifat-na.','あめ でした','tadi hujan'],
 'だ':['(penutup santai)','bentuk santai dari です.','ひま だ','senggang'],
-'じゃ':['(bagian dari bukan)','dipakai bersama ありません untuk menyangkal.','せんせい じゃ ありません','bukan guru'],
+'じゃ':['(bagian dari bukan)','dipakai bareng ありません untuk bilang “bukan”.','せんせい じゃ ありません','bukan guru'],
 'じゃありません':['bukan / tidak','bilang “bukan / tidak” untuk kata benda dan kata sifat-na.','せんせい じゃ ありません','bukan guru'],
 'じゃありませんでした':['bukan / tidak (sudah lewat)','bilang “bukan / tidak” untuk kata benda dan kata sifat-na yang sudah lewat.','あめ じゃ ありませんでした','tadi tidak hujan'],
 'ます':['(melakukan)','akhiran kata kerja sopan untuk kebiasaan atau yang akan dilakukan.','たべます','makan'],
@@ -4622,33 +4623,33 @@ var QBF={
 'た':['(bentuk た)','bentuk biasa untuk yang sudah lewat, juga dipakai sebelum ことが あります.','たべた','sudah makan'],
 'ない':['tidak','akhiran “tidak” untuk bentuk biasa.','たべない','tidak makan'],
 'たい':['ingin','ditempel ke kata kerja tanpa ます.','たべたい です','ingin makan'],
-'たら':['kalau / setelah','menyatakan syarat.','あめ が ふったら','kalau hujan'],
+'たら':['kalau / setelah','untuk bilang “kalau begini” atau “setelah ini”.','あめ が ふったら','kalau hujan'],
 'ても':['walaupun / boleh','artinya walaupun. Dengan いいです artinya boleh.','あめ が ふっても','walaupun hujan'],
-'ては':['(untuk larangan)','dipakai bersama いけません untuk melarang.','すっては いけません','dilarang merokok'],
+'ては':['(untuk larangan)','dipakai bareng いけません untuk melarang.','すっては いけません','dilarang merokok'],
 'こと':['hal','mengubah kata kerja jadi kata benda, misalnya untuk できます (bisa) atau pengalaman.','ひく こと が できます','bisa memainkan'],
-'まえ':['depan / sebelum','menyatakan posisi di depan, atau waktu sebelum sesuatu.','ねる まえ に','sebelum tidur'],
+'まえ':['depan / sebelum','untuk posisi di depan, atau waktu sebelum sesuatu.','ねる まえ に','sebelum tidur'],
 'とき':['waktu / kalau lagi','bilang waktu sesuatu terjadi.','ひまな とき','kalau lagi senggang'],
-'ほう':['pihak / sisi','dipakai dalam ～の ほう が untuk yang lebih unggul.','やきゅう の ほう が すき です','lebih suka bisbol'],
+'ほう':['pihak / sisi','dipakai di ～の ほう が untuk yang lebih kamu pilih atau yang menang.','やきゅう の ほう が すき です','lebih suka bisbol'],
 'さん':['Pak / Bu / Kak','ditaruh setelah nama orang lain, tidak untuk diri sendiri.','ミラーさん','Pak Miller'],
-'これ':['ini','menunjuk benda dekat pembicara, berdiri sendiri.','これ は ほん です','ini buku'],
-'それ':['itu','menunjuk benda dekat lawan bicara, berdiri sendiri.','それ は ほん です','itu buku'],
-'あれ':['itu (jauh)','menunjuk benda yang jauh dari kalian berdua, berdiri sendiri.','あれ は ほん です','itu buku'],
-'この':['… ini','menunjuk benda dekat pembicara, harus diikuti kata benda.','この ほん','buku ini'],
-'その':['… itu','menunjuk benda dekat lawan bicara, harus diikuti kata benda.','その ほん','buku itu'],
-'あの':['… itu (jauh)','menunjuk benda yang jauh dari kalian berdua, harus diikuti kata benda.','あの ほん','buku itu'],
-'ここ':['di sini','menunjuk tempat pembicara.','ここ は えき です','di sini stasiun'],
-'そこ':['di situ','menunjuk tempat lawan bicara.','そこ は えき です','di situ stasiun'],
+'これ':['ini','menunjuk benda di dekatmu. Tidak diikuti kata benda.','これ は ほん です','ini buku'],
+'それ':['itu','menunjuk benda di dekat orang yang kamu ajak bicara. Tidak diikuti kata benda.','それ は ほん です','itu buku'],
+'あれ':['itu (jauh)','menunjuk benda yang jauh dari kalian berdua. Tidak diikuti kata benda.','あれ は ほん です','itu buku'],
+'この':['… ini','menunjuk benda di dekatmu. Harus diikuti kata benda.','この ほん','buku ini'],
+'その':['… itu','menunjuk benda di dekat orang yang kamu ajak bicara. Harus diikuti kata benda.','その ほん','buku itu'],
+'あの':['… itu (jauh)','menunjuk benda yang jauh dari kalian berdua. Harus diikuti kata benda.','あの ほん','buku itu'],
+'ここ':['di sini','menunjuk tempat kamu berada.','ここ は えき です','di sini stasiun'],
+'そこ':['di situ','menunjuk tempat orang yang kamu ajak bicara.','そこ は えき です','di situ stasiun'],
 'あそこ':['di sana','menunjuk tempat yang jauh dari kalian berdua.','あそこ は えき です','di sana stasiun'],
-'どれ':['yang mana','menanyakan satu dari tiga benda atau lebih, berdiri sendiri.','どれ ですか','yang mana?'],
-'どんな':['yang seperti apa','menanyakan sifat, harus diikuti kata benda.','どんな まち ですか','kota seperti apa?'],
-'どう':['bagaimana','menanyakan keadaan atau pendapat.','どう ですか','bagaimana?'],
+'どれ':['yang mana','untuk bertanya pilih yang mana dari tiga benda atau lebih.','どれ ですか','yang mana?'],
+'どんな':['yang seperti apa','untuk bertanya seperti apa. Harus diikuti kata benda.','どんな まち ですか','kota seperti apa?'],
+'どう':['bagaimana','untuk bertanya kabar atau pendapat.','どう ですか','bagaimana?'],
 'どちら':['yang mana (dari dua) / di mana','memilih satu dari dua, juga bentuk sopan どこ.','どちら が すき ですか','lebih suka yang mana?'],
 'あまり':['tidak terlalu','selalu diikuti bentuk tidak.','あまり たかくない です','tidak terlalu mahal'],
 'ぜんぜん':['sama sekali tidak','selalu diikuti bentuk tidak.','ぜんぜん わかりません','sama sekali tidak mengerti'],
 'とても':['sangat','dipakai sebelum kata sifat.','とても たかい です','sangat mahal'],
 'よく':['betul-betul / sering','dipakai sebelum kata kerja.','よく わかります','mengerti betul'],
-'なりません':['(bagian dari harus)','dipakai dalam ～なければ なりません untuk keharusan.','のまなければ なりません','harus minum'],
-'いけません':['tidak boleh','dipakai dalam ～ては いけません untuk larangan.','すっては いけません','dilarang merokok'],
+'なりません':['(bagian dari harus)','dipakai di ～なければ なりません untuk bilang “harus”.','のまなければ なりません','harus minum'],
+'いけません':['tidak boleh','dipakai di ～ては いけません untuk melarang.','すっては いけません','dilarang merokok'],
 'ください':['tolong / minta','setelah を artinya minta; setelah bentuk て artinya tolong.','かいて ください','tolong tulis']
 };
 var QBP={
@@ -4672,31 +4673,31 @@ var QBP={
 'へ|を':'へ untuk tempat yang dituju, を untuk benda yang dimakan, dibeli, dan sebagainya.',
 'へ|と':'へ untuk tempat yang dituju, と untuk orang yang ikut.',
 'と|や':'Dua-duanya artinya “dan”. と kalau semuanya disebut, や kalau cuma sebagian yang disebut.',
-'と|も':'と artinya “dan” atau “bersama”, も artinya “juga”.',
-'と|の':'と menjajarkan dua benda (“A dan B”), の membuat yang pertama menerangkan yang kedua (“B milik A”).',
+'と|も':'と artinya “dan” atau “bareng”, も artinya “juga”.',
+'と|の':'と artinya “dan” (A と B = A dan B). の artinya “punya” (A の B = B punya A).',
 'から|まで':'から waktu atau tempat mulai, まで waktu atau tempat selesai.',
-'から|より':'から untuk waktu atau tempat mulai, より dipakai untuk membandingkan.',
-'まで|より':'まで untuk waktu atau tempat selesai, より dipakai untuk membandingkan.',
+'から|より':'から untuk waktu atau tempat mulai, より untuk membandingkan.',
+'まで|より':'まで untuk waktu atau tempat selesai, より untuk membandingkan.',
 'な|い':'Kata sifat-na pakai な sebelum kata benda. Kata sifat-i langsung ditempel dengan い.',
 'な|の':'な menyambung kata sifat-na ke kata benda, の menyambung kata benda ke kata benda.',
 'い|く':'い dipakai sebelum です atau kata benda, く dipakai sebelum ない, なります, atau kata kerja.',
 'です|でした':'です untuk sekarang, でした untuk yang sudah lewat.',
-'です|だ':'Artinya sama. です sopan, だ akrab.',
+'です|だ':'Artinya sama. です sopan, だ santai.',
 'でした|かったです':'でした untuk kata benda dan kata sifat-na, かったです untuk kata sifat-i.',
 'たら|ても':'たら artinya kalau, ても artinya walaupun.',
 'ても|ては':'～ても いいです artinya boleh, ～ては いけません artinya dilarang.',
-'これ|この':'これ berdiri sendiri, この harus diikuti kata benda.',
-'それ|その':'それ berdiri sendiri, その harus diikuti kata benda.',
-'あれ|あの':'あれ berdiri sendiri, あの harus diikuti kata benda.',
+'これ|この':'これ dipakai sendirian, この harus diikuti kata benda.',
+'それ|その':'それ dipakai sendirian, その harus diikuti kata benda.',
+'あれ|あの':'あれ dipakai sendirian, あの harus diikuti kata benda.',
 'これ|ここ':'これ menunjuk benda, ここ menunjuk tempat.',
 'あれ|あそこ':'あれ menunjuk benda, あそこ menunjuk tempat.',
-'これ|それ':'これ dekat pembicara, それ dekat lawan bicara.',
-'これ|どれ':'これ menunjuk benda, どれ menanyakan benda yang mana.',
-'ここ|あそこ':'ここ tempat pembicara, あそこ jauh dari kalian berdua.',
-'そこ|あそこ':'そこ dekat lawan bicara, あそこ jauh dari kalian berdua.',
-'ここ|そこ':'ここ tempat pembicara, そこ tempat lawan bicara.',
-'どんな|どう':'どんな harus diikuti kata benda, どう berdiri sendiri.',
-'どんな|どれ':'どんな menanyakan sifatnya, どれ menanyakan yang mana.',
+'これ|それ':'これ untuk benda di dekatmu, それ untuk benda di dekat orang yang kamu ajak bicara.',
+'これ|どれ':'これ menunjuk benda, どれ bertanya benda yang mana.',
+'ここ|あそこ':'ここ tempat kamu berada, あそこ jauh dari kalian berdua.',
+'そこ|あそこ':'そこ di dekat orang yang kamu ajak bicara, あそこ jauh dari kalian berdua.',
+'ここ|そこ':'ここ tempat kamu berada, そこ tempat orang yang kamu ajak bicara.',
+'どんな|どう':'どんな harus diikuti kata benda, どう tidak.',
+'どんな|どれ':'どんな bertanya seperti apa, どれ bertanya yang mana.',
 'とても|あまり':'とても dipakai di kalimat biasa, あまり harus diikuti bentuk tidak.',
 'とても|ぜんぜん':'とても dipakai di kalimat biasa, ぜんぜん harus diikuti bentuk tidak.',
 'よく|あまり':'よく dipakai di kalimat biasa, あまり harus diikuti bentuk tidak.',
@@ -4705,19 +4706,19 @@ var QBP={
 'こと|まえ':'こと mengubah kata kerja jadi “hal”, まえ artinya sebelum.',
 'こと|とき':'こと mengubah kata kerja jadi “hal”, とき artinya “waktu ...”.',
 'まえ|とき':'まえ artinya sebelum, とき artinya “waktu ...”.',
-'いきます|きます':'いきます menjauh dari tempat pembicara (pergi), きます mendekat ke pembicara (datang).',
-'いきます|かえります':'いきます pergi ke suatu tempat, かえります kembali ke rumah atau tempat asal.',
-'きます|かえります':'きます datang ke tempat pembicara, かえります kembali ke rumah atau tempat asal.',
+'いきます|きます':'いきます = pergi ke tempat lain, きます = datang ke tempatmu.',
+'いきます|かえります':'いきます = pergi ke suatu tempat, かえります = pulang.',
+'きます|かえります':'きます = datang ke tempatmu, かえります = pulang.',
 'あります|います':'あります untuk benda mati dan tanaman, います untuk orang dan hewan.',
 'あげます|もらいます':'あげます artinya memberi, もらいます artinya menerima. Orangnya sama-sama pakai に.',
 'あげます|くれます':'あげます dari saya ke orang lain, くれます dari orang lain ke saya.',
-'もらいます|くれます':'Dua-duanya artinya saya dapat sesuatu. もらいます bercerita dari yang menerima, くれます dari yang memberi.',
+'もらいます|くれます':'Dua-duanya artinya saya dapat sesuatu. もらいます: yang disebut duluan si penerima. くれます: yang disebut duluan si pemberi.',
 'かります|かします':'かります meminjam dari orang, かします meminjamkan ke orang.',
 'ならいます|おしえます':'ならいます belajar dari orang, おしえます mengajar orang.',
 'おきます|ねます':'おきます bangun, ねます tidur.'
 };
 /* akhiran kata kerja (QBV) dan kata sifat-i (QBS): [pola, nama bentuk] */
-var QBV=[[/なければ(なりません|いけません)$/,'harus melakukan'],[/ませんでした$/,'tidak dilakukan, sudah lewat'],[/ませんか$/,'ajakan halus: mau … tidak?'],[/ましょうか$/,'tawaran: mau saya …? / ayo …?'],[/ましょう$/,'ajakan: ayo …'],[/ましたか$/,'pertanyaan tentang yang sudah lewat'],[/ますか$/,'pertanyaan tentang kebiasaan atau rencana'],[/ません$/,'tidak dilakukan, sekarang atau kebiasaan'],[/ました$/,'sudah dilakukan'],[/ます$/,'kebiasaan atau yang akan dilakukan'],[/なければ$/,'dipakai dalam ～なければ なりません (harus)'],[/ないで$/,'jangan / tanpa'],[/ない$/,'bentuk ない: tidak'],[/たい$/,'ingin melakukan'],[/[ただ]り$/,'bentuk ～たり: contoh beberapa kegiatan'],[/[ただ]ら$/,'bentuk ～たら: kalau / setelah'],[/[てで]も$/,'bentuk ～ても: walaupun / boleh'],[/[てで]$/,'bentuk て: penyambung, atau untuk ～て ください'],[/[ただ]$/,'bentuk た: lampau biasa'],[/[うくぐすつぬぶむる]$/,'bentuk kamus: gaya akrab, sekarang atau akan']],
+var QBV=[[/なければ(なりません|いけません)$/,'harus melakukan'],[/ませんでした$/,'tidak dilakukan, sudah lewat'],[/ませんか$/,'ajakan halus: mau … tidak?'],[/ましょうか$/,'tawaran: mau saya …? / ayo …?'],[/ましょう$/,'ajakan: ayo …'],[/ましたか$/,'bertanya soal yang sudah lewat'],[/ますか$/,'bertanya soal kebiasaan atau rencana'],[/ません$/,'tidak dilakukan, sekarang atau kebiasaan'],[/ました$/,'sudah dilakukan'],[/ます$/,'kebiasaan atau yang akan dilakukan'],[/なければ$/,'dipakai di ～なければ なりません (harus)'],[/ないで$/,'jangan / tanpa'],[/ない$/,'bentuk ない: tidak'],[/たい$/,'ingin melakukan'],[/[ただ]り$/,'bentuk ～たり: contoh beberapa kegiatan'],[/[ただ]ら$/,'bentuk ～たら: kalau / setelah'],[/[てで]も$/,'bentuk ～ても: walaupun / boleh'],[/[てで]$/,'bentuk て: penyambung, atau untuk ～て ください'],[/[ただ]$/,'bentuk た: sudah lewat, gaya santai'],[/[うくぐすつぬぶむる]$/,'bentuk kamus: gaya santai, sekarang atau nanti']],
 QBS=[[/くなかった(です)?$/,'tidak, sudah lewat'],[/くない(です)?$/,'tidak, sekarang'],[/かった(です)?$/,'sudah lewat'],[/くて$/,'penyambung: … dan …'],[/く$/,'sebelum kata kerja atau なります'],[/い(です)?$/,'bentuk biasa, sekarang']],
 /* kata bantu bilangan; じかん dan かげつ harus sebelum じ dan がつ */
 QBC=[[/しゅうかん$/,'lamanya dalam minggu'],[/じかん$/,'lamanya dalam jam'],[/かげつ$/,'lamanya dalam bulan'],[/ねん$/,'tahun'],[/がつ$/,'nama bulan'],[/まい$/,'menghitung benda tipis: kertas, tiket, baju'],[/だい$/,'menghitung mesin dan kendaraan'],[/さつ$/,'menghitung buku dan majalah'],[/にん$|^ひとり$|^ふたり$/,'menghitung orang'],[/さい$/,'umur'],[/(ほん|ぼん|ぽん)$/,'menghitung benda panjang: pulpen, botol'],[/かい$/,'menghitung berapa kali, atau lantai'],[/(ふん|ぷん)$/,'menit'],[/じ$/,'pukul'],[/つ$/,'menghitung benda umum']];
@@ -4734,19 +4735,19 @@ if(F){o.r=k=='は'?'wa':k=='を'?'o':k=='へ'?'e':o.r;o.a=F[0];o.f=F[1];o.e=F[2]
 if(!qwJP(k)){o.r='';o.a=k=='IMC'?'nama perusahaan':k=='Book'?'buku (bahasa Inggris)':'';return o}
 if(k=='き'){o.a='pohon';return o}
 i=qwL(k,0);if(!i&&/なければ(なりません|いけません)$/.test(k)&&(i=qwL(k.replace(/(なり|いけ)ません$/,''),0)))i.f=1;
-if(!i&&(m=k.match(/^(.+)(ですか|です|でした)$/))&&(i=qwL(m[1],0))){o.a=i.a;o.b=i.b;o.fm=qbForm(m[1],i.b)||(m[2]=='でした'?'sudah lewat':m[2]=='ですか'?'pertanyaan':'');o.f=o.fm;return o}
+if(!i&&(m=k.match(/^(.+)(ですか|です|でした)$/))&&(i=qwL(m[1],0))){o.a=i.a;o.b=i.b;o.fm=qbForm(m[1],i.b)||(m[2]=='でした'?'sudah lewat':m[2]=='ですか'?'bertanya':'');o.f=o.fm;return o}
 if(i){o.a=i.a;o.b=i.b;o.fm=qbForm(k,i.b);if(i.f)o.f=o.fm;if(QBN.test(k))QBC.some(function(c){if(c[0].test(k)){o.cn=c[1];if(/^(menghitung|lamanya)/.test(c[1]))o.f=c[1];return 1}});return o}
 var s=qwSeg(k);if(s.length>1&&s.every(function(z){return z.w.length>1||QBF[z.w]})){var p=s.map(function(z){return qwL(z.w,1)});if(p.every(Boolean)){o.a=p.map(function(z){return z.a}).join(' + ');var l=QBF[s[s.length-1].w];if(l)o.f=s[s.length-1].w+' '+l[1]}}
 return o}
 function qbPair(a,b){return QBP[a+'|'+b]||QBP[b+'|'+a]||''}
 /* qbD: kalimat pembeda antara pilihan p dan jawaban c (hasil qbW) */
 function qbD(p,c){var s=qbPair(qbK(p.w),qbK(c.w)),q=function(o){return '「'+o.w+'」'};if(s)return s;
-if(!p.a)return q(p)+' bukan bentuk yang dipakai di sini. Bentuk yang tepat '+q(c)+'.';
+if(!p.a)return q(p)+' tidak dipakai di sini. Yang benar '+q(c)+'.';
 if(p.b==c.b&&p.fm&&c.fm&&p.fm!=c.fm)return 'Katanya sama, bentuknya beda. '+q(p)+' = '+p.fm+'. '+q(c)+' = '+c.fm+'.';
 s=p.b!=c.b?qbPair(p.b,c.b):'';
-var ft=function(o){return o.f.split('. ')[0].replace(/\.$/,'')};if(!s&&p.g&&c.g)return q(p)+' '+ft(p)+'. '+q(c)+' '+ft(c)+', dan itu yang dibutuhkan di sini.';
-if(!s)s=p.cn&&c.cn&&p.cn!=c.cn?q(p)+' dipakai untuk '+p.cn+', '+q(c)+' untuk '+c.cn+'.':p.a==c.a?'Artinya mirip, tapi di kalimat ini yang dipakai '+q(c)+'.':q(p)+' artinya '+p.a+', '+(c.a?q(c)+' artinya '+c.a+'.':'sedangkan yang dibutuhkan '+q(c)+'.');
-if(p.fm&&c.fm&&p.fm!=c.fm)s+=' Bentuknya juga beda: '+p.fm+', dan '+c.fm+'.';return s}
+var ft=function(o){return o.f.split('. ')[0].replace(/\.$/,'')};if(!s&&p.g&&c.g)return q(p)+' '+ft(p)+'. Di sini yang cocok '+q(c)+': '+ft(c)+'.';
+if(!s)s=p.cn&&c.cn&&p.cn!=c.cn?q(p)+' dipakai untuk '+p.cn+', '+q(c)+' untuk '+c.cn+'.':p.a==c.a?'Artinya mirip, tapi di kalimat ini yang dipakai '+q(c)+'.':q(p)+' artinya '+p.a+', '+(c.a?q(c)+' artinya '+c.a+'.':'padahal yang cocok di sini '+q(c)+'.');
+if(p.fm&&c.fm&&p.fm!=c.fm&&p.b.slice(-1)==c.b.slice(-1))s+=' Bentuknya juga beda: '+q(p)+' = '+p.fm+', '+q(c)+' = '+c.fm+'.';return s}
 function qbRow(c,l,o){return '<div class="qbr '+c+'"><small>'+l+'</small><div><b>'+escv(o.w)+'</b>'+(o.r?' <i class="rmj">'+escv(o.r.replace(/([.,?])(?=[^\s.,?])/g,'$1 '))+'</i>':'')+(o.a?' = '+escv(o.a):'')+'</div>'+(o.k?'<div>Arti per kata: '+escv(o.k)+'</div>':'')+(o.f?'<div>Fungsi: '+escv(o.f)+'</div>':'')+(o.e?'<div class="qbe">Contoh: '+escv(o.e)+'</div>':'')+'</div>'}
 function qbBox(p,c,d){return '<div class="qbd">'+qbRow('no','✗ Pilihanmu',p)+qbRow('ok','✓ Jawaban benar',c)+(d?'<div class="qbx"><b>Bedanya</b><div>'+[].concat(d).map(function(t){return escv(t.replace(/\?\./g,'?'))}).join('<br>')+'</div></div>':'')+'</div>'}
 function qbTok(s){return String(s).replace(/(じゃ|では)\s+ありません/g,'$1ありません').replace(/^\s*[AB]:\s*/,'').split(/[\s\u3000、。？?]+/).filter(Boolean)}
@@ -4761,15 +4762,15 @@ function qbGloss(s){return qbTok(s).map(function(t){var o=qbW(t);return t+' = '+
 function qbSent(ps,cs,ap,ac){var M=qbMap();cs=M.f[qbK(cs)]||cs;var D=qbDiff(qbTok(ps),qbTok(cs)),p={w:ps,r:hro(ps),a:ap||M.j[qbK(ps)]||''},c={w:cs,r:hro(cs),a:ac||M.j[qbK(cs)]||''},d=[];if(!p.a)p.k=qbGloss(ps);
 if(!D.d.length)return '';if(D.d.length<=2&&D.s)D.d.forEach(function(z){if(z[0]&&z[1]){var a=qbW(z[0]),b=qbW(z[1]);d.push((D.d.length>1||a.g||b.g?'「'+z[0]+'」 dan 「'+z[1]+'」: ':'')+qbD(a,b))}
 else{var x=qbW(z[0]||z[1]);d.push('「'+x.w+'」'+(x.a?' ('+x.a+')':'')+(z[0]?' tidak ada di jawaban yang benar.':' belum ada di pilihanmu.'))}});
-else d.push('Isi kedua kalimat ini berbeda, bukan cuma beda satu kata. Cocokkan artinya dengan soal.');
+else d.push('Isi kedua kalimat ini beda jauh. Cocokkan artinya dengan soal.');
 return qbBox(p,c,d)}
 /* arti Indonesia yang tidak ada di data kalimat: tebak bentuk kata kerjanya dari kata tidak / kemarin / apakah */
 function qbIndo(o){var t=o.toLowerCase(),n=/\btidak\b/.test(t.replace(/^tidak,/,'')),l=/kemarin|tadi|\bsudah\b/.test(t),q=/^apakah|\?$/.test(t);return q&&!n?(l?'ましたか':'ますか'):q?(l?'ませんでしたか':'ませんか'):n?(l?'ませんでした':'ません'):l?'ました':'ます'}
-function qbFx(s){var r='';if(s=='ませんでしたか')return 'pertanyaan bentuk tidak, sudah lewat';if(s=='ませんか')return 'pertanyaan bentuk tidak';QBV.some(function(z){if(z[0].test(s)){r=z[1];return 1}});return r}
+function qbFx(s){var r='';if(s=='ませんでしたか')return 'bertanya “tidak …?”, sudah lewat';if(s=='ませんか')return 'bertanya “tidak …?”';QBV.some(function(z){if(z[0].test(s)){r=z[1];return 1}});return r}
 /* soal susun kata */
 function qbOrd(x,pk){var P0=pk.split(' '),d=[],ct=function(a){var o={};a.forEach(function(w){o[w]=(o[w]||0)+1});return o};
 if(/^Susun bentuk kata kerja/.test(x.st)){var j=P0.join(''),st=x.a.split(' ')[0],sf=P0[0]==st?j.slice(st.length):'',ok=/^(ます|ません|ました|ませんでした)$/.test(sf),cj=x.a.replace(/ /g,''),b=qbW(st+'ます');
-return qbBox({w:j,r:hro(j),a:ok?b.a:'',f:ok?qbFx(sf):'bentuk ini tidak ada'},{w:cj,r:hro(cj),a:b.a,f:qbFx(cj)},ok?'Katanya sama, akhirannya yang beda: ～'+sf+' dan ～'+cj.slice(st.length)+'.':'Mulai dari '+st+', lalu tempel akhirannya. ませんでした disusun dari ません + でした.')}
+return qbBox({w:j,r:hro(j),a:ok?b.a:'',f:ok?qbFx(sf):'bentuk ini tidak ada'},{w:cj,r:hro(cj),a:b.a,f:qbFx(cj)},ok?'Katanya sama, akhirannya yang beda: ～'+sf+' dan ～'+cj.slice(st.length)+'.':'Mulai dari '+st+', lalu tempel akhirannya. ませんでした = ません + でした.')}
 var tk=[],k,a=x.a,mp=P0.slice(),ma;/* token bisa memuat spasi (じゃ ありません): cocokkan dengan pilihan chip */
 var spl=function(s){var o=[],c=x.ch.slice().sort(function(u,v){return v.length-u.length}),g=1;while(s&&g){g=0;for(var n=0;n<c.length;n++)if(s==c[n]||s.indexOf(c[n]+' ')==0){o.push(c[n]);s=s.slice(c[n].length+1);g=1;break}}return s?null:o};
 mp=spl(pk)||P0;ma=spl(a)||a.split(' ');var cp=ct(mp),ca=ct(ma),ex=mp.filter(function(w){return !ca[w]}),ms=ma.filter(function(w){return (cp[w]||0)<ca[w]});
@@ -4777,8 +4778,8 @@ ex.forEach(function(w){var o=qbW(w);d.push('「'+w+'」'+(o.a?' artinya '+o.a:''
 ms.forEach(function(w){var o=qbW(w);d.push('「'+w+'」'+(o.a?' ('+o.a+')':'')+' belum kamu masukkan.')});
 if(!d.length){var pv=function(L,w){var o=[];L.forEach(function(z,n){if(z==w)o.push(n?L[n-1]:'')});return o.sort().join('|')};
 Object.keys(ca).forEach(function(w){if(ca[w]>1||!QBF[qbK(w)]||!/^(は|が|を|に|で|へ|と|も|の|や|から|まで|より)$/.test(w)||d.length>1)return;var u=pv(mp,w),v=pv(ma,w);if(u!=v&&v)d.push('「'+w+'」 '+QBF[w][1]+' Tempatnya setelah 「'+v+'」, '+(u?'bukan setelah 「'+u+'」.':'bukan di awal kalimat.'))});
-if(mp[mp.length-1]!=ma[ma.length-1])d.push('Kalimat ini ditutup dengan 「'+ma[ma.length-1]+'」, jadi kata itu paling akhir.');
-if(!d.length)d.push('Partikelmu sudah menempel di kata yang benar. Yang beda cuma urutannya. Ikuti urutan di buku.')}
+if(mp[mp.length-1]!=ma[ma.length-1])d.push('Taruh 「'+ma[ma.length-1]+'」 paling akhir.');
+if(!d.length)d.push('Semua katanya sudah benar, tinggal urutannya. Ikuti urutan di jawaban, ya.')}
 return qbBox({w:mp.join(' '),r:hro(mp.join(' '))},{w:ma.join(' '),r:hro(ma.join(' ')),a:x.sb},d)}
 /* soal huruf dari daftar "Ulangi yang salah" */
 function qbKana(x,o){var ka=/untuk bunyi ini/.test(x.sb),f=function(v,kt){var c=ka?byK(v):ALL.filter(function(z){return z.r==v})[0],k;if(!c)return null;k=ka?v:kt?toKata(c.k):c.k;return{w:k+' = '+c.r,r:'',a:'',f:'',e:'',h:hint(byK(k)||c)}},kt=/[\u30a1-\u30fa]/.test(x.st),p=f(o,kt),c=ka?f(x.a):{w:x.st+' = '+x.a,h:hint(byK(x.st)||{})};if(!p||!c)return '';
@@ -4788,17 +4789,17 @@ function qbHtml(x,o){try{o=String(o||'');if(!o)return '';var g=gen(),M=qbMap(),s
 if(/^Bunyinya\?|untuk bunyi ini/.test(sb))return qbKana(x,o);
 if(x.k=='ord')return qbOrd(x,o);
 if(x.k=='typ'){var jp='',n=g.nr(o),d0=qwDic();for(var k in d0)if(g.nr(d0[k][0])==n){jp=k;break}return jp&&jp!=x.st?qbBox(qbW(jp),qbW(x.st),qbD(qbW(jp),qbW(x.st))):''}
-if(/memakai pola yang mana/.test(sb)){p=g.pola(o);c=g.pola(a);if(!p||!c)return '';var r=function(t,z){return{w:t,r:'',a:'',f:z.d+(z.f?' Dipakai untuk '+z.f:''),e:z.s}};return qbBox(r(o,p),r(a,c),p.r&&c.r?['Rumus pilihanmu: '+p.r,'Rumus yang benar: '+c.r]:'')}
+if(/(mem|p)akai pola yang mana/.test(sb)){p=g.pola(o);c=g.pola(a);if(!p||!c)return '';var r=function(t,z){return{w:t,r:'',a:'',f:z.d+(z.f?' Dipakai untuk '+z.f:''),e:z.s}};return qbBox(r(o,p),r(a,c),p.r&&c.r?['Rumus pilihanmu: '+p.r,'Rumus yang benar: '+c.r]:'')}
 if(m=String(x.ex).match(/^🔎 Seharusnya 「(.+?)」/)){p=qbW(o);c=qbW(m[1]);var s=qbW(a);return qbBox({w:p.w,r:p.r,a:p.a,f:p.f||'bagian ini sudah cocok dengan artinya'},{w:a+' → '+m[1],a:'',f:'「'+a+'」 '+(s.f||s.a)+' 「'+m[1]+'」 '+(c.f||c.a)},'「'+p.w+'」 sudah benar di kalimat ini. Yang tertukar 「'+a+'」 dan 「'+m[1]+'」. '+qbPair(a,m[1]))}
 if(!qbJ(a)){if(/^(Benar|Salah)$/.test(a)||!qwJP(x.st)&&!x.au)return '';
 if(QBI[o]&&QBI[a])return qbSent(QBI[o],QBI[a],o,a);
 var src=x.au||x.st,one=qbTok(src).length<2;if(one&&!/[。？]/.test(src)){var w=M.v[o];c=qbW(src);c.a=a;if(!w)return qbBox({w:o},c,'');p=qbW(w);p.a=o;return qbBox(p,c,qbD(p,c))}
 if(M.i[o])return qbSent(M.i[o],src,o,a);
-if(/ま(す|せん|した|せんでした)か?[。？]?$/.test(qbTok(src).pop())){var f=qbIndo(o),t=qbTok(src).pop().match(/ま(?:せんでした|せん|した|す)か?$/)[0];return qbBox({w:o,f:f==t?'':'butuh akhiran ～'+f+' ('+qbFx(f)+')'},{w:a,f:'akhirannya ～'+t+' ('+qbFx(t)+')'},f!=t?'Lihat akhirannya: ～'+f+' untuk pilihanmu, ～'+t+' di soal.':'Bentuk kata kerjanya sama. Perhatikan kata lain di kalimatnya: '+qbGloss(src)+'.')}
+if(/ま(す|せん|した|せんでした)か?[。？]?$/.test(qbTok(src).pop())){var f=qbIndo(o),t=qbTok(src).pop().match(/ま(?:せんでした|せん|した|す)か?$/)[0];return qbBox({w:o,f:f==t?'':'harusnya pakai akhiran ～'+f+' ('+qbFx(f)+')'},{w:a,f:'akhirannya ～'+t+' ('+qbFx(t)+')'},f!=t?'Lihat akhirannya: ～'+f+' untuk pilihanmu, ～'+t+' di soal.':'Bentuk kata kerjanya sama. Perhatikan kata lain di kalimatnya: '+qbGloss(src)+'.')}
 return ''}
 if(/ \/ /.test(o)&&/ \/ /.test(a)){var A=o.split(' / '),B=a.split(' / '),d=[];A.forEach(function(z,n){if(z!=B[n])d.push('Bagian '+(n+1)+', 「'+z+'」 dan 「'+B[n]+'」: '+qbD(qbW(z),qbW(B[n])))});var j=function(L){return{w:L.join(' / '),r:L.map(hro).join(' / '),a:L.map(function(z){return qbW(z).a||'?'}).join(' / ')}};return qbBox(j(A),j(B),d)}
 if(qbTok(o).length>1||qbTok(a).length>1)return qbSent(o,a,'',/Pilih kalimat Jepang/.test(sb)?x.st:'');
-var ak=x.o.some(function(z){return /^(い|く|な|くない|くて|くなかった|ました)$/.test(z)});p=qbW(o,ak);c=qbW(a,ak);if(sb=='Kata Jepangnya?')c.a=x.st;if(!p.a)p.f='bentuk ini tidak dipakai di sini';return qbBox(p,c,qbD(p,c))}catch(e){return ''}}
+var ak=x.o.some(function(z){return /^(い|く|な|くない|くて|くなかった|ました)$/.test(z)});p=qbW(o,ak);c=qbW(a,ak);if(sb=='Kata Jepangnya?')c.a=x.st;if(!p.a)p.f='tidak dipakai di kalimat ini';return qbBox(p,c,qbD(p,c))}catch(e){return ''}}
 var st7=document.createElement('style');st7.textContent='#ulo.hqm .ulf:has(.qbd){max-height:56dvh;padding-bottom:0}#ulo .qbn{position:sticky;bottom:0;margin:0 -14px;padding:2px 14px 10px;background:var(--solid,var(--bg))}#ulo .qbd{display:grid;gap:6px;margin:4px 0 8px;text-align:left;font-size:.9rem;font-weight:400;line-height:1.45;color:var(--tx);overflow-wrap:anywhere}#ulo .qbr,#ulo .qbx{padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}#ulo .qbr.no{border-color:var(--no)}#ulo .qbr.ok{border-color:var(--ok)}#ulo .qbr small{display:block;font-size:.8rem;font-weight:700}#ulo .qbr.no small{color:var(--no)}#ulo .qbr.ok small{color:var(--ok)}#ulo .qbr b{font-size:1.1rem}#ulo .qbe{opacity:.85}#ulo .qbx{background:var(--ac2)}';document.head.appendChild(st7);
 /*BEDA-JAWABAN-END*/
 function hnext(){lock=0;lastPick='';if(lim&&wr>=lim){lose();return}if(!q.length){if(!total){empty();return}win();return}
@@ -4817,10 +4818,10 @@ else{inp=document.createElement('input');inp.className='hqi';inp.placeholder='ro
 }
 function btns(ch,go){return '<br><button id="uln" style="margin-top:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 18px;cursor:pointer">Lanjut ›</button> <button id="ulsw" style="margin-top:8px;border:1px solid var(--ac);background:transparent;color:var(--tx);border-radius:12px;padding:10px 18px;cursor:pointer">📖 Pelajari Bab '+(ch+1)+'</button>'}
 function hans(it,ok,x){var f=document.getElementById('ulf'),ro=hro(x.a),sal=!!(cur&&cur.sal),ci=it.c===undefined?city:it.c;combo=ok?combo+1:0;q.shift();if(!ok){it.bad=1;wrAdd(x,ci)}else if(it.hp)q.push({hq:x,c:it.c,nh:1,bad:it.bad});else if(sal&&!it.bad)wrDel(x);
-if(ok){okc++;addX(1+Math.floor(combo/5));snd('hit');setBar();save();f.innerHTML='✓ Benar!'+(ro?' <i class="rmj">'+ro+'</i>':'')+(it.hp?'<br><small>Soal ini muncul sekali lagi tanpa bantuan arti kalimat.</small>':'')+'<br><button class="hqn" id="uln">'+(q.length?'Lanjut ›':'Selesai ›')+'</button>';var nb1=f.querySelector('#uln');nb1.onclick=hnext;try{nb1.focus({preventScroll:true})}catch(e){}}
+if(ok){okc++;addX(1+Math.floor(combo/5));snd('hit');setBar();save();f.innerHTML='✓ Benar!'+(ro?' <i class="rmj">'+ro+'</i>':'')+(it.hp?'<br><small>Nanti soal ini muncul sekali lagi tanpa bantuan arti.</small>':'')+'<br><button class="hqn" id="uln">'+(q.length?'Lanjut ›':'Selesai ›')+'</button>';var nb1=f.querySelector('#uln');nb1.onclick=hnext;try{nb1.focus({preventScroll:true})}catch(e){}}
 else{wr++;q.splice(Math.min(4,q.length),0,it);setBar();save();
 var bd=qbHtml(x,lastPick);
-f.innerHTML=(bd||'✗ '+(lastPick?'Pilihanmu: <b>'+String(lastPick).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</b><br>':'')+'Jawaban benar: <b>'+x.a+'</b>'+(ro?' <i class="rmj">('+ro+')</i>':'')+'<br>')+'<small>'+(lim&&wr>=lim?'Batas salah ujian sudah habis.':'Soal ini akan diulang.')+'</small>'+(bd?'<div class="qbn">'+btns(ci).replace('<br>','')+'</div>':btns(ci));
+f.innerHTML=(bd||'✗ '+(lastPick?'Pilihanmu: <b>'+String(lastPick).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</b><br>':'')+'Jawaban benar: <b>'+x.a+'</b>'+(ro?' <i class="rmj">('+ro+')</i>':'')+'<br>')+'<small>'+(lim&&wr>=lim?'Jatah salahmu sudah habis.':'Soal ini nanti muncul lagi.')+'</small>'+(bd?'<div class="qbn">'+btns(ci).replace('<br>','')+'</div>':btns(ci));
 f.querySelector('#uln').onclick=hnext;var sw=f.querySelector('#ulsw');if(ci==null)sw.style.display='none';else sw.onclick=function(){study(ci)}}}
 function nrm(s){return String(s||'').toLowerCase().replace(/[āâ]/g,'a').replace(/[īî]/g,'i').replace(/[ūû]/g,'u').replace(/[ēê]/g,'e').replace(/[ōô]/g,'o').replace(/[^a-z\u3040-\u30ff]/g,'').replace(/ou|oo/g,'o').replace(/uu/g,'u').replace(/aa/g,'a').replace(/ii/g,'i').replace(/ee/g,'e')}
 var JCL=null;function jcl(){if(JCL)return JCL;JCL={};try{var g=gen();for(var k=0;k<=24;k++)g.CH(k).pats.forEach(function(p){p.S.forEach(function(s){s.t.forEach(function(z){if(z.c&&z.c!='x'&&!JCL[z.x])JCL[z.x]=z.c})})})}catch(e){}return JCL}
@@ -4845,7 +4846,7 @@ if(ok){okc++;addX(1+Math.floor(combo/5));snd('hit');it.need--;if(it.need>0)q.spl
 f.innerHTML='✓ Benar! '+w.jp+'<span class="rmj"> ('+w.ro+')</span> = '+w.id+'<br><button class="hqn" id="uln">'+(q.length?'Lanjut ›':'Selesai ›')+'</button>';f.querySelector('#uln').onclick=next}
 else{wr++;wrAdd({k:'mc',st:w.jp,sb:'Apa artinya?',a:w.id,o:[w.id].concat(dpool(w,3).map(function(z){return z.id}))},w.pw?null:w.ch);it.need=2;q.splice(Math.min(3,q.length),0,it);setBar();save();var cb=[].slice.call(ov.querySelectorAll('.uld button')).filter(function(b2){return ch[+b2.dataset.i]===w})[0];if(cb)cb.classList.add('ok');
 var z=ch[+bt.dataset.i],p1=z&&qbW(z.jp),c1=qbW(w.jp);if(z){p1.a=z.id;c1.a=w.id}
-f.innerHTML=(z?qbBox(p1,c1,qbD(p1,c1)):'✗ Jawaban: '+w.jp+'<span class="rmj"> ('+w.ro+')</span> = '+w.id+'<br>')+'<small>Soal ini akan muncul lagi sampai benar 2 kali.</small>'+btns(w.ch);
+f.innerHTML=(z?qbBox(p1,c1,qbD(p1,c1)):'✗ Jawaban: '+w.jp+'<span class="rmj"> ('+w.ro+')</span> = '+w.id+'<br>')+'<small>Kata ini nanti muncul lagi sampai kamu benar 2 kali.</small>'+btns(w.ch);
 f.querySelector('#uln').onclick=next;var sw=f.querySelector('#ulsw');if(w.pw)sw.style.display='none';else sw.onclick=function(){study(w.ch)}}}
 
 /* ===== Menu Latihan ===== */
@@ -5050,7 +5051,7 @@ function hfKeep(w){ses.s0[w.jp]=JSON.stringify(pwR()[w.jp])}
 function hfAgain(w){var S=pwR(),L=ses.s0;if(!ses.fr){hfKeep(w);Object.keys(L).forEach(function(k){S[k]=JSON.parse(L[k])});save()}
 ses.q=[];ses.all.forEach(function(it){if(it.nw&&!L[it.w.jp])ses.q.push(it);else(it.p?[it.w,it.p]:[it.w]).forEach(function(z){ses.q.push({w:z})})});ses.dn=0;ses.cb=0;ses.rs=1;hfShow()}
 /* mnemonik nyala/mati: kelas nomn di #ulo menyembunyikan cerita */
-function hfMnT(){return '💡 Mnemonik '+(hfDay().mo?'mati':'nyala')}
+function hfMnT(){return '💡 Cerita: '+(hfDay().mo?'mati':'nyala')}
 function hfMnFlip(){var h=hfDay();h.mo=h.mo?0:1;save();ov.classList.toggle('nomn',!!h.mo)}
 ov.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#hfm');if(!b)return;hfMnFlip();b.textContent=hfMnT();b.setAttribute('aria-pressed',!hfDay().mo)});
 function hfHead(){var p=Math.round(ses.dn*100/ses.tot);return '<div class="ulh"><button type="button" id="ulx">✕ Tutup</button><button type="button" id="hfm" class="hfk-h" aria-pressed="'+!hfDay().mo+'">'+hfMnT()+'</button><span>'+(ses.cb>2?'🔥 '+ses.cb+' beruntun':'Sisa '+(ses.tot-ses.dn))+'</span></div><div class="ulp" role="progressbar" aria-label="Kemajuan ronde" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><i style="width:'+p+'%"></i></div>'}
@@ -5079,7 +5080,7 @@ c.onpointerup=function(){if(x0==null)return;x0=null;if(Math.abs(dx)>80)go(dx>0?1
 function hfAns(it,g){var n=ses.fr?g:hfGrade(it.w,g,it.rv);if(!ses.cn[it.w.jp]){ses.cn[it.w.jp]=1;if(g)ses.ok++;else ses.no++}if(g){ses.cb++;addX(1);snd(ses.cb%5?'hit':'cmb')}else{hfAgain(it.w);return}
 if(n){ses.q.shift();ses.dn++}else hfPut(5);hfShow()}
 function hfEnd(){var s=ses,p=hfPlan(),t=s.ok+s.no;snd('win');addX(5);save();/* santai juga dihitung: tombolnya hanya ada kalau kartu hari ini habis (mis. pukul 00.00-04.00) */try{PRG.perfect('h')}catch(e){}
-ov.innerHTML=hfHead()+'<div class="ulc"><h2>Selesai!</h2><p class="ulr">'+(s.nw?s.nw+' kata baru masuk ingatan. ':'')+(t?'Langsung ingat '+s.ok+' dari '+t+'.':'')+'</p>'+(s.fr?'':'<p class="hfk-q">Jadwal ulangmu</p>'+hfBars())+'<div class="hfk-g"><button type="button" class="g1" id="hfz">Cukup untuk hari ini</button></div>'+(p.left&&!s.fr?'<div class="hfk-t"><button type="button" id="hfx">Tambah 5 kata baru</button></div>':'')+'</div>';
+ov.innerHTML=hfHead()+'<div class="ulc"><h2>Selesai!</h2><p class="ulr">'+(s.nw?s.nw+' kata baru sudah kamu pelajari. ':'')+(t?'Langsung ingat '+s.ok+' dari '+t+'.':'')+'</p>'+(s.fr?'':'<p class="hfk-q">Jadwal ulangmu</p>'+hfBars())+'<div class="hfk-g"><button type="button" class="g1" id="hfz">Cukup untuk hari ini</button></div>'+(p.left&&!s.fr?'<div class="hfk-t"><button type="button" id="hfx">Tambah 5 kata baru</button></div>':'')+'</div>';
 ov.querySelector('#ulx').onclick=ov.querySelector('#hfz').onclick=close;var b=ov.querySelector('#hfx');if(b)b.onclick=hfMore}
 function hfMore(){var h=hfDay();h.x=Math.max(0,(h.n||0)-h.c)+5;save();hfStart()}
 document.addEventListener('keydown',function(e){if(!ov.classList.contains('on')||/INPUT|TEXTAREA/.test(e.target.tagName))return;var b=ov.querySelector('.hfk-g [data-g="'+(+e.key-1)+'"]');if(b&&/^[123]$/.test(e.key))b.click()});
@@ -5088,7 +5089,7 @@ host.innerHTML='<section class="hm-b hfk"><div class="hm-h"><h3>Hafalan kata</h3
 +'<p class="hfn-l">'+(n?'<b>'+n+' kartu hari ini:</b> '+[p.due.length?p.due.length+' ulangan':'',p.nw.length?p.nw.length+' kata baru':''].filter(Boolean).join(' dan ')+'.':'<b>Beres untuk hari ini.</b> Kembali besok supaya makin nempel.')+'</p>'
 +'<div class="hfbt"><button type="button" class="btn" id="hfn">'+(n?'Mulai':'Latihan santai')+'</button>'+(!n&&p.left?'<button type="button" class="btn alt" id="hfp">Tambah 5 kata baru</button>':'')+'</div>'+(p.kn?hfBars():'')+'</section>'
 +'<div class="pg-dets hfd"><details class="pg-det"><summary>Kebun kata: 🌱 '+c[1]+' · 🌿 '+c[2]+' · 🌳 '+c[3]+'</summary><div class="hfw">'+HFX.map(function(w){var x=S[w.jp],s=hfStory(w);return '<div class="vo"><b>'+w.jp+'</b> <span title="'+HFL[hfSt(x)]+'">'+HFI[hfSt(x)]+'</span><span class="r2">'+w.id+(x?' · '+(hfIsDue(x)?'siap diulang':hfT(Math.round((hfD0(x.d)-hfD0(Date.now()))/DAY))):'')+'</span>'+(x&&!h.mo?'<span class="r2">'+s.e+' '+s.h+'</span>':'')+'</div>'}).join('')+'</div></details>'
-+'<details class="pg-det"><summary>Atur dan cara kerja</summary><p>Kata baru per hari:</p><div class="hfbt" role="group" aria-label="Kata baru per hari">'+[3,5,10,15].map(function(k){return '<button type="button" class="btn'+(h.c==k?'':' alt')+'" aria-pressed="'+(h.c==k)+'" data-c="'+k+'">'+k+'</button>'}).join('')+'</div><p>Cerita pengingat:</p><div class="hfbt"><button type="button" class="btn'+(h.mo?' alt':'')+'" id="hfmo" aria-pressed="'+!h.mo+'">'+hfMnT()+'</button></div><p>Arah kartu dicampur: kadang tampil kata Jepang, kadang artinya dan kamu mengingat bahasa Jepangnya.</p><p>Tekan <b>Ingat</b>, kata muncul lagi besok, lalu 2, 4, 8, 16 hari kemudian. <b>Gampang</b> membuat jaraknya lebih jauh. <b>Lupa</b> mengulang semua kartu hari ini dari kata pertama, dan hafalan baru selesai kalau tidak ada yang lupa. Kata yang lupa muncul lagi besok.</p><p>Di HP, kartu yang sudah terbuka bisa digeser: kanan untuk Ingat, kiri untuk Lupa.</p></details></div>';
++'<details class="pg-det"><summary>Atur dan cara kerja</summary><p>Kata baru per hari:</p><div class="hfbt" role="group" aria-label="Kata baru per hari">'+[3,5,10,15].map(function(k){return '<button type="button" class="btn'+(h.c==k?'':' alt')+'" aria-pressed="'+(h.c==k)+'" data-c="'+k+'">'+k+'</button>'}).join('')+'</div><p>Cerita pengingat:</p><div class="hfbt"><button type="button" class="btn'+(h.mo?' alt':'')+'" id="hfmo" aria-pressed="'+!h.mo+'">'+hfMnT()+'</button></div><p>Kadang yang muncul kata Jepangnya, kadang artinya, jadi kamu latihan dua arah.</p><p>Tekan <b>Ingat</b>, kata muncul lagi besok, lalu 2, 4, 8, 16 hari kemudian. <b>Gampang</b> membuat jaraknya lebih jauh. Kalau kamu tekan <b>Lupa</b>, semua kartu hari ini diulang dari kata pertama. Hafalan baru selesai kalau tidak ada yang lupa. Kata yang lupa muncul lagi besok.</p><p>Di HP, kartu yang sudah terbuka bisa digeser: kanan untuk Ingat, kiri untuk Lupa.</p></details></div>';
 host.querySelector('#hfn').onclick=function(){hfStart(!n)};host.querySelector('#hfmo').onclick=function(){hfMnFlip();hafal(host);var d=host.querySelectorAll('details')[1];d.open=true;d.querySelector('#hfmo').focus()};var m=host.querySelector('#hfp');if(m)m.onclick=hfMore;
 host.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){h.c=+b.dataset.c;h.x=0;save();hafal(host);var d=host.querySelectorAll('details')[1];d.open=true;d.querySelector('[data-c="'+h.c+'"]').focus()}})}
 /* ===== Kamus (v.47): cari lewat romaji/kana/arti -> cara baca, arti, definisi, contoh kalimat. Sumber: kosakata Minna + kata populer (PW) + contoh buatan sendiri (KX) ===== */
@@ -5238,7 +5239,7 @@ var PTD=[['9 partikel utama',[
 ['や','#1b7467','dan lain-lain','Artinya “dan”, tapi yang disebut cuma sebagian.',['|ほん [や] ペン|Buku, pulpen, dan lain-lain|10']],
 ['より','#a04a1c','daripada','Dipasang setelah yang kalah.',['|でんしゃ は バス [より] はやい です|Kereta lebih cepat daripada bus|12']],
 ['だけ','#59626e','cuma','Cuma segitu, tidak ada yang lain.',['|ひとつ [だけ] かいます|Beli satu saja|11']],
-['か','#bd3473','tanya','Ditaruh di akhir supaya kalimatnya jadi pertanyaan.',['|がくせい です [か]|Apakah kamu pelajar?|1']],
+['か','#bd3473','tanya','Ditaruh di akhir supaya kalimatnya jadi pertanyaan.',['|がくせい です [か]|Kamu pelajar?|1']],
 ['ね','#4a731b','ya, kan?','Mengajak orang setuju.',['|あつい です [ね]|Panas, ya|4']],
 ['よ','#ad4129','lho','Memberi tahu hal yang orang lain belum tahu.',['|おいしい です [よ]|Enak, lho|5']]]]],
 PTP=['は|が','が|を','に|で','に|へ','で|を','と|や'],
@@ -5314,7 +5315,7 @@ A.querySelector('#ptk-b').onclick=function(){P.ptk=on?0:1;save();window.partikel
 A.querySelectorAll('.ptk-g button').forEach(function(b){b.onclick=function(){if(on){b.classList.toggle('op');return}document.getElementById('ptk-'+b.dataset.i).scrollIntoView({behavior:document.documentElement.dataset.rm=='1'?'auto':'smooth',block:'start'})}});
 A.querySelectorAll('.ptk-f').forEach(function(b){b.onclick=function(){b.classList.add('op');ucap(b.dataset.s)}});
 var qs=shf(PTQ.slice()),qi=0,ok=0,qb=A.querySelector('#ptk-q'),soal=function(){
-if(qi>=qs.length){qb.innerHTML='<div class="ptk-j">'+ok+' dari '+qs.length+' benar</div><p>Yang salah, lihat lagi gambarnya di atas.</p><button type="button" class="btn">Ulangi kuis</button>';qb.querySelector('.btn').onclick=function(){qs=shf(PTQ.slice());qi=ok=0;soal()};return}
+if(qi>=qs.length){qb.innerHTML='<div class="ptk-j">'+ok+' dari '+qs.length+' benar</div><p>'+(ok<qs.length?'Yang masih salah, lihat lagi gambarnya di atas.':'Semuanya benar! 🎉')+'</p><button type="button" class="btn">Ulangi kuis</button>';qb.querySelector('.btn').onclick=function(){qs=shf(PTQ.slice());qi=ok=0;soal()};return}
 var f=qs[qi].split('|');qb.innerHTML='<small>Soal '+(qi+1)+' dari '+qs.length+'</small><div class="ptk-j">'+f[0]+'</div><p>'+f[4]+'</p><div class="ptk-o">'+shf(f.slice(1,4)).map(function(k){return kt(k,'button',' type="button" data-k="'+k+'"')}).join('')+'</div><output></output>';
 qb.querySelectorAll('.ptk-o button').forEach(function(b){b.onclick=function(){var y=b.dataset.k==f[1],u=qb.querySelector('output');if(y)ok++;
 qb.querySelectorAll('.ptk-o button').forEach(function(z){z.disabled=true;if(z.dataset.k==f[1])z.classList.add('y')});
