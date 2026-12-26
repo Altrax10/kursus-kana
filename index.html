@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-26.161: Kuis harian (Tebak semua huruf dan Gambar semua huruf, dari menu Harian maupun Home): salah sekali langsung ulang dari soal 1 dengan soal yang sama dan urutan diacak, selesai hanya kalau benar semua (permintaan pemilik). Jawaban yang benar tetap ditampilkan dulu. Lewat parameter str di quiz() dan charDrawGame(); kuis lain dan Hafalan tidak berubah.
 - 2026-12-26.160: Menu Partikel dibuat ulang dengan bahasa sehari-hari dan gaya visual (permintaan pemilik: gampang dimengerti, contoh video rangkuman partikel dari pemilik). Tiap partikel punya satu warna, satu kata kunci, satu gambar (PTG), dan satu kalimat utama; fungsi lain dilipat. Ditambah tabel contekan di atas dan kuis cepat 12 soal (PTQ) di bawah.
 - 2026-12-26.159: Menu Partikel: semua teks ditulis ulang dengan bahasa sehari-hari (permintaan pemilik: gampang dimengerti, lewat skill humanizer); perumpamaan di atas contoh diganti penjelasan biasa. Enam pasangan di QBP ikut ditulis ulang, jadi kalimat "Bedanya" di kuis juga berubah.
 - 2026-12-26.158: Menu baru Partikel (v-partikel, window.partikel, blok RANGKUMAN-PARTIKEL): rangkuman 17 partikel Bab 1-25 dengan fungsi singkat, kunci ingatan, contoh per fungsi (ketuk untuk mendengar), yang sering tertukar (dari QBP), dan tombol Tutup fungsi untuk menguji ingatan (P.ptk). Nomor bab dari pengetahuan umum Minna, belum dicocokkan dengan buku pemilik. Di HP isi Lainnya jadi 5 tombol sebaris; di aplikasi Android 2 baris berisi 3.
@@ -259,7 +260,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-26.160"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-26.161"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -3527,26 +3528,28 @@ function fbBox(c,k){const w=k===c.k?null:byK(k),r=!w;
 const wrKey=x=>[x.k,x.st,x.sb||''].join('|');
 function wrAdd(x,c){const k=wrKey(x);P.wr=(P.wr||[]).filter(e=>wrKey(e.x)!==k);P.wr.push({c:c==null||c<0?null:c,x:JSON.parse(JSON.stringify(x))});if(P.wr.length>100)P.wr=P.wr.slice(-100);save()}
 function wrDel(x){const k=wrKey(x);P.wr=(P.wr||[]).filter(e=>wrKey(e.x)!==k);save()}
-function quiz(pool,title,back,fin,scope,nav){
+/* str=1 (kuis harian): salah sekali = ulang dari soal 1 dengan soal yang sama, urutannya diacak lagi. Selesai hanya kalau benar semua. */
+function quiz(pool,title,back,fin,scope,nav,str){
   scope=kp(scope||ALL);pool=kp(pool);const A=app;
   const ts=pool.length<=5?pool.flatMap(c=>[[c,0],[c,1]]):sh(pool).slice(0,10).map((c,i)=>[c,i%2]);
   const q=sh(ts.map(([c,d])=>({c,d:d&&AMB.has(c.r)?0:d}))).slice(0,10);let i=0,s=0;
-  const ch=[],ops=[];/* ch[i] = jawaban terpilih, ops[i] = urutan opsi (tetap saat kembali) */
+  let ch=[],ops=[];/* ch[i] = jawaban terpilih, ops[i] = urutan opsi (tetap saat kembali) */
+  const bad=()=>!!str&&ch.some((k,j)=>k!==q[j].c.k),again=()=>{const o=q.slice();q.splice(0,q.length,...sh(o));i=0;s=0;ch=[];ops=[];go();window.scrollTo({top:0})};
   const go=()=>{
     if(i>=q.length){const pass=s>=8;fin&&fin(s);PRG.quizEnd(s);A.innerHTML=`<div class="q"><h2>${title}</h2><div class="big">${s}/10</div><p>${pass?'Bagus sekali! 🎉':'Terus berlatih, kamu pasti bisa.'}</p>${nav?`<div class="row qn"><button class="btn alt" id="lp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="ln"${nav.next?'':' disabled'}>${nav.next?(pass?'Pelajaran berikutnya ›':'Lewati ke berikutnya ›'):'Pelajaran terakhir'}</button></div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn alt" id="pv">Tinjau</button><button class="btn alt" id="ag">Ulangi</button><button class="btn alt" id="bk">${nav?'Ke pelajaran ini':'Kembali'}</button></div></div>`;
-      A.querySelector('#pv').onclick=()=>{i=q.length-1;go()};A.querySelector('#ag').onclick=()=>quiz(pool,title,back,fin,scope,nav);A.querySelector('#bk').onclick=back;
+      A.querySelector('#pv').onclick=()=>{i=q.length-1;go()};A.querySelector('#ag').onclick=()=>quiz(pool,title,back,fin,scope,nav,str);A.querySelector('#bk').onclick=back;
       if(nav){const lp=A.querySelector('#lp'),ln=A.querySelector('#ln');if(nav.prev)lp.onclick=nav.prev;if(nav.next)ln.onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}return}
     const {c,d}=q[i],op=ops[i]||(ops[i]=sh([c,...distract(c,scope,3)])),last=i===q.length-1;
     A.innerHTML=`<div class="bar"><i style="width:${i*10}%"></i></div><div class="q"><small>${title} · ${i+1}/10 · skor ${s}</small><div class="big ${d?'ro2':''}" ${d?'':`onclick="say('${c.k}')"`}>${d?c.r:c.k}</div><small>${d?'Mana '+kScr(c.k)+' untuk bunyi ini?':'Bunyinya?'}</small><div class="opts ${d?'kk':''}">${op.map(o=>`<button data-k="${o.k}">${d?o.k:o.r}</button>`).join('')}</div><div id="fb"></div></div><div class="row qn"><button class="btn alt" id="pvq"${i?'':' disabled'}>‹ Sebelumnya</button><button class="btn alt" id="bk">Keluar</button><button class="btn" id="nx" disabled>${last?'Selesai ›':'Lanjut ›'}</button></div>`;
     A.querySelector('#bk').onclick=back;
     A.querySelector('#pvq').onclick=()=>{if(i){i--;go()}};
-    A.querySelector('#nx').onclick=()=>{i++;go()};
+    A.querySelector('#nx').onclick=()=>{if(bad())return again();i++;go()};
     const show=k=>{
       A.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===k)x.classList.add('pk');if(x.dataset.k===c.k)x.classList.add('ok');else if(x.dataset.k===k)x.classList.add('no')});A.querySelector('.opts').classList.add('dn');
-      const fbr=()=>{A.querySelector('#fb').innerHTML=fbBox(c,k)+'<button class="btn alt" id="rf">🔄 Petunjuk lain</button>';
+      const fbr=()=>{A.querySelector('#fb').innerHTML=(bad()?'<p><b>Ada yang salah, jadi kuisnya diulang dari soal 1.</b></p>':'')+fbBox(c,k)+'<button class="btn alt" id="rf">🔄 Petunjuk lain</button>';
         A.querySelector('#rf').onclick=()=>{nxt(c.k);if(k!==c.k&&byK(k))nxt(k);fbr()}};
       fbr();
-      A.querySelector('#nx').disabled=false;
+      const nx=A.querySelector('#nx');nx.disabled=false;if(bad()){nx.textContent='↻ Ulangi';A.querySelector('#pvq').disabled=true}
     };
     A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
       const k=b.dataset.k,r=k===c.k;ch[i]=k;if(r)s++;say(c.k);PRG.ans(c.k,r);if(!r)wrAdd({k:'mc',st:d?c.r:c.k,sb:d?'Mana '+kScr(c.k)+' untuk bunyi ini?':'Bunyinya?',a:d?c.k:c.r,o:op.map(o=>d?o.k:o.r)});
@@ -4233,11 +4236,13 @@ function soWatch(A,k){const r=A.querySelector('#hw-ref'),st=A.querySelector('.so
   new MutationObserver(()=>{if(!r.hidden){play=soUnder(st,k);if(rp)rp.hidden=!play}else{st.innerHTML='';play=null;if(rp)rp.hidden=true}}).observe(r,{attributes:true,attributeFilter:['hidden']})}
 /* Bunyi kembar: ji = じ/ぢ, zu = ず/づ (juga katakana). Beri petunjuk huruf mana yang diminta. */
 function ambHint(v){const AM={'じ':['し','umum','ぢ'],'ぢ':['ち','jarang dipakai','じ'],'ず':['す','umum','づ'],'づ':['つ','jarang dipakai','ず']},h=toHira(v.k),a=AM[h];if(!a)return '';return `<div class="amb" style="margin:6px 0 2px;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);font-size:.92rem;line-height:1.5;text-align:left">⚠️ Bunyi “${v.r}” punya 2 huruf. Yang diminta: <b>versi ${a[1]}</b>. Coba ingat sendiri bentuknya.</div>`}
-function charDrawGame(chars,title,back,fin,nav){
+/* str=1 (kuis harian): sama seperti quiz(); 'Belum benar' dan 'Lewati' dihitung salah. */
+function charDrawGame(chars,title,back,fin,nav,str){
   document.body.classList.add('kana-draw-active');
-  const A=app,base=kp(chars),q=sh(base).slice(0,Math.min(KN,base.length)),n=q.length,miss=new Set();let c=0,x=0;
+  const A=app,base=kp(chars),q=sh(base).slice(0,Math.min(KN,base.length)),n=q.length,miss=new Set(),set=q.slice();let c=0,x=0;
+  const again=()=>{q.splice(0,q.length,...sh(set));miss.clear();c=0;x=0;go();window.scrollTo({top:0})};
   const go=()=>{
-    if(!q.length){document.body.classList.remove('kana-draw-active');const pc=c+x?Math.round(c*100/(c+x)):0;fin&&fin(pc);resView(A,title,pc,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back,fin,nav),back);
+    if(!q.length){document.body.classList.remove('kana-draw-active');const pc=c+x?Math.round(c*100/(c+x)):0;fin&&fin(pc);resView(A,title,pc,n,base.filter(v=>miss.has(v.k)),()=>charDrawGame(chars,title,back,fin,nav,str),back);
       if(nav){const r=document.createElement('div');r.className='row qn';r.style.cssText='justify-content:center;margin-top:12px';r.innerHTML=`<button class="btn alt" id="wlp"${nav.prev?'':' disabled'}>‹ Pelajaran sebelumnya</button><button class="btn" id="wln"${nav.next?'':' disabled'}>${nav.next?'Pelajaran berikutnya ›':'Pelajaran terakhir'}</button>`;A.appendChild(r);if(nav.prev)r.querySelector('#wlp').onclick=nav.prev;if(nav.next)r.querySelector('#wln').onclick=nav.next;window.scrollTo({top:0,behavior:'smooth'})}
       return}
     document.body.classList.add('kana-draw-active');
@@ -4257,8 +4262,8 @@ function charDrawGame(chars,title,back,fin,nav){
     A.querySelector('#hw-undo').onclick=()=>{strokes.pop();redraw();check.disabled=!strokes.length;A.querySelector('#hw-count').textContent=strokes.length+' goresan'};
     A.querySelector('#hw-show').onclick=()=>{shown=!shown;A.querySelector('#hw-ref').hidden=!shown;A.querySelector('#hw-show').textContent=shown?'🙈 Sembunyikan contoh':'👁 Lihat contoh'};
     const scrollToNext=()=>{const nx=A.querySelector('#nx');if(!nx)return;requestAnimationFrame(()=>{try{nx.scrollIntoView({block:'center',behavior:document.documentElement.dataset.rm==='1'?'auto':'smooth'})}catch(e){}})};
-    const finish=ok=>{document.body.classList.remove('kana-draw-active');if(ok){c++;q.shift()}else{x++;miss.add(v.k);q.shift()}A.querySelector('#ctl').style.display='none';msg.textContent='';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r} · ${kt?'katakana':'hiragana'}</b></div><button class="btn" id="nx" style="margin-top:12px">Lanjut ›</button>`;say(v.k);A.querySelector('#nx').onclick=go;scrollToNext()};
-    check.onclick=()=>{if(!strokes.length)return;shown=true;A.querySelector('#hw-ref').hidden=false;A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.textContent='Bandingkan tulisanmu dengan contoh. Jika sudah sesuai, tekan “Sudah benar”.';A.querySelector('#ctl').innerHTML='<button class="btn" id="yes">✅ Sudah benar</button><button class="btn alt" id="no">↻ Belum benar</button>';A.querySelector('#yes').onclick=()=>finish(true);A.querySelector('#no').onclick=()=>{x++;miss.add(v.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button>';const b=A.querySelector('#sb');b.disabled=true;b.onclick=check.onclick;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Coba gambar ulang huruf ini.'}};
+    const finish=(ok,lbl)=>{const rs=!ok&&str;document.body.classList.remove('kana-draw-active');if(ok){c++;q.shift()}else{x++;miss.add(v.k);q.shift()}A.querySelector('#ctl').style.display='none';msg.textContent='';A.querySelector('#fb').innerHTML=`<div class="tans"><b>${ok?'Dinilai benar! ✅':lbl||'Dilewati'}</b><div class="jp">${v.k}</div><b>${v.r} · ${kt?'katakana':'hiragana'}</b></div><button class="btn" id="nx" style="margin-top:12px">${rs?'↻ Ulang dari soal 1':'Lanjut ›'}</button>`;say(v.k);A.querySelector('#nx').onclick=rs?again:go;scrollToNext()};
+    check.onclick=()=>{if(!strokes.length)return;shown=true;A.querySelector('#hw-ref').hidden=false;A.querySelector('#hw-show').textContent='🙈 Sembunyikan contoh';msg.textContent='Bandingkan tulisanmu dengan contoh. Jika sudah sesuai, tekan “Sudah benar”.';A.querySelector('#ctl').innerHTML='<button class="btn" id="yes">✅ Sudah benar</button><button class="btn alt" id="no">↻ Belum benar</button>';A.querySelector('#yes').onclick=()=>finish(true);A.querySelector('#no').onclick=()=>{if(str)return finish(false,'Belum benar');x++;miss.add(v.k);A.querySelector('#ak').textContent=Math.round(c*100/(c+x))+'%';A.querySelector('#sl').textContent=miss.size;strokes=[];shown=false;A.querySelector('#hw-ref').hidden=true;A.querySelector('#hw-show').textContent='👁 Lihat contoh';A.querySelector('#ctl').innerHTML='<button class="btn" id="sb" disabled>Periksa tulisan</button><button class="btn alt" id="gv">🏳️ Lewati</button>';const b=A.querySelector('#sb');b.disabled=true;b.onclick=check.onclick;A.querySelector('#gv').onclick=()=>finish(false);redraw();A.querySelector('#hw-count').textContent='0 goresan';msg.textContent='Coba gambar ulang huruf ini.'}};
     A.querySelector('#gv').onclick=()=>finish(false);requestAnimationFrame(()=>{setup();try{canvas.focus({preventScroll:true})}catch(e){}});
   };go();
 }
@@ -4331,9 +4336,9 @@ const pfMark=k=>{const d=day(),p=S();d.pf=d.pf||{};if(d.pf[k])return;d.pf[k]=1;c
  if(f.t&&f.g&&f.h){const c=pfChain();p.pfBest=Math.max(p.pfBest||0,c);party('🌟 Latihan harian selesai!<br>Cap 合 hari ini didapat · +10 XP');addXP(10)}
  else{const nm={t:'Tebak semua huruf',g:'Gambar semua huruf',h:'Hafalan'},lf=['t','g','h'].filter(x=>!f[x]).map(x=>nm[x]);toast('✅ '+nm[k]+' selesai! Sisa: '+lf.join(', ')+' untuk cap 合 hari ini.','big')}
  save();pill()};
-const harian=()=>{const A=$('#v-harian');if(!A)return;app=A;const f=pfSt(),n=(f.t?1:0)+(f.g?1:0)+(f.h?1:0),wd=(new Date().getDay()+6)%7,wk=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map((nm,i)=>({nm,o:i-wd,ok:i<=wd&&pfOk(key(i-wd))})),wn=wk.filter(x=>x.ok).length,tk=[['t','あ','Tebak semua huruf','Skor 10 dari 10'],['g','筆','Gambar semua huruf','Benar semua'],['h','語','Hafalan kata',window.RPG&&RPG.todo?RPG.todo():'Selesaikan 1 ronde']],nw=(tk.find(x=>!f[x[0]])||[])[0];
+const harian=()=>{const A=$('#v-harian');if(!A)return;app=A;const f=pfSt(),n=(f.t?1:0)+(f.g?1:0)+(f.h?1:0),wd=(new Date().getDay()+6)%7,wk=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map((nm,i)=>({nm,o:i-wd,ok:i<=wd&&pfOk(key(i-wd))})),wn=wk.filter(x=>x.ok).length,tk=[['t','あ','Tebak semua huruf','Salah sekali, ulang dari awal'],['g','筆','Gambar semua huruf','Salah sekali, ulang dari awal'],['h','語','Hafalan kata',window.RPG&&RPG.todo?RPG.todo():'Selesaikan 1 ronde']],nw=(tk.find(x=>!f[x[0]])||[])[0];
 A.innerHTML=`<h2 class="pg-t">Latihan harian</h2><section class="hm-b"><div class="hm-h"><h3>Minggu ini</h3><span>${wn} hari lengkap</span></div><div class="hw" role="list">${wk.map(x=>`<div role="listitem" class="${(x.ok?'g':'')+(x.o===0?' td':'')}" aria-label="${x.nm}${x.o===0?' (hari ini)':''}: ${x.ok?'lengkap':x.o>0?'belum tiba':'belum lengkap'}"><small>${x.nm}</small><i></i></div>`).join('')}</div><div class="hm-h"><h3>Tugas hari ini</h3><span>${n}/3 selesai</span></div>${tk.map(x=>`<button type="button" id="pf-${x[0]}" class="hm-q${f[x[0]]?' ok':x[0]===nw?' now':''}"><i aria-hidden="true">${f[x[0]]?'済':x[1]}</i><span><b>${x[2]}</b><small>${f[x[0]]?'Selesai':x[3]}</small></span><em>${f[x[0]]?'Ulangi':'Mulai'}</em></button>`).join('')}<small class="hw-r">Selesai semua: cap 合 dan +10 XP. Total ${pfTot()} hari lengkap.</small></section><div id="hf-host"></div>`;
-const bk=()=>{app=A;window.harian()},pt=A.querySelector('#pf-t'),pg=A.querySelector('#pf-g'),ph=A.querySelector('#pf-h');pt.onclick=()=>{app=A;quiz(ALL,'Tebak: Semua huruf',bk,sc=>{if(sc>=10)PRG.perfect('t')},ALL)};pg.onclick=()=>{app=A;charDrawGame(ALL,'Gambar: Semua huruf',bk,pc=>{if(pc>=100)PRG.perfect('g')})};ph.onclick=()=>{const b=A.querySelector('#hfn');if(b)b.click()};
+const bk=()=>{app=A;window.harian()},pt=A.querySelector('#pf-t'),pg=A.querySelector('#pf-g'),ph=A.querySelector('#pf-h');pt.onclick=()=>{app=A;quiz(ALL,'Tebak: Semua huruf',bk,sc=>{if(sc>=10)PRG.perfect('t')},ALL,null,1)};pg.onclick=()=>{app=A;charDrawGame(ALL,'Gambar: Semua huruf',bk,pc=>{if(pc>=100)PRG.perfect('g')},null,1)};ph.onclick=()=>{const b=A.querySelector('#hfn');if(b)b.click()};
 const hh=A.querySelector('#hf-host');if(hh&&window.RPG&&RPG.hafal)RPG.hafal(hh)};
 const tick=()=>{const p=S();const dks=Object.keys(p.days).filter(k=>okDay(k)).sort();if(!dks.length)return;const last=dks[dks.length-1];let gap=[];for(let o=-1;key(o)>last;o--)gap.push(key(o));if(!gap.length||okDay(key())||gap.length>p.fz)return;gap.forEach(k=>{day(k).fz=1;p.fz--});save()};
 const ans=(k,ok,xp)=>{const p=S(),d=day();d.n++;if(k){const r=p.srs[k]=p.srs[k]||{b:0,ok:0,no:0,due:0};if(ok){r.b=Math.min(5,r.b+1);r.ok++;r.due=Date.now()+INT[r.b]*DAY}else{r.b=Math.max(0,r.b-2);r.no++;r.due=Date.now()}}if(ok){p.cnt++;addXP(xp==null?1:xp)}else save()};
@@ -4357,8 +4362,8 @@ function hari(){
   const dn=Math.min(100,Math.round(d.xp*100/p.goal));
   const pf=pfSt(),pfN=(pf.t?1:0)+(pf.g?1:0)+(pf.h?1:0);
   const pft=[
-    {k:'t',on:!!pf.t,ic:'あ',tx:'Tebak semua huruf',s:'Skor 10/10 untuk menyelesaikan tugas ini.'},
-    {k:'g',on:!!pf.g,ic:'筆',tx:'Gambar semua huruf',s:'Gambar 100% benar untuk menyelesaikan tugas ini.'},
+    {k:'t',on:!!pf.t,ic:'あ',tx:'Tebak semua huruf',s:'Salah sekali, ulang dari awal.'},
+    {k:'g',on:!!pf.g,ic:'筆',tx:'Gambar semua huruf',s:'Salah sekali, ulang dari awal.'},
     {k:'h',on:!!pf.h,ic:'語',tx:'Hafalan kata populer',s:window.RPG&&RPG.todo?RPG.todo()+'.':'Selesaikan 1 ronde hafalan.'}
   ],nowK=(pft.find(x=>!x.on)||{}).k,hot=okDay(key()),nd=new Date(),hr=nd.getHours();
   const hi=hr<4?'Selamat malam':hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam';
@@ -4383,7 +4388,7 @@ function hari(){
    <h3 class="pg-t" style="margin:14px 0 6px">☁️ Sinkron cloud</h3>
    ${CS.ui()}</div></details></div></div>`;
   const q=id=>A.querySelector(id);
-  {const bk=()=>{app=A;hari()},run=k=>{if(k==='t'){app=A;quiz(ALL,'Tebak: Semua huruf',bk,sc=>{if(sc>=10)PRG.perfect('t')},ALL)}else if(k==='g'){app=A;charDrawGame(ALL,'Gambar: Semua huruf',bk,pc=>{if(pc>=100)PRG.perfect('g')})}else{document.querySelector('#nav button[data-t=harian]').click();const b=document.querySelector('#v-harian #hfn');if(b)b.click()}};A.querySelectorAll('[data-pfq]').forEach(b=>b.onclick=()=>run(b.dataset.pfq))}
+  {const bk=()=>{app=A;hari()},run=k=>{if(k==='t'){app=A;quiz(ALL,'Tebak: Semua huruf',bk,sc=>{if(sc>=10)PRG.perfect('t')},ALL,null,1)}else if(k==='g'){app=A;charDrawGame(ALL,'Gambar: Semua huruf',bk,pc=>{if(pc>=100)PRG.perfect('g')},null,1)}else{document.querySelector('#nav button[data-t=harian]').click();const b=document.querySelector('#v-harian #hfn');if(b)b.click()}};A.querySelectorAll('[data-pfq]').forEach(b=>b.onclick=()=>run(b.dataset.pfq))}
   q('#a-mn').onclick=()=>{document.querySelector('#nav button[data-t=minna]').click();window.minnaOpen&&window.minnaOpen(mnNx)};
   A.querySelectorAll('[data-bab]').forEach(b=>b.onclick=()=>{document.querySelector('#nav button[data-t=minna]').click();window.minnaOpen&&window.minnaOpen(+b.dataset.bab)});
   q('#s-goal').onchange=e=>{p.goal=+e.target.value;if(day().xp>=p.goal)day().ok=1;save();hari();pill()};
