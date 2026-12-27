@@ -108,6 +108,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2026-12-27.166: Bab Minna (permintaan pemilik): tombol Latihan dan Ujian (.sqz) sekarang ada di semua langkah bab, tidak cuma di Rekap; di mode Lihat semua tempatnya di atas bab. Pengaturan soal tetap di kartu Latihan & Ujian Bab. Tombol baru Belum paham (.blm) menandai langkah dengan '?' di bilah langkah, disimpan di P.mn.st[bab].n={langkah:1}; ketuk lagi untuk menghapus tanda. Selama ditandai, tombol lanjut tidak memberi centang. Langkah yang ditandai didaftar di Rekap (.bpl) dan bisa diketuk untuk kembali.
 - 2026-12-27.165: Teks semua kuis dan latihan di luar isi bab Minna ditulis ulang dengan bahasa sehari-hari (permintaan pemilik, lewat skill humanizer): kuis huruf, gambar huruf, belajar menulis, layar kuis Minna, penjelasan jawaban salah (QBF, QBP, qbD), kuis partikel, hafalan. Perbaikan: di Gambar huruf, tombol Periksa tulisan mati terus setelah menekan Belum benar; daftar huruf yang salah menampilkan "= undefined"; Belajar menulis tidak menyebut huruf mana yang harus ditulis. Soal lama di P.wr memakai kalimat "memakai pola yang mana", jadi regex di qbHtml menerima dua-duanya.
 - 2026-12-27.164: Warna arti di bab Minna dicocokkan dengan arti kata, bukan urutan kata (dulu mis. Bab 7 pola 3: はな dan ともだち tertukar). Satu jalur: IDC() -> bkcol(), ditambah tabel SYN (blok WARNA-ARTI) untuk arti yang tidak ada di kosakata; tag warna manual di AR tidak dipakai lagi. Perbaikan: beberapa arti contoh Bab 4 tertukar kalimat karena AR[3] tidak ikut contoh baru (mis. 'jam setengah tujuh' tampil 'jam 7').
 - 2026-12-27.163: Bahasa Indonesia di semua bab Minna (1-25) ditulis ulang supaya santai dan gampang dimengerti: contoh, penjelasan, tanya-jawab, kuis bab, dan penjelasan jawaban salah. Tanpa istilah topik/objek/lampau/negatif di kalimat penjelasan. Label kecil di bawah は/を/が (TG) sekarang 'yang dibahas', 'bendanya', 'siapa/apa'. Kalimat Jepang, romaji, dan jawaban kuis tidak berubah. qbIndo() sekarang juga mengenali pertanyaan dari tanda tanya (bukan cuma kata 'apakah'), PEL f harus huruf kecil karena dibaca setelah 'Dipakai untuk', dan BONG() tidak lagi menampilkan tag <n>/<v> mentah.
@@ -264,7 +265,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2026-12-27.165"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2026-12-27.166"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1476,7 +1477,7 @@ summary{font-size:17px}.vo{font-size:18px}.nv button{font-size:17px;padding:10px
 /* isi per langkah */
 .mnb.stm section[data-step=k]>:not(h2,.vcard,.vw,.pxo,.pn,.bk),
 .mnb.stm section[data-step=p]>:not(.cur,.bk,.vcard),
-.mnb.stm section[data-step=r]>:not(h2,.rk,.lat,.bk,.nt,.nv,.vcard),
+.mnb.stm section[data-step=r]>:not(h2,.bpl,.rk,.lat,.bk,.nt,.nv,.vcard),
 .mnb.stm:not(.bkon) section:not([data-step=r])>.bk{display:none}
 .mnb.stm section:not([data-step=k])>.vcard{position:absolute;top:-3000px;left:0;width:300px;visibility:hidden}
 .mnb.stm .vcard .vmini{visibility:visible}
@@ -1500,7 +1501,16 @@ summary{font-size:17px}.vo{font-size:18px}.nv button{font-size:17px;padding:10px
 .mnb .sgo button{min-height:50px;padding:0 18px;font:inherit;font-size:15px;font-weight:700;border-radius:12px;border:1px solid var(--m-line);color:var(--tx);background:var(--card);cursor:pointer}
 .mnb .sgo .nxt{flex:0 1 320px;margin-left:auto;color:var(--onac,#fff);background:var(--ac);border-color:var(--ac)}
 .mnb .sgo [hidden]{display:none}
-@media(max-width:520px){.mnb h1{display:none}.mnb .top .sw{flex:1 1 0;min-width:0}.mnb .sw select{min-width:0;flex:1 1 0;padding:0 8px;font-size:13px}.mnb .tmp>summary{padding:0 10px}.mnb.stm .pkw>.p{padding:16px 14px}.mnb .hx .jw{font-size:25px}.mnb .sgo .nxt{flex:1 1 auto}}
+.mnb .blm{min-height:50px;padding:0 16px;font:inherit;font-size:15px;font-weight:700;border-radius:12px;border:1px solid var(--m-ai);color:var(--m-ai);background:var(--card);cursor:pointer}
+.mnb .blm[aria-pressed=true]{background:color-mix(in srgb,var(--m-ai) 20%,transparent);border-width:2px}
+.mnb .pkw>.blm{min-height:44px;margin:10px 0 0;font-size:14px}.mnb.stm .pkw>.blm{display:none}
+.mnb .bpn{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--mu)}
+.mnb .sqz{display:flex;gap:10px;margin:14px 0 0}.mnb .sqz[hidden],.mnb .bpn[hidden],.mnb .bpl[hidden]{display:none}
+.mnb>.sqz{max-width:780px;margin:12px auto 14px}
+.mnb .sqz button{flex:1 1 0;min-height:46px;padding:4px 10px;font:inherit;font-size:14px;font-weight:600;border-radius:12px;border:1px solid var(--m-line);color:var(--tx);background:var(--card);cursor:pointer}
+.mnb .bpl{margin:10px 0}.mnb .bpl .op{display:block;width:100%;min-height:44px;margin:8px 0 0;text-align:left}
+.mnb .stp .bp{color:var(--m-ai);background:color-mix(in srgb,var(--m-ai) 14%,transparent);border-color:transparent}
+@media(max-width:520px){.mnb h1{display:none}.mnb .top .sw{flex:1 1 0;min-width:0}.mnb .sw select{min-width:0;flex:1 1 0;padding:0 8px;font-size:13px}.mnb .tmp>summary{padding:0 10px}.mnb.stm .pkw>.p{padding:16px 14px}.mnb .hx .jw{font-size:25px}.mnb .sgo{flex-wrap:wrap}.mnb .sgo :is(.prv,.blm){flex:1 1 0}.mnb .sgo .nxt{flex:1 1 100%}}
 .mnb .pkb[data-n]::before{content:attr(data-n)}
 .mnb .tmp,.mnb .tmp>summary{margin:0}
 .mnb .bk :is(.bka,.bkj){background:var(--card);color:var(--tx);border:1px solid var(--m-line)}
@@ -3426,7 +3436,7 @@ window.MNGEN={pola:pola,bkd:bkd,GP:GP,LS:LS,K2:K2,qLs:qLs,qLis:qLis,qCj:qCj,mk:m
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function pgo(i,b,m,re){window.__mnRe=re;if(window.RPG&&RPG.go)RPG.go(i,b,m)}
 /* pengaturan kuis berlaku untuk semua bab: segarkan kartu bab lain juga */
-function menuAll(card,i){menu(card,i);R.querySelectorAll('[data-mq]').forEach(function(x){if(x!==card)x.mqRe()})}
+function menuAll(card,i){menu(card,i);if(STP)STP();R.querySelectorAll('[data-mq]').forEach(function(x){if(x!==card)x.mqRe()})}
 function menu(card,i){var p=mnS(),c=CH(i),m=(i>0&&p.lm==2)?2:1;card.innerHTML='';card.appendChild(E('div','ti','⚔️ Latihan & Ujian Bab '+(i+1)));
  var re=function(){if(card.isConnected)menu(card,i)};card.mqRe=re;card.dataset.mq=1;card.appendChild(E('div','f','Soalnya diacak, diambil dari '+c.pats.length+' pola'+(c.vo.length?' dan kosakata':'')+' bab ini. Bab ini selesai kalau kamu lulus Ujian Akhir Bab. '+(p.ok[i]?'Ujian lulus: '+p.ok[i]+'% ✅':'Ujian belum lulus.')+(p.runs[i]?' · '+p.runs[i]+' ronde.':'')));
  if(i>0){card.appendChild(E('div','f','Soal latihan diambil dari:'));var sm=E('div','mlm');[[1,'📘 Bab '+(i+1)+' saja'],[2,'📚 Bab 1–'+(i+1)+' (dengan semua bab sebelumnya)']].forEach(function(o){var b=E('button','op'+(m==o[0]?' on':''),o[1]);b.setAttribute('aria-pressed',m==o[0]?'true':'false');b.onclick=function(){p.lm=o[0];save();menuAll(card,i);var nb=card.querySelector('.mlm .op.on');if(nb)nb.focus()};sm.appendChild(b)});card.appendChild(sm);card.appendChild(E('div','f','Di Ujian Akhir Bab, soal dari bab sebelumnya tetap ikut keluar.'))}
@@ -3471,33 +3481,45 @@ R.querySelectorAll('section').forEach(function(sc,i){var card=E('div','p vcard')
 var vst=E('style');vst.textContent='.vbox{position:relative;aspect-ratio:16/9;width:100%}.vbox.vmini{position:fixed;left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(58vw,360px);z-index:35;box-shadow:0 6px 22px rgba(0,0,0,.6);background:#000}@media(min-width:900px){.vbox.vmini{left:auto;right:16px;bottom:90px}}.vbar{position:absolute;left:0;right:0;bottom:100%;height:36px;display:flex;align-items:center;justify-content:space-between;padding-left:10px;border-radius:10px 10px 0 0;background:#000;color:#fff;font-size:13px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}.vbar[hidden]{display:none}.vrz{height:100%;display:flex;align-items:center;padding:0 8px;cursor:nwse-resize;touch-action:none}.vbar button{height:100%;padding:0 12px;border:0;background:none;color:#fff;font:inherit;cursor:pointer}.vfl{backdrop-filter:none!important;filter:none!important;transform:none!important;animation:none!important;overflow:visible!important;contain:none!important}';R.appendChild(vst);
 /*VIDEO-RYU-END*/
 R.querySelectorAll('section').forEach(function(sc,bi){var card=E('div','p lat');sc.appendChild(card);menu(card,bi)});
-/*LANGKAH-START v.137: bab dibagi jadi langkah Kosakata, Pola 1..n, Rekap. Posisi dan centang disimpan di P.mn.st[bab]={c:langkah,d:{langkah:1}}; P.mn.all=1 = tampilkan semua sekaligus. Isi section tidak dipindah: langkah aktif diatur lewat section[data-step] + .pkw.cur*/
+/*LANGKAH-START v.137: bab dibagi jadi langkah Kosakata, Pola 1..n, Rekap. Posisi dan centang disimpan di P.mn.st[bab]={c:langkah,d:{langkah:1},n:{langkah:1}} (d = paham, n = belum paham); P.mn.all=1 = tampilkan semua sekaligus. Isi section tidak dipindah: langkah aktif diatur lewat section[data-step] + .pkw.cur*/
 (function(){
 var tb=R.querySelector('.tmpb'),tp=R.querySelector('.tmp'),bar=R.querySelector('.stp'),lg=R.querySelector('#app>.lg'),al=R.getElementById('al');if(lg)tb.appendChild(lg);
 R.querySelectorAll('.pk').forEach(function(c){var j=c.querySelector('.pkp[data-p="x"] .jw'),t=c.querySelector('.pkt');if(!j||!t)return;var a=j.previousElementSibling,h=document.createElement('div');h.className='hx';h.appendChild(j.cloneNode(true)).classList.remove('exr','exm');if(a&&a.classList.contains('id'))h.appendChild(a.cloneNode(true)).classList.remove('exr','exm');var sp=h.querySelector('.sp'),so=j.querySelector('.sp');if(sp&&so)sp.onclick=function(){so.onclick()};c.insertBefore(h,t)});
 R.querySelectorAll('section[data-b]').forEach(function(s){var a=s.querySelector('.rk'),l=s.querySelector('.lat');if(a&&l)a.after(l)});
 R.querySelectorAll('.pkw .pkb').forEach(function(b){b.dataset.n=+b.closest('.pkw').id.split('-')[1]+1});
-var ft=document.createElement('div');ft.className='sft';ft.innerHTML='<div class="stl"></div><div class="sgo"><button type="button" class="prv"></button><button type="button" class="nxt"></button></div>';
+var ft=document.createElement('div');ft.className='sft';ft.innerHTML='<div class="stl"></div><p class="bpn" role="status" hidden></p><div class="sgo"><button type="button" class="prv"></button><button type="button" class="blm">Belum paham</button><button type="button" class="nxt"></button></div><div class="sqz"><button type="button"></button><button type="button"></button></div>';
 var ai=R.querySelector('.aifab'),bf=R.querySelector('.bkfab'),tl=ft.firstChild;if(ai)tl.appendChild(ai);if(bf)tl.appendChild(bf);R.getElementById('app').after(ft);
-var pr=ft.querySelector('.prv'),nt=ft.querySelector('.nxt');
+var pr=ft.querySelector('.prv'),nt=ft.querySelector('.nxt'),bl=ft.querySelector('.blm'),bn=ft.querySelector('.bpn'),qz=ft.querySelector('.sqz');
+/* Latihan dan Ujian di semua langkah; cakupan latihan ikut pilihan di kartu Latihan & Ujian Bab */
+function kuis(b){var i=cur(),l=R.querySelector('section[data-b="'+i+'"] .lat');pgo(i,b,b?0:(i>0&&mnS().lm==2?2:1),l&&l.mqRe)}
+qz.firstChild.onclick=function(){kuis(0)};qz.lastChild.onclick=function(){kuis(1)};
+R.querySelectorAll('section[data-b]').forEach(function(s){var c=E('div','p bpl');c.hidden=true;s.insertBefore(c,s.querySelector('.rk')||s.querySelector('.lat'));
+s.querySelectorAll('.pkw').forEach(function(w,j){var b=E('button','blm','Belum paham Pola '+(j+1));b.type='button';b.onclick=function(){tanda(j+1)};w.appendChild(b)})});
+function tanda(k){var o=st(1);if(o.n[k])delete o.n[k];else{o.n[k]=1;delete o.d[k]}save();draw()}
+function buka(k){if(!al.checked)return go(k);var s=sec(),x=k?s.querySelectorAll('.pkw')[k-1]:s.querySelector('.vw');if(x)x.scrollIntoView({block:'start'})}
+bl.onclick=function(){tanda(+st().c||0)};
 function cur(){return +sel.value}
 function sec(){return R.querySelector('section[data-b="'+cur()+'"]')}
 function n(){return D[cur()][1].length}
-function st(w){var m=mnS(),b=cur(),o=(m.st||{})[b];if(!o){o={c:0,d:{}};if(w){m.st=m.st||{};m.st[b]=o}}o.d=o.d||{};return o}
+function st(w){var m=mnS(),b=cur(),o=(m.st||{})[b];if(!o){o={c:0,d:{}};if(w){m.st=m.st||{};m.st[b]=o}}o.d=o.d||{};o.n=o.n||{};return o}
 function nm(k){return k==0?'Kosakata':k>n()?'Rekap':'Pola '+k}
 function draw(){var o=st(),N=n(),c=Math.max(0,Math.min(N+1,+o.c||0)),s=sec();
 s.dataset.step=c==0?'k':c>N?'r':'p';s.querySelectorAll('.pkw').forEach(function(p,j){p.classList.toggle('cur',j==c-1)});
 if(c>N&&!al.checked){var rk=s.querySelector('.rk');if(rk)rk.open=true}
 B.classList.remove('bkon');bar.innerHTML='';
-for(var k=0;k<=N+1;k++){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=(o.d[k]?'\u2713 ':'')+(k==0||k>N?nm(k):k);b.setAttribute('aria-label',nm(k)+(k>0&&k<=N?': '+TT[cur()][k-1]:'')+(o.d[k]?' (sudah paham)':''));if(k>0&&k<=N)b.title=TT[cur()][k-1];if(o.d[k])b.className='ok';if(k==c)b.setAttribute('aria-current','step');bar.appendChild(b)}
+for(var k=0;k<=N+1;k++){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=(o.n[k]?'? ':o.d[k]?'\u2713 ':'')+(k==0||k>N?nm(k):k);b.setAttribute('aria-label',nm(k)+(k>0&&k<=N?': '+TT[cur()][k-1]:'')+(o.n[k]?' (belum paham)':o.d[k]?' (sudah paham)':''));if(k>0&&k<=N)b.title=TT[cur()][k-1];if(o.n[k])b.className='bp';else if(o.d[k])b.className='ok';if(k==c)b.setAttribute('aria-current','step');bar.appendChild(b)}
 var a=bar.querySelector('[aria-current]');if(a)bar.scrollLeft=a.offsetLeft-bar.offsetLeft-bar.clientWidth/2+a.offsetWidth/2;
-if(bf)bf.hidden=c>N;pr.hidden=c==0;pr.textContent='\u2039 '+nm(c-1);nt.hidden=c>N;nt.textContent=(c==0?'Lanjut ke ':'Paham, lanjut ke ')+nm(c+1)+' \u203a'}
+if(bf)bf.hidden=c>N;pr.hidden=c==0;pr.textContent='\u2039 '+nm(c-1);nt.hidden=c>N;nt.textContent=(c==0||o.n[c]?'Lanjut ke ':'Paham, lanjut ke ')+nm(c+1)+' \u203a';
+bl.hidden=c>N;bl.setAttribute('aria-pressed',!!o.n[c]);bn.hidden=al.checked||c>N||!o.n[c];bn.textContent=bn.hidden?'':nm(c)+' ditandai belum paham dan akan muncul di Rekap. Kalau sudah paham, ketuk Belum paham sekali lagi.';
+s.querySelectorAll('.pkw>.blm').forEach(function(x,j){x.setAttribute('aria-pressed',!!o.n[j+1])});
+qz.hidden=c>N&&!al.checked;qz.firstChild.textContent='\u270f\ufe0f Latihan '+(cur()>0&&mnS().lm==2?'Bab 1\u2013':'Bab ')+(cur()+1);qz.lastChild.textContent='\ud83d\udcae Ujian Bab '+(cur()+1);
+var bp=s.querySelector('.bpl');bp.innerHTML='';bp.appendChild(E('div','ti','Yang belum kamu paham'));bp.hidden=true;for(k=0;k<=N;k++)if(o.n[k]){bp.hidden=false;(function(k){var b=E('button','op',nm(k)+(k?': '+plain(TT[cur()][k-1]):''));b.type='button';b.onclick=function(){buka(k)};bp.appendChild(b)})(k)}}
 function top(){window.scrollTo(0,Math.max(0,host.getBoundingClientRect().top+window.scrollY-8))}
-function go(k,ok){var o=st(1);if(ok)o.d[+o.c||0]=1;o.c=k;if(ok&&k>n())o.d[k]=1;save();draw();top()}
+function go(k,ok){var o=st(1);if(ok&&!o.n[+o.c||0])o.d[+o.c||0]=1;o.c=k;if(ok&&k>n())o.d[k]=1;save();draw();top()}
 bar.onclick=function(e){var b=e.target.closest('button');if(b)go(+b.dataset.k)};
 pr.onclick=function(){go((+st().c||0)-1)};nt.onclick=function(){go((+st().c||0)+1,1)};
 ft.addEventListener('click',function(e){if(bf&&e.target===bf)B.classList.add('bkon')},true);
-al.checked=!!mnS().all;function mode(){B.classList.toggle('stm',!al.checked);draw()}
+al.checked=!!mnS().all;function mode(){B.classList.toggle('stm',!al.checked);if(al.checked)R.getElementById('app').before(qz);else ft.appendChild(qz);draw()}
 al.onchange=function(){mnS().all=this.checked?1:0;save();mode();top()};
 R.addEventListener('click',function(e){if(tp.open&&!tp.contains(e.target))tp.open=false});
 tp.addEventListener('keydown',function(e){if(e.key==='Escape'){tp.open=false;tp.firstElementChild.focus()}});
