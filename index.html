@@ -109,6 +109,7 @@ VERSI (WAJIB DIBACA AI LAIN SEBELUM MENGEDIT)
 - Data progres (localStorage "hira") ikut sinkron cloud. Simpan state baru di dalam objek P (mis. P.mn.view), bukan kunci localStorage terpisah, supaya ikut tersinkron. Panggil save() setelah mengubahnya.
 
 RIWAYAT VERSI
+- 2027-01-01.171: Bab 8 Pola 1 diringkas (permintaan pemilik): penjelasan nama kata sifat tinggal dua kartu dan dua kalimat; daftar kata dan latihan tebak jenis dilipat.
 - 2027-01-01.170: Bab 8: penjelasan kenapa namanya kata sifat-i dan kata sifat-na (blok SIFAT, di Pola 1), cara membedakan, daftar kata per jenis, dan latihan tebak jenis (tidak disimpan). Semua contoh Minna kini menampilkan arti di bawah tiap kata (.ar), dan kata yang dulu 'Arti belum ada' dilengkapi di semua bab (blok ARTI-LENGKAP: mnD, MNX). Arti salah di Bab 5 diperbaiki: ひとりで = sendirian.
 - 2026-12-27.169: Menu baru Trik (v-trik, window.trik, blok TRIK; permintaan pemilik): lima trik dengan animasi langkah demi langkah dan latihan Giliranmu: potong di partikel; kata は, ujung, lalu mundur; こ・そ・あ・ど; います atau あります; に atau で. Menambah trik cukup menambah satu isi di TRK. Tidak ada data yang disimpan.
 - 2026-12-27.168: Hafalan kata: aturan v.162 'Lupa mengulang ronde dari kata pertama' dibatalkan (permintaan pemilik, karena isinya juga kata baru). Kata yang Lupa muncul sekali lagi di ronde itu, lalu lewat dan muncul lagi besok; ronde tetap selesai walau ada yang lupa. Tebak semua huruf dan Gambar semua huruf tetap harus benar semua. Tulisan tombol tetap tidak berubah selama ronde.
@@ -270,7 +271,7 @@ CATATAN TEKNIS
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kursus Kana</title>
 <meta name="author" content="Altrax">
-<meta name="app-version" content="2027-01-01.170"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="2027-01-01.171"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c8372d'/%3E%3Ccircle cx='32' cy='33' r='19' fill='%23fff' opacity='.22'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M7 17 Q32 11 57 17 L55 24 Q32 19 9 24Z'/%3E%3Crect x='14' y='28' width='36' height='4.5' rx='1.5'/%3E%3Crect x='19' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='39.5' y='24' width='5.5' height='28' rx='1.5'/%3E%3Crect x='29.5' y='23' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E"><meta name="theme-color" content="#c8372d">
 <script>(function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");function a(){var v="auto";try{v=((JSON.parse(localStorage.getItem("hira")||"{}").pr)||{}).anim||"auto"}catch(e){}document.documentElement.dataset.rm=(v==="off"||(v!=="on"&&m&&m.matches))?"1":"0"}window.rmApply=a;a();if(m&&m.addEventListener)m.addEventListener("change",a)})();</script><script>try{var _p=JSON.parse(localStorage.getItem("hira")||"{}");document.documentElement.dataset.style=_p.v135?["aurora","sakura","matcha","sage","papan","matsuri","emas","fuji","piksel","sumi","ruang"][_p.sk||0]||"ruang":"ruang";document.documentElement.dataset.mode=_p.md||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.style="ruang";document.documentElement.dataset.mode="light"}</script><style>
 :root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#c8372d;--ac2:#fbe9e6;--bd:#e8e0d6;--ok:#2e7d4f;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1408,6 +1409,7 @@ summary{font-size:17px}.vo{font-size:18px}.nv button{font-size:17px;padding:10px
 .mnb .jw{gap:6px 10px;font-size:22px;line-height:1.3}
 /*arti tiap kata di bawah romaji (v.170) dan blok SIFAT Bab 8*/
 .mnb .w .ar{max-width:8em;margin:1px 0 2px;font-family:var(--ff);font-size:12.5px;line-height:1.3;font-weight:600;text-align:center;color:var(--tx)}
+.mnb .sf .cpd>summary{min-height:44px;color:var(--ac)}.mnb .sf .cpd>summary::before{content:"\203A";width:1em;font-size:18px}.mnb .sf .cpd[open]>summary::before{content:"\2304"}
 .mnb .sfh{margin:20px 0 4px;font-size:16px;line-height:1.45;font-weight:700;color:var(--tx)}.mnb .sf p{margin:0 0 8px;font-size:16px;line-height:1.65}
 .mnb .sf2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .mnb .sfc{--c:var(--m-ai);min-width:0;padding:10px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 8%,transparent)}.mnb .sfc.na{--c:var(--m-an)}
@@ -3018,8 +3020,8 @@ TT[i][0]='Bilang sesuatu itu bagaimana: kata sifat-na dan kata sifat-i';
 D[i][1][0].f='<n>KB</n> <x>は</x> <an>KS-na</an> / <ai>KS-i</ai> <x>です</x>';
 EX[i][0]=EX[i][0].concat(EX[i][1]);
 if(M[i])M[i][0]='N itu Adj-na / Adj-i';
-p.d='Ini cara bilang sesuatu itu bagaimana: enak, mahal, tenang, dan sebagainya. Kata seperti itu disebut kata sifat. Di bahasa Jepang jenisnya ada dua.';
-p.c='Taruh kata sifatnya tepat sebelum です. Di sini dua jenis itu dipakai dengan cara yang sama. Kata sifat-i: おいしい です (enak). Kata sifat-na: しずか です (tenang). な belum dipakai, karena setelahnya tidak ada benda.';p.t=null;
+p.d='Cara bilang sesuatu itu bagaimana, misalnya enak atau tenang.';p.f='';
+p.c='Taruh kata sifatnya tepat sebelum です, tanpa な: おいしい です (enak), しずか です (tenang).';p.t=null;
 p.r='<n>kata benda</n> <x>は</x> <an>kata sifat-na</an> / <ai>kata sifat-i</ai> <x>です</x>';
 window.MNDEL(i,[1]);window.MNRO(i,[0,2,1,5,4,3]);})();
 /*Item 22 (v.125) Grammar Notes Bab 3, 6, 7, 9, 10, 11 (lihat CATATAN-AI item 22 untuk daftar butir).*/
@@ -3235,14 +3237,13 @@ kota='<svg viewBox="0 0 160 90" aria-hidden="true"><rect x="4" y="4" width="152"
 SFW=[['i','おいしい','enak','おいしい りょうり','masakan yang enak'],['na','しずか','tenang','しずかな まち','kota yang tenang'],['na','きれい','bersih/cantik','きれいな まち','kota yang bersih','Ujungnya memang い, tapi ini salah satu yang menipu.'],['i','あたらしい','baru','あたらしい くるま','mobil yang baru'],['na','しんせつ','ramah/baik hati','しんせつな ひと','orang yang baik hati'],['i','やすい','murah','やすい じしょ','kamus yang murah'],['na','ゆうめい','terkenal','ゆうめいな ひと','orang yang terkenal','Ujungnya memang い, tapi ini salah satu yang menipu.'],['i','たかい','tinggi/mahal','たかい くるま','mobil yang mahal'],['na','にぎやか','ramai','にぎやかな まち','kota yang ramai'],['i','いい','baik/bagus','いい ひと','orang yang baik'],['na','きらい','tidak suka','きらいな りょうり','masakan yang tidak disukai','Ujungnya memang い, tapi ini salah satu yang menipu.']],
 li=function(t){return '<ul>'+SFW.filter(function(w){return w[0]==t}).map(function(w){return '<li><b>'+w[1]+'</b>'+w[2]+'</li>'}).join('')+'</ul>'},
 d=document.createElement('div');d.className='sf';
-d.innerHTML='<div class="sfh">Kenapa namanya “kata sifat-i” dan “kata sifat-na”?</div><p>Lihat huruf yang muncul tepat sebelum bendanya. Namanya diambil dari huruf itu.</p>'+
-'<div class="sf2"><div class="sfc">'+mangkuk+'<div class="j">おいし<mark>い</mark><br>りょうり</div><small>oishi<b>i</b> ryōri</small><div class="a">masakan yang enak</div><div class="k">Sebelum benda ada <b>い</b> (i), jadi namanya <b>kata sifat-i</b>.</div></div>'+
-'<div class="sfc na">'+kota+'<div class="j">しずか<mark>な</mark><br>まち</div><small>shizuka <b>na</b> machi</small><div class="a">kota yang tenang</div><div class="k">Sebelum benda ada <b>な</b> (na), jadi namanya <b>kata sifat-na</b>.</div></div></div>'+
-'<p>Bedanya, い memang sudah ada di ujung katanya: おいしい. な bukan bagian dari kata しずか. な baru ditambahkan kalau setelahnya ada benda.</p>'+
-'<div class="sfh">Cara tahu sebuah kata masuk yang mana</div><ol><li>Ujungnya bukan い? Pasti kata sifat-na. Contoh: しずか (tenang).</li><li>Ujungnya い? Hampir selalu kata sifat-i. Contoh: おいしい (enak).</li><li>Tiga kata ini menipu: きれい (bersih/cantik), ゆうめい (terkenal), きらい (tidak suka). Ujungnya い, tapi sebelum benda tetap butuh な: きれいな まち (kota yang bersih). Jadi ketiganya kata sifat-na.</li></ol>'+
-'<div class="sfh">Kata sifat di bab ini</div><div class="sf2"><div class="sfc"><div class="h">Kata sifat-i</div>'+li('i')+'</div><div class="sfc na"><div class="h">Kata sifat-na</div>'+li('na')+'</div></div>'+
-'<div class="sfh">Kenapa perlu dibedakan?</div><p>Karena bentuk “tidak”-nya juga beda. Kata sifat-i: おいしくないです (tidak enak). Kata sifat-na: しずかじゃ ありません (tidak tenang). Caranya ada di Pola 2.</p>'+
-'<div class="sfh">Coba tebak jenisnya</div><div class="sfq"></div>';
+d.innerHTML='<div class="sfh">Kenapa namanya “kata sifat-i” dan “kata sifat-na”?</div><p>Namanya diambil dari huruf tepat sebelum bendanya.</p>'+
+'<div class="sf2"><div class="sfc">'+mangkuk+'<div class="j">おいし<mark>い</mark><br>りょうり</div><small>oishi<b>i</b> ryōri</small><div class="a">masakan yang enak</div><div class="k">Ada <b>い</b> = <b>kata sifat-i</b></div></div>'+
+'<div class="sfc na">'+kota+'<div class="j">しずか<mark>な</mark><br>まち</div><small>shizuka <b>na</b> machi</small><div class="a">kota yang tenang</div><div class="k">Ada <b>な</b> = <b>kata sifat-na</b></div></div></div>'+
+'<p>い sudah ada di ujung katanya. な baru ditambah kalau setelahnya ada benda.</p>'+
+'<p><b>Yang menipu:</b> きれい (bersih/cantik), ゆうめい (terkenal), dan きらい (tidak suka). Ujungnya い, tapi termasuk kata sifat-na.</p>'+
+'<details class="cpd"><summary>Daftar kata sifat bab ini</summary><div class="sf2"><div class="sfc"><div class="h">Kata sifat-i</div>'+li('i')+'</div><div class="sfc na"><div class="h">Kata sifat-na</div>'+li('na')+'</div></div></details>'+
+'<details class="cpd"><summary>Latihan: tebak jenisnya</summary><div class="sfq"></div></details>';
 var h=Array.prototype.filter.call(P0.querySelectorAll('.pelh'),function(x){return x.textContent=='Cara pakai'})[0];P0.insertBefore(d,h||null);
 var q=d.querySelector('.sfq'),n=0,ok=0;
 function soal(){var w=SFW[n];q.innerHTML='<div class="w1">'+w[1]+' <small>'+w[2]+' · '+(n+1)+' dari '+SFW.length+'</small></div><div class="b"><button type="button" data-v="i">Kata sifat-i</button><button type="button" data-v="na">Kata sifat-na</button></div><div class="f" aria-live="polite"></div>'}
